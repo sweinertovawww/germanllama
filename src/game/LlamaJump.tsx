@@ -317,6 +317,9 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  // Everything under the canvas while playing (share box + JUMP button) —
+  // measured so the canvas always leaves room for it on screen.
+  const controlsRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [gameState, setGameState] = useState<"idle" | "playing" | "quiz" | "over">("idle");
@@ -571,28 +574,54 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
     };
   }, [isFullscreen]);
 
-  // Responsive scaling
+  // Responsive scaling — the whole canvas must always fit inside the visible
+  // screen (laptop or phone), never hidden under the bottom edge / browser bar.
   useEffect(() => {
     const updateScale = () => {
       const container = containerRef.current;
       if (!container) return;
+      const vh = window.innerHeight;
+      const controlsH = controlsRef.current?.getBoundingClientRect().height ?? 0;
       if (isFullscreen) {
         const availW = window.innerWidth - 8;
-        const availH = window.innerHeight - 110;
-        setScale(Math.min(availW / CANVAS_WIDTH, availH / CANVAS_HEIGHT));
+        const availH = vh - controlsH - 24;
+        setScale(Math.max(0.3, Math.min(availW / CANVAS_WIDTH, availH / CANVAS_HEIGHT)));
         return;
       }
       const parentWidth = container.parentElement?.clientWidth || window.innerWidth;
       const maxWidth = Math.min(parentWidth - 16, CANVAS_WIDTH);
       const scaleByWidth = maxWidth / CANVAS_WIDTH;
-      const availableHeight = window.innerHeight - 260;
+      const navHeight = document.querySelector("nav")?.getBoundingClientRect().height || 0;
+      const availableHeight = vh - navHeight - controlsH - 40;
       const scaleByHeight = Math.max(0.35, availableHeight / CANVAS_HEIGHT);
       setScale(Math.min(scaleByWidth, scaleByHeight));
     };
     updateScale();
     window.addEventListener("resize", updateScale);
-    return () => window.removeEventListener("resize", updateScale);
+    window.addEventListener("orientationchange", updateScale);
+    const ro = new ResizeObserver(updateScale);
+    if (controlsRef.current) ro.observe(controlsRef.current);
+    return () => {
+      window.removeEventListener("resize", updateScale);
+      window.removeEventListener("orientationchange", updateScale);
+      ro.disconnect();
+    };
   }, [isFullscreen]);
+
+  // Laptop: when a round starts, scroll so the canvas sits right under the
+  // fixed nav and the whole game is visible without scrolling.
+  const isPlaying = gameState !== "idle";
+  useEffect(() => {
+    if (!isPlaying || isFullscreen) return;
+    const id = window.setTimeout(() => {
+      const container = containerRef.current;
+      if (!container) return;
+      const navHeight = document.querySelector("nav")?.getBoundingClientRect().height || 0;
+      const top = container.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+      window.scrollTo({ top, behavior: "smooth" });
+    }, 50);
+    return () => window.clearTimeout(id);
+  }, [isPlaying, isFullscreen]);
 
   // Keyboard controls
   useEffect(() => {
@@ -1011,6 +1040,7 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
         )}
       </div>
 
+      <div ref={controlsRef} className="flex flex-col items-center gap-2 w-full">
       {gameState === "over" && score > 0 && (
         <div className="bg-share-bg rounded-2xl shadow-lg p-6 w-full max-w-xs flex flex-col items-center gap-3 relative overflow-hidden">
           {Array.from({ length: 20 }).map((_, i) => {
@@ -1069,13 +1099,14 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
           {t("jumpBtn")}
         </button>
       )}
+      </div>{/* close controls */}
 
       <p className="text-muted-foreground text-xs hidden sm:block">
         {t("useKeys")} <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">↑</kbd> {t("orKey")}{" "}
         <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">SPACE</kbd> {t("forJump")}
       </p>
 
-      <div className="w-full max-w-xs mt-2">
+      {!isFullscreen && <div className="w-full max-w-xs mt-2">
         <h3 className="font-game text-xs text-center text-primary mb-2">{t("globalTop10")}</h3>
         <table className="w-full text-xs font-game">
           <thead>
@@ -1098,7 +1129,7 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
             })}
           </tbody>
         </table>
-      </div>
+      </div>}
     </div>
   );
 
@@ -1119,7 +1150,11 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
             ? "w-full h-full max-w-[500px] flex flex-col items-center justify-center overflow-hidden"
             : "contents"
         }
-        style={isFullscreen ? { aspectRatio: "9/16", maxHeight: "100dvh" } : undefined}
+        style={
+          isFullscreen
+            ? { paddingTop: "max(4px, env(safe-area-inset-top))", paddingBottom: "max(8px, env(safe-area-inset-bottom))" }
+            : undefined
+        }
       >
         {gameContent}
       </div>
