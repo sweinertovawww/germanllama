@@ -3,28 +3,30 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
 import LanguageSelector from "@/components/LanguageSelector";
-import Index from "./pages/Index";
-import FlashCards from "./pages/FlashCards";
-import Pexeso from "./pages/Pexeso";
-import SentenceBuilder from "./pages/SentenceBuilder";
-import Kontakt from "./pages/Kontakt";
+import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import NemcinaDoPrice from "./pages/NemcinaDoPrice";
-import Wortpaare from "./pages/Wortpaare";
-import Scrabble from "./pages/Scrabble";
-import Challenge from "./pages/Challenge";
-import ChallengeA1 from "./pages/ChallengeA1";
-import ProfessionLanding from "./pages/professions/ProfessionLanding";
-import StartFromBeginning from "./pages/StartFromBeginning";
-import StoryExercise from "./pages/beginner/StoryExercise";
-import LlamaJumpPage from "./pages/beginner/LlamaJumpPage";
-import LlamaLabyrinthPage from "./pages/beginner/LlamaLabyrinthPage";
 import { STORIES } from "@/data/beginnerStories";
 
+// Game pages load on demand so the main bundle stays small (PWA precache limit is 2 MiB).
+const Index = lazy(() => import("./pages/Index"));
+const FlashCards = lazy(() => import("./pages/FlashCards"));
+const Pexeso = lazy(() => import("./pages/Pexeso"));
+const SentenceBuilder = lazy(() => import("./pages/SentenceBuilder"));
+const Kontakt = lazy(() => import("./pages/Kontakt"));
+const NemcinaDoPrice = lazy(() => import("./pages/NemcinaDoPrice"));
+const Wortpaare = lazy(() => import("./pages/Wortpaare"));
+const Scrabble = lazy(() => import("./pages/Scrabble"));
+const Challenge = lazy(() => import("./pages/Challenge"));
+const ChallengeA1 = lazy(() => import("./pages/ChallengeA1"));
+const ProfessionLanding = lazy(() => import("./pages/professions/ProfessionLanding"));
+const StartFromBeginning = lazy(() => import("./pages/StartFromBeginning"));
+const StoryExercise = lazy(() => import("./pages/beginner/StoryExercise"));
+const LlamaJumpPage = lazy(() => import("./pages/beginner/LlamaJumpPage"));
+const LlamaLabyrinthPage = lazy(() => import("./pages/beginner/LlamaLabyrinthPage"));
 const queryClient = new QueryClient();
 
 function AppRoutes() {
@@ -37,8 +39,10 @@ function AppRoutes() {
         <LanguageSelector mode="onboarding" onClose={() => setShowOnboarding(false)} />
       )}
       <BrowserRouter>
+        <Suspense fallback={<div className="min-h-[100dvh] bg-paper" />}>
         <Routes>
-          <Route path="/" element={<Layout><Index /></Layout>} />
+          <Route path="/" element={<Layout><Home /></Layout>} />
+          <Route path="/llama-run" element={<Layout><Index /></Layout>} />
           <Route path="/flashcards" element={<Layout><FlashCards /></Layout>} />
           <Route path="/pexeso" element={<Layout><Pexeso /></Layout>} />
           <Route path="/skladani-vet" element={<Layout><SentenceBuilder /></Layout>} />
@@ -56,6 +60,7 @@ function AppRoutes() {
           <Route path="/kontakt" element={<Layout><Kontakt /></Layout>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </>
   );

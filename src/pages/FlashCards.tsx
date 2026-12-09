@@ -1,4 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
+import { filterBySelectedLevels } from "@/redesign/selection";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { ChevronLeft, ChevronRight, BookOpen, ArrowLeft, Gamepad2 } from "lucide-react";
 import { getAllFlashCards, filterByProfession, type FlashCard, type Profession } from "@/game/vocabularyData";
 import germanLlamaLogo from "@/assets/germanllama-logo.png";
@@ -40,7 +42,7 @@ const FlashCards = () => {
   const [flipped, setFlipped] = useState(false);
 
   const startGame = useCallback(() => {
-    let filtered = filterByProfession(allCardsRaw, profFilter.selected);
+    let filtered = filterBySelectedLevels(filterByProfession(allCardsRaw, profFilter.selected));
     if (filtered.length === 0) {
       filtered = allCardsRaw.filter(c => c.profession === "obecné");
     }
@@ -50,6 +52,7 @@ const FlashCards = () => {
     setCategory("mix");
     setInLobby(false);
   }, [allCardsRaw, profFilter.selected]);
+  useAutoStartFromHome(startGame);
 
   const goToLobby = useCallback(() => {
     setInLobby(true);
@@ -69,7 +72,7 @@ const FlashCards = () => {
 
   const handleCategoryChange = useCallback(
     (cat: Category) => {
-      const filtered = filterByProfession(allCardsRaw, profFilter.selected);
+      const filtered = filterBySelectedLevels(filterByProfession(allCardsRaw, profFilter.selected));
       const byCat = filteredByCategory(cat, filtered);
       setCategory(cat);
       setFlipped(false);

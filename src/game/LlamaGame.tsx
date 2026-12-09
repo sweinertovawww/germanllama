@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import { filterBySelectedLevels } from "@/redesign/selection";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { supabase } from "@/integrations/supabase/client";
 import { Copy, Check, ArrowLeft, Gamepad2 } from "lucide-react";
 import { QUESTIONS, FILL_QUESTIONS, filterByProfession, filterByLevel, isTranslationCorrect, getGermanWordFromText, getTranslation, type Question, type FillQuestion, type Profession, type Level } from "./vocabularyData";
@@ -385,12 +387,12 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
   const [isFullscreen, setIsFullscreen] = useState(false);
   const filteredQuestions = useMemo(() => {
     if (levelOverride) return filterByLevel(QUESTIONS, levelOverride);
-    const result = filterByProfession(QUESTIONS, profFilter.selected);
+    const result = filterBySelectedLevels(filterByProfession(QUESTIONS, profFilter.selected));
     return result.length > 0 ? result : QUESTIONS.filter(q => q.profession === "obecné");
   }, [profFilter.selected, levelOverride]);
   const filteredFill = useMemo(() => {
     if (levelOverride) return filterByLevel(FILL_QUESTIONS, levelOverride);
-    const result = filterByProfession(FILL_QUESTIONS, profFilter.selected);
+    const result = filterBySelectedLevels(filterByProfession(FILL_QUESTIONS, profFilter.selected));
     return result.length > 0 ? result : FILL_QUESTIONS.filter(q => q.profession === "obecné");
   }, [profFilter.selected, levelOverride]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -680,7 +682,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
         // Laptop: canvas + score panel fit between the fixed nav and the bottom edge
         const parentWidth = container.parentElement?.clientWidth || window.innerWidth;
         const maxWidth = Math.min(parentWidth - 16, CANVAS_WIDTH);
-        const navHeight = document.querySelector('nav')?.getBoundingClientRect().height || 0;
+        const navHeight = document.querySelector('[data-site-header]')?.getBoundingClientRect().height || 0;
         const availableHeight = vh - navHeight - controlsH - 40;
         const scaleByWidth = maxWidth / CANVAS_WIDTH;
         const scaleByHeight = Math.max(0.3, availableHeight / CANVAS_HEIGHT);
@@ -706,7 +708,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     const id = window.setTimeout(() => {
       const container = containerRef.current;
       if (!container) return;
-      const navHeight = document.querySelector('nav')?.getBoundingClientRect().height || 0;
+      const navHeight = document.querySelector('[data-site-header]')?.getBoundingClientRect().height || 0;
       const top = container.getBoundingClientRect().top + window.scrollY - navHeight - 12;
       window.scrollTo({ top, behavior: "smooth" });
     }, 50);
@@ -959,6 +961,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     setInLobby(false);
     setNameEntry(true);
   }, []);
+  useAutoStartFromHome(goToNameEntry, !challengeMode);
 
   const enterGame = useCallback(() => {
     if (!playerName.trim()) return;

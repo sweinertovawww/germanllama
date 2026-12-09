@@ -1,4 +1,6 @@
 import React, { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import { filterBySelectedLevels } from "@/redesign/selection";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { FILL_QUESTIONS, filterByProfession, filterByLevel, type Level } from "@/game/vocabularyData";
 import { useProfessionFilter } from "@/hooks/useProfessionFilter";
 import ProfessionFilter from "@/components/ProfessionFilter";
@@ -191,7 +193,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
   const { t, lang } = useLanguage();
   const profFilter = useProfessionFilter();
   const filteredQuestions = useMemo(
-    () => levelOverride ? filterByLevel(FILL_QUESTIONS, levelOverride) : filterByProfession(FILL_QUESTIONS, profFilter.selected),
+    () => levelOverride ? filterByLevel(FILL_QUESTIONS, levelOverride) : filterBySelectedLevels(filterByProfession(FILL_QUESTIONS, profFilter.selected)),
     [profFilter.selected, levelOverride]
   );
   // --- localStorage persistence ---
@@ -258,6 +260,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
     setSelectedEndId(null);
     setInLobby(false);
   }, [filteredQuestions, popRound]);
+  useAutoStartFromHome(startGame, !challengeMode);
 
   const goToLobby = useCallback(() => {
     setInLobby(true);

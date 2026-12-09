@@ -2,46 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@400;500;700&family=Noto+Sans+KR:wght@700;900&display=swap');
 
 @layer base {
+  /* Pixelová dílna palette: paper #FBF6EA, ink #1D1B16, red #C8102E,
+     gold #FFC93C, meadow #DDEFC4, green #2E7D4F */
   :root {
-    --background: 0 0% 97%;
-    --foreground: 210 20% 15%;
+    --background: 43 69% 95%;
+    --foreground: 43 13% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 20% 15%;
+    --card-foreground: 43 13% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 15%;
+    --popover-foreground: 43 13% 10%;
 
-    --primary: 168 72% 40%;
+    --primary: 350 85% 42%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 168 45% 92%;
-    --secondary-foreground: 168 72% 30%;
+    --secondary: 44 100% 89%;
+    --secondary-foreground: 43 13% 10%;
 
-    --muted: 210 15% 93%;
-    --muted-foreground: 210 10% 45%;
+    --muted: 43 46% 91%;
+    --muted-foreground: 40 11% 33%;
 
-    --accent: 36 95% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 43 100% 62%;
+    --accent-foreground: 43 13% 10%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 350 85% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 210 15% 88%;
-    --input: 210 15% 88%;
-    --ring: 168 72% 40%;
+    --border: 40 20% 72%;
+    --input: 40 20% 60%;
+    --ring: 43 13% 10%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;
 
-    --font-game: 'Press Start 2P', monospace;
-    --font-body: 'Quicksand', sans-serif;
+    --font-game: 'Nunito', 'Noto Sans KR', sans-serif;
+    --font-body: 'Rubik', 'Noto Sans KR', system-ui, sans-serif;
 
     --ground-color: 30 40% 45%;
-    --sky-color: 168 72% 40%;
-    --share-bg: 45 95% 92%;
+    --sky-color: 43 100% 62%;
+    --share-bg: 44 100% 89%;
   }
 }
 
@@ -140,4 +142,10 @@
 .scrollbar-visible::-webkit-scrollbar-thumb {
   background: hsl(var(--primary) / 0.5);
   border-radius: 9999px;
+}
+
+/* Pixelová dílna: "font-game" text was set in a pixel font before; in Nunito it
+   needs a heavy weight to keep the same punch. */
+.font-game {
+  font-weight: 800;
 }

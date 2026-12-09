@@ -591,7 +591,7 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
       const parentWidth = container.parentElement?.clientWidth || window.innerWidth;
       const maxWidth = Math.min(parentWidth - 16, CANVAS_WIDTH);
       const scaleByWidth = maxWidth / CANVAS_WIDTH;
-      const navHeight = document.querySelector("nav")?.getBoundingClientRect().height || 0;
+      const navHeight = document.querySelector("[data-site-header]")?.getBoundingClientRect().height || 0;
       const availableHeight = vh - navHeight - controlsH - 40;
       const scaleByHeight = Math.max(0.35, availableHeight / CANVAS_HEIGHT);
       setScale(Math.min(scaleByWidth, scaleByHeight));
@@ -616,7 +616,7 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
     const id = window.setTimeout(() => {
       const container = containerRef.current;
       if (!container) return;
-      const navHeight = document.querySelector("nav")?.getBoundingClientRect().height || 0;
+      const navHeight = document.querySelector("[data-site-header]")?.getBoundingClientRect().height || 0;
       const top = container.getBoundingClientRect().top + window.scrollY - navHeight - 12;
       window.scrollTo({ top, behavior: "smooth" });
     }, 50);

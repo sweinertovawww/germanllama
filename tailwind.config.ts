@@ -14,10 +14,20 @@ export default {
     },
     extend: {
       fontFamily: {
-        game: ['Press Start 2P', 'monospace'],
-        body: ['Quicksand', 'sans-serif'],
+        // Pixelová dílna: the old pixel/rounded fonts are swapped for Nunito + Rubik,
+        // so every existing game picks up the new look without per-game changes.
+        game: ['Nunito', 'Noto Sans KR', 'sans-serif'],
+        body: ['Rubik', 'Noto Sans KR', 'system-ui', 'sans-serif'],
+        display: ['Nunito', 'Noto Sans KR', 'sans-serif'],
       },
       colors: {
+        paper: "#FBF6EA",
+        ink: { DEFAULT: "#1D1B16", soft: "#5E584C", muted: "#3D392F" },
+        gold: { DEFAULT: "#FFC93C", soft: "#FFF1C7" },
+        signal: "#C8102E",
+        meadow: "#DDEFC4",
+        leaf: "#2E7D4F",
+        sand: { DEFAULT: "#F3EDDD", line: "#A39A85", text: "#6B6455" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

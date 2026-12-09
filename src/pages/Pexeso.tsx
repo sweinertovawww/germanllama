@@ -1,4 +1,6 @@
 import React, { useState, useCallback, useMemo, useEffect, useRef } from "react";
+import { filterBySelectedLevels } from "@/redesign/selection";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { getAllFlashCards, FlashCard, filterByProfession, filterByLevel, type Level } from "@/game/vocabularyData";
 import germanLlamaLogo from "@/assets/germanllama-logo.png";
 import { Brain, RotateCcw, Trophy, Skull, Copy, Check, ArrowLeft } from "lucide-react";
@@ -45,7 +47,7 @@ const MAX_FLIPS = 3;
 function buildCards(pairCount: number, professions: import("@/game/vocabularyData").Profession[] = [], nativeLang: Lang = "cs", targetLang: Lang = "de", level?: Level): MemoryCard[] {
   let allCards = level
     ? filterByLevel(getAllFlashCards(), level)
-    : filterByProfession(getAllFlashCards(), professions);
+    : filterBySelectedLevels(filterByProfession(getAllFlashCards(), professions));
   if (!allCards || allCards.length === 0) {
     allCards = [
       { german: "der Hund", czech: "pes", ko: "개", pl: "pies", en: "dog", type: "noun", profession: "obecné" },
@@ -137,6 +139,7 @@ const Pexeso = ({ onGameComplete, challengeMode = false, levelOverride }: Pexeso
     setWon(false);
     setInLobby(false);
   }, [pairCount, profFilter.selected, lang, targetLanguage, levelOverride]);
+  useAutoStartFromHome(startGame, !challengeMode);
 
   const resetGame = useCallback(() => {
     setCards(buildCards(pairCount, profFilter.selected, lang, targetLanguage, levelOverride));
