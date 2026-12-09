@@ -26,7 +26,8 @@ export default {
         gold: { DEFAULT: "#FFC93C", soft: "#FFF1C7" },
         signal: "#C8102E",
         meadow: "#DDEFC4",
-        leaf: "#2E7D4F",
+        // "correct / matched" state in games (green), separate from the red primary
+        leaf: { DEFAULT: "#2E7D4F", soft: "#E3F1DA" },
         sand: { DEFAULT: "#F3EDDD", line: "#A39A85", text: "#6B6455" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

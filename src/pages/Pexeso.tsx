@@ -398,7 +398,7 @@ const Pexeso = ({ onGameComplete, challengeMode = false, levelOverride }: Pexeso
                     disabled={isRevealed || isLocked || checking || gameOver || won}
                     className={`relative aspect-[3/4] rounded-xl border-2 transition-all duration-300 overflow-hidden ${
                       card.matched
-                        ? "bg-primary/15 border-primary"
+                        ? "bg-leaf-soft border-leaf"
                         : isLocked
                           ? "bg-muted/60 border-border opacity-50 cursor-not-allowed"
                           : isRevealed

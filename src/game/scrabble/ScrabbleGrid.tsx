@@ -61,7 +61,7 @@ const ScrabbleGrid = memo(function ScrabbleGrid({
                 className={`
                   relative w-10 h-10 sm:w-12 sm:h-12 border flex items-center justify-center
                   font-body font-bold text-sm sm:text-base cursor-pointer select-none transition-all
-                  ${isFilled ? "bg-primary text-primary-foreground border-primary/50" : ""}
+                  ${isFilled ? "bg-leaf text-white border-leaf/60" : ""}
                   ${isPending ? "bg-card text-muted-foreground border-border/50" : ""}
                   ${!displayLetter ? "bg-card border-border/50" : ""}
                   ${isActive && !isFilled ? "ring-2 ring-primary/40" : ""}

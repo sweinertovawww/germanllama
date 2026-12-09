@@ -159,18 +159,18 @@ function DroppableSlot({
     <div
       ref={setNodeRef}
       onClick={onTap}
-      className={`min-h-[44px] sm:min-h-[44px] rounded-lg border-2 border-dashed px-3 py-2.5 sm:px-4 sm:py-2.5 transition-all flex items-center ${
+      className={`min-h-[44px] sm:min-h-[44px] rounded-lg border-2 px-3 py-2.5 sm:px-4 sm:py-2.5 transition-all flex items-center ${
         matched
-          ? "border-primary bg-primary/10 border-solid"
+          ? "border-solid border-leaf bg-leaf-soft"
           : isOver
-            ? "border-primary bg-primary/5 scale-[1.02] border-primary"
+            ? "border-dashed border-primary bg-primary/5 scale-[1.02]"
             : clickable
-              ? "border-primary/50 bg-primary/5 cursor-pointer animate-pulse"
-              : "border-border bg-muted/30"
+              ? "border-dashed border-primary/50 bg-primary/5 cursor-pointer animate-pulse"
+              : "border-dashed border-border bg-muted/30"
       }`}
     >
       {matched ? (
-        <span className="font-body text-sm font-bold text-primary">{matchedText}</span>
+        <span className="font-body text-sm font-bold text-leaf">{matchedText}</span>
       ) : clickable ? (
         <span className="font-body text-xs text-primary font-semibold">{t("tapHere")}</span>
       ) : (
@@ -460,7 +460,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
                   <div
                     key={pair.id}
                     className={`rounded-xl border-2 p-3 sm:p-4 transition-all ${
-                      pair.matched ? "border-primary/40 bg-primary/5" : "border-border bg-card"
+                      pair.matched ? "border-leaf/50 bg-leaf-soft/60" : "border-border bg-card"
                     }`}
                   >
                     <p className="font-body text-xs text-muted-foreground mb-1.5 italic">
