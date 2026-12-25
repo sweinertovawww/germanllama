@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import { useRedesignStrings } from "@/redesign/strings";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { drawStar } from "@/game/collectibles";
 import { isTranslationCorrect } from "@/game/vocabularyData";
@@ -478,6 +479,7 @@ function placeWolf(state: GameState) {
 
 const LlamaLabyrinth = () => {
   const { t, lang } = useLanguage();
+  const r = useRedesignStrings();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -782,7 +784,7 @@ const LlamaLabyrinth = () => {
         {gameState === "idle" && (
           <div className="absolute inset-0 flex items-center justify-center bg-foreground/40 backdrop-blur-[2px]">
             <div className="bg-card/95 rounded-2xl p-6 shadow-2xl border-2 border-primary flex flex-col items-center gap-4 max-w-[85%]">
-              <p className="font-game text-sm text-foreground text-center">🦙 Llama Labyrint</p>
+              <p className="font-game text-sm text-foreground text-center">🦙 {r.games.labyrint.name}</p>
               {highScore > 0 && (
                 <p className="font-body text-[10px] text-muted-foreground">
                   {t("bestLabel")}: {highScore}

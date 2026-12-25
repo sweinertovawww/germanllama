@@ -4,9 +4,8 @@ import { PROFESSION_LIST, type Profession } from "@/game/vocabularyData";
 import { Gamepad2, Layers, Brain, PuzzleIcon, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { type translations } from "@/i18n/translations";
-import { JOBS } from "@/redesign/data";
-
-const jobLabelKey = (id: Profession) => JOBS.find((j) => j.id === id)?.labelKey;
+import { jobLabelKey } from "@/redesign/data";
+import { useRedesignStrings } from "@/redesign/strings";
 
 const PROF_DESC_KEYS: Record<Profession, keyof typeof translations.cs> = {
   obecné: "profDescObecne",
@@ -45,21 +44,29 @@ const professionSlugs: Record<Profession, string> = {
 };
 
 const NemcinaDoPrice = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const r = useRedesignStrings();
+
+  // Czech has its own search texts, the other languages reuse the translated heading and intro
+  const metaTitle = lang === "cs" ? "Němčina do práce – slovíčka pro vaši profesi | GermanLlama" : `${t("nemcinaPageTitle")} | GermanLlama`;
+  const metaDesc = lang === "cs"
+    ? "Naučte se německá slovíčka a fráze pro práci. Skladník, automechanik, kuchař, zdravotní sestra a další profese. Zdarma, hrou, bez registrace."
+    : t("nemcinaPageDesc");
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Němčina do práce – přehled profesí",
-    description: "Naučte se německá slovíčka a fráze pro vaši profesi. Skladník, automechanik, kuchař a další.",
+    name: metaTitle,
+    description: metaDesc,
+    inLanguage: lang,
     url: "https://www.germanllama.com/nemcina-do-prace",
   };
 
   return (
     <>
       <SEOHead
-        title="Němčina do práce – slovíčka pro vaši profesi | GermanLlama"
-        description="Naučte se německá slovíčka a fráze pro práci. Skladník, automechanik, kuchař, zdravotní sestra a další profese. Zdarma, hrou, bez registrace."
+        title={metaTitle}
+        description={metaDesc}
         canonical="/nemcina-do-prace"
         jsonLd={jsonLd}
       />
@@ -82,7 +89,7 @@ const NemcinaDoPrice = () => {
                 <div className="bg-card border border-border rounded-xl p-5 hover:border-primary/50 hover:shadow-md transition-all h-full flex flex-col">
                   <div className="flex items-center gap-3 mb-2">
                     <span className="text-2xl">{prof.emoji}</span>
-                    <h2 className="font-game text-base text-foreground">{jobLabelKey(prof.id) ? t(jobLabelKey(prof.id)!) : prof.label}</h2>
+                    <h2 className="font-game text-base text-foreground">{t(jobLabelKey(prof.id))}</h2>
                   </div>
                   <p className="font-body text-sm text-muted-foreground leading-relaxed flex-1">
                     {t(PROF_DESC_KEYS[prof.id])}
@@ -104,8 +111,8 @@ const NemcinaDoPrice = () => {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { to: "/llama-run", icon: <Gamepad2 className="w-6 h-6" />, label: "Llama Run", descKey: "llamaRunGameDesc" as const },
-            { to: "/flashcards", icon: <Layers className="w-6 h-6" />, label: "Flash Cards", descKey: "flashCardsGameDesc" as const },
-            { to: "/pexeso", icon: <Brain className="w-6 h-6" />, label: "Pexeso", descKey: "pexesoGameDesc" as const },
+            { to: "/flashcards", icon: <Layers className="w-6 h-6" />, label: r.games.karticky.name, descKey: "flashCardsGameDesc" as const },
+            { to: "/pexeso", icon: <Brain className="w-6 h-6" />, label: r.games.pexeso.name, descKey: "pexesoGameDesc" as const },
             { to: "/skladani-vet", icon: <PuzzleIcon className="w-6 h-6" />, label: t("sentenceBuilderName"), descKey: "sentenceBuilderGameDesc" as const },
           ].map((game) => (
             <Link

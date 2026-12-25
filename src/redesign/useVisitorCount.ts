@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 
 /** Today's visitor count (same tracking as the original Layout). */
 export function useVisitorCount() {
+  const { lang } = useLanguage();
   const [visitorCount, setVisitorCount] = useState<number | null>(null);
   const [visitDate, setVisitDate] = useState<string>("");
 
@@ -30,8 +32,7 @@ export function useVisitorCount() {
           });
           if (!error && data) {
             setVisitorCount(data.count);
-            const d = new Date(data.date + "T00:00:00");
-            setVisitDate(d.toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", year: "numeric" }));
+            setVisitDate(data.date);
           }
         } catch (e) {
           console.error("Visit tracking error:", e);
@@ -46,8 +47,7 @@ export function useVisitorCount() {
         });
         if (!error && data) {
           setVisitorCount(data.count);
-          const d = new Date(data.date + "T00:00:00");
-          setVisitDate(d.toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric", year: "numeric" }));
+          setVisitDate(data.date);
           localStorage.setItem("gl_visit_date", today);
         }
       } catch (e) {
@@ -57,5 +57,10 @@ export function useVisitorCount() {
     trackVisit();
   }, []);
 
-  return { visitorCount, visitDate };
+  const locale = lang === "en" ? "en-GB" : lang;
+  const formattedDate = visitDate
+    ? new Date(visitDate + "T00:00:00").toLocaleDateString(locale, { day: "numeric", month: "numeric", year: "numeric" })
+    : "";
+
+  return { visitorCount, visitDate: formattedDate };
 }

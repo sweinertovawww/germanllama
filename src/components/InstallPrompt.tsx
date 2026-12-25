@@ -76,7 +76,7 @@ const InstallPrompt = () => {
           </button>
           <button
             onClick={handleDismiss}
-            aria-label="Dismiss"
+            aria-label={t("closeLabel")}
             className="shrink-0 p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
           >
             <X className="w-4 h-4" />

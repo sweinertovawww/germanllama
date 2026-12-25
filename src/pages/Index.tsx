@@ -1,3 +1,4 @@
+import { useRedesignStrings } from "@/redesign/strings";
 import React from "react";
 import LlamaGame from "@/game/LlamaGame";
 import sombreroIcon from "@/assets/sombrero-icon.png";
@@ -20,20 +21,21 @@ function RuleItem({ icon, title, text }: { icon: React.ReactNode; title: string;
 
 const Index = () => {
   const { t, lang } = useLanguage();
+  const r = useRedesignStrings();
 
   return (
     <>
       <SEOHead
-        title="Llama Run – němčina hrou | GermanLlama"
-        description="Skákej s lamou a uč se německá slovíčka a členy. Zábavná hra pro úroveň A2+. Zdarma a bez registrace."
+        title={lang === "cs" ? "Llama Run – němčina hrou | GermanLlama" : `Llama Run – ${t("slogan")} | GermanLlama`}
+        description={lang === "cs" ? "Skákej s lamou a uč se německá slovíčka a členy. Zábavná hra zdarma a bez registrace." : r.games.run.desc}
         canonical="/llama-run"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "VideoGame",
           name: "Llama Run",
-          description: "Skákací hra pro učení německých slovíček a členů",
+          description: r.games.run.desc,
           url: "https://www.germanllama.com/llama-run",
-          inLanguage: "cs",
+          inLanguage: lang,
           genre: "Educational",
           playMode: "SinglePlayer",
         }}
@@ -58,7 +60,7 @@ const Index = () => {
                 text={t("answerText")}
               />
               <RuleItem
-                icon={<img src={sombreroIcon} alt="Sombréro" className="w-8 h-8 sm:w-10 sm:h-10" />}
+                icon={<img src={sombreroIcon} alt="" className="w-8 h-8 sm:w-10 sm:h-10" />}
                 title={t("sombreroTitle")}
                 text={t("sombreroText")}
               />

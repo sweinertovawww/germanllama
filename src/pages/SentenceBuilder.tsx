@@ -1,8 +1,10 @@
+import type { Profession } from "@/game/vocabularyData";
 import React, { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { filterBySelectedLevels } from "@/redesign/selection";
 import SEOHead from "@/components/SEOHead";
 import { useRedesignStrings } from "@/redesign/strings";
 import { useAutoStartFromHome } from "@/redesign/useAutoStart";
+import { jobLabelKey } from "@/redesign/data";
 import { FILL_QUESTIONS, filterByProfession, filterByLevel, type Level } from "@/game/vocabularyData";
 import { useProfessionFilter } from "@/hooks/useProfessionFilter";
 import ProfessionFilter from "@/components/ProfessionFilter";
@@ -47,7 +49,7 @@ interface SentencePair {
   start: string;
   end: string;
   matched: boolean;
-  profession: string;
+  profession: Profession;
 }
 
 function splitSentence(sentence: string): { start: string; end: string } {
@@ -472,7 +474,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
                       {lang === "ko" ? "🇰🇷" : lang === "pl" ? "🇵🇱" : lang === "en" ? "🇬🇧" : lang === "uk" ? "🇺🇦" : lang === "sk" ? "🇸🇰" : "🇨🇿"}{" "}
                       {lang === "ko" ? pair.translationKo : lang === "pl" ? pair.translationPl : lang === "en" ? pair.translationEn : lang === "uk" ? pair.translationUk : lang === "sk" ? pair.translationSk : pair.translation}
                     </p>
-                    <span className="font-body text-[7px] sm:text-[8px] text-muted-foreground/60">[{pair.profession}]</span>
+                    <span className="font-body text-[7px] sm:text-[8px] text-muted-foreground/60">[{t(jobLabelKey(pair.profession))}]</span>
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-body text-sm font-bold text-foreground whitespace-nowrap">
                         🇩🇪 {pair.start}

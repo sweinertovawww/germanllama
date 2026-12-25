@@ -1,3 +1,4 @@
+import { useRedesignStrings } from "@/redesign/strings";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Move, Star, Timer, SkullIcon } from "lucide-react";
@@ -19,11 +20,12 @@ function RuleItem({ icon, title, text }: { icon: ReactNode; title: string; text:
 
 const LlamaLabyrinthPage = () => {
   const { t } = useLanguage();
+  const r = useRedesignStrings();
 
   return (
     <>
       <SEOHead
-        title="Llama Labyrint | GermanLlama"
+        title={`${r.games.labyrint.name} | GermanLlama`}
         description={t("llamaLabyrinthSeoDesc")}
         canonical="/start-from-beginning/verbs/llama-labyrint"
       />
@@ -34,7 +36,7 @@ const LlamaLabyrinthPage = () => {
         >
           <ArrowLeft className="w-3.5 h-3.5" /> {t("back")}
         </Link>
-        <h1 className="font-game text-sm sm:text-lg text-foreground mb-3">🦙 Llama Labyrint</h1>
+        <h1 className="font-game text-sm sm:text-lg text-foreground mb-3">🦙 {r.games.labyrint.name}</h1>
 
         <div className="mb-4 sm:mb-6">
           <div className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground rounded-t-2xl px-4 sm:px-8 py-2 sm:py-2.5 text-center">

@@ -52,7 +52,7 @@ const LlamaJumpPage = () => {
                 text={t("ruleJumpText")}
               />
               <RuleItem
-                icon={<img src={sombreroIcon} alt="Sombréro" className="w-8 h-8 sm:w-10 sm:h-10" />}
+                icon={<img src={sombreroIcon} alt="" className="w-8 h-8 sm:w-10 sm:h-10" />}
                 title={t("ruleSombreroTitle")}
                 text={t("ruleSombreroText")}
               />

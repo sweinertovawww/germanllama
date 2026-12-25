@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { type TileItem } from "./types";
 
 interface ScrabbleTilePoolProps {
@@ -12,9 +13,10 @@ const ScrabbleTilePool = memo(function ScrabbleTilePool({
   selectedTile,
   onTileClick,
 }: ScrabbleTilePoolProps) {
+  const { t } = useLanguage();
   return (
     <div className="px-2">
-      <h3 className="font-body font-bold text-sm text-foreground mb-2 text-center">Písmena</h3>
+      <h3 className="font-body font-bold text-sm text-foreground mb-2 text-center">{t("lettersLabel")}</h3>
       <div className="flex flex-wrap justify-center gap-2">
         {tilePool.map(tile => (
           <div

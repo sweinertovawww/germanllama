@@ -1103,7 +1103,7 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
 
       <p className="text-muted-foreground text-xs hidden sm:block">
         {t("useKeys")} <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">↑</kbd> {t("orKey")}{" "}
-        <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">SPACE</kbd> {t("forJump")}
+        <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">{t("spaceKey")}</kbd> {t("forJump")}
       </p>
 
       {!isFullscreen && <div className="w-full max-w-xs mt-2">

@@ -15,7 +15,7 @@ function getTranslation(lang: Lang, pair: MatchedPairData["pair"], side: "a" | "
 
 const MatchedPair: React.FC<MatchedPairProps> = ({ data }) => {
   const { pair } = data;
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const isSynonym = pair.type === "synonym";
 
   return (
@@ -36,7 +36,7 @@ const MatchedPair: React.FC<MatchedPairProps> = ({ data }) => {
               : "bg-accent/20 text-accent-foreground"
           }`}
         >
-          {isSynonym ? "Synonym" : "Antonym"}
+          {t(isSynonym ? "synonymLabel" : "antonymLabel")}
         </span>
       </div>
 

@@ -1,3 +1,4 @@
+import { useRedesignStrings } from "@/redesign/strings";
 import React from "react";
 import SEOHead from "@/components/SEOHead";
 import GameSEOContent from "@/components/GameSEOContent";
@@ -7,20 +8,21 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const Wortpaare = () => {
   const { t, lang } = useLanguage();
+  const r = useRedesignStrings();
 
   return (
     <>
       <SEOHead
-        title="Slovní páry – synonyma a antonyma | GermanLlama"
-        description="Procvičuj německá synonyma a antonyma zábavnou formou. Přiřazuj slovní páry a zlepši si slovní zásobu. Zdarma a bez registrace."
+        title={lang === "cs" ? "Slovní páry – synonyma a antonyma | GermanLlama" : `${r.games.pary.name} | GermanLlama`}
+        description={lang === "cs" ? "Procvičuj německá synonyma a antonyma zábavnou formou. Přiřazuj slovní páry a zlepši si slovní zásobu. Zdarma a bez registrace." : r.games.pary.desc}
         canonical="/wortpaare"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "VideoGame",
-          name: "Slovní páry",
-          description: "Hra na přiřazování německých synonym a antonym",
+          name: r.games.pary.name,
+          description: r.games.pary.desc,
           url: "https://www.germanllama.com/wortpaare",
-          inLanguage: "cs",
+          inLanguage: lang,
           genre: "Educational",
           playMode: "SinglePlayer",
         }}

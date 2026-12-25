@@ -4,7 +4,8 @@ import GameSEOContent from "@/components/GameSEOContent";
 import { PROFESSION_LIST, type Profession, FILL_QUESTIONS, getAllFlashCards } from "@/game/vocabularyData";
 import { Gamepad2, Layers, Brain, PuzzleIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { JOBS } from "@/redesign/data";
+import { jobLabelKey } from "@/redesign/data";
+import { useRedesignStrings } from "@/redesign/strings";
 import { saveProfessions } from "@/redesign/selection";
 import type { FromHomeState } from "@/redesign/useAutoStart";
 import type { Lang } from "@/i18n/translations";
@@ -19,16 +20,19 @@ interface ProfessionPageData {
   h1En: string;
   h1Pl: string;
   h1Uk?: string;
+  h1Sk: string;
   intro: string;
   introKo: string;
   introEn: string;
   introPl: string;
   introUk?: string;
+  introSk: string;
   tips: string[];
   tipsKo: string[];
   tipsEn: string[];
   tipsPl: string[];
   tipsUk?: string[];
+  tipsSk: string[];
 }
 
 const PAGES: Record<string, ProfessionPageData> = {
@@ -72,6 +76,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Спробуй Llama Run та відпрацюй артиклі (der Gabelstapler, das Regal...)",
       "У складанні речень навчишся практичним вказівкам начальника",
     ],
+    h1Sk: "Nemčina pre skladníkov",
+    introSk: "Pracuješ v sklade v Nemecku? Nauč sa slovíčka, ktoré budeš počuť každý deň – od regálov a paliet až po pokyny šéfa. Všetko hrou a zadarmo.",
+    tipsSk: [
+      "Začni s kartičkami a nauč sa základné slovíčka pre sklad",
+      "Prejdi na Llama Run a precvič si členy (der Gabelstapler, das Regal...)",
+      "V skladaní viet sa naučíš praktické pokyny šéfa",
+    ],
   },
   automechanik: {
     professionId: "automechanik",
@@ -112,6 +123,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Картки допоможуть з назвами автодеталей та інструментів",
       "У Llama Run відпрацюй артиклі — der Motor, die Bremse, das Getriebe",
       "Складання речень навчить спілкуватися з клієнтами",
+    ],
+    h1Sk: "Nemčina pre automechanikov",
+    introSk: "Pracuješ v autoservise v Nemecku alebo Rakúsku? Nauč sa názvy dielov, náradia a frázy na komunikáciu so zákazníkmi aj kolegami.",
+    tipsSk: [
+      "Kartičky ti pomôžu s názvami autodielov a náradia",
+      "V Llama Run si precvičíš členy – der Motor, die Bremse, das Getriebe",
+      "Skladanie viet ťa naučí komunikovať so zákazníkmi",
     ],
   },
   stavba: {
@@ -154,6 +172,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "У грі на пам'ять запам'ятаєш пари по-німецьки",
       "Складання речень підготує тебе до вказівок на майданчику",
     ],
+    h1Sk: "Nemčina na stavbe",
+    introSk: "Stavba v Nemecku? Nauč sa slovíčka pre materiály, náradie a bezpečnosť práce. Dohovor sa s parťákom aj stavbyvedúcim.",
+    tipsSk: [
+      "Začni s kartičkami na stavebné materiály a náradie",
+      "V pexese si zapamätáš dvojice slovíčok v nemčine a slovenčine",
+      "Skladanie viet ťa pripraví na pokyny na stavbe",
+    ],
   },
   gastro: {
     professionId: "gastro",
@@ -194,6 +219,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Картки на їжу, напої та кухонне обладнання",
       "Llama Run допоможе з артиклями — der Teller, die Gabel, das Messer",
       "Складання речень симулює реальні замовлення гостей",
+    ],
+    h1Sk: "Nemčina pre gastro",
+    introSk: "Pracuješ v reštaurácii, hoteli alebo kuchyni? Nauč sa objednávky, jedálny lístok a komunikáciu s hosťami aj kolegami v kuchyni.",
+    tipsSk: [
+      "Kartičky na jedlo, nápoje a kuchynské vybavenie",
+      "Llama Run ti pomôže s členmi – der Teller, die Gabel, das Messer",
+      "Skladanie viet simuluje skutočné objednávky hostí",
     ],
   },
   sestra: {
@@ -236,6 +268,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "У Llama Run відпрацюй артиклі — der Patient, die Spritze, das Medikament",
       "Складання речень навчить розмовляти з пацієнтами",
     ],
+    h1Sk: "Nemčina pre zdravotné sestry",
+    introSk: "Pracuješ v zdravotníctve v Nemecku? Nauč sa komunikovať s pacientmi, lekármi a kolegami. Slovíčka pre starostlivosť, lieky a vyšetrenia.",
+    tipsSk: [
+      "Začni s kartičkami na zdravotnícke pojmy",
+      "V Llama Run si precvičíš členy – der Patient, die Spritze, das Medikament",
+      "Skladanie viet ťa naučí hovoriť s pacientmi",
+    ],
   },
   truhlar: {
     professionId: "truhlář",
@@ -276,6 +315,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Картки навчать назвам інструментів та матеріалів",
       "У Llama Run відпрацюй артиклі — der Hobel, die Säge, das Brett",
       "Складання речень підготує до замовлень та спілкування",
+    ],
+    h1Sk: "Nemčina pre stolárov",
+    introSk: "Pracuješ v stolárskej dielni v Nemecku? Nauč sa názvy drevín, nástrojov, spojovacieho materiálu a frázy na komunikáciu so zákazníkmi.",
+    tipsSk: [
+      "Kartičky ťa naučia názvy náradia a materiálov",
+      "V Llama Run si precvičíš členy – der Hobel, die Säge, das Brett",
+      "Skladanie viet ťa pripraví na zákazky a komunikáciu",
     ],
   },
   instalater: {
@@ -318,6 +364,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "У Llama Run відпрацюй артиклі — der Hahn, die Leitung, das Ventil",
       "Складання речень навчить роботи з клієнтами",
     ],
+    h1Sk: "Nemčina pre inštalatérov",
+    introSk: "Montáže v Nemecku? Nauč sa slovíčka pre potrubia, armatúry, kúrenie a komunikáciu so zákazníkmi aj kolegami na stavbe.",
+    tipsSk: [
+      "Začni s kartičkami na inštalatérske názvoslovie",
+      "V Llama Run si precvičíš členy – der Hahn, die Leitung, das Ventil",
+      "Skladanie viet ťa naučí jednať so zákazníkmi",
+    ],
   },
   elektrikar: {
     professionId: "elektrikář",
@@ -358,6 +411,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Картки для електромонтажних матеріалів та інструментів",
       "У Llama Run відпрацюй артиклі — der Schalter, die Sicherung, das Kabel",
       "Складання речень підготує до спілкування на майданчику",
+    ],
+    h1Sk: "Nemčina pre elektrikárov",
+    introSk: "Pracuješ ako elektrikár v Nemecku? Nauč sa názvy komponentov, nástrojov a frázy pre bezpečnosť práce.",
+    tipsSk: [
+      "Kartičky na elektroinštalačný materiál a náradie",
+      "V Llama Run si precvičíš členy – der Schalter, die Sicherung, das Kabel",
+      "Skladanie viet ťa pripraví na komunikáciu na stavbe",
     ],
   },
   pokladni: {
@@ -400,6 +460,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "У Llama Run відпрацюй артиклі — der Kassenbon, die Karte, das Wechselgeld",
       "Складання речень симулює реальні ситуації на касі",
     ],
+    h1Sk: "Nemčina pre pokladníkov",
+    introSk: "Pracuješ za pokladnicou v Nemecku? Nauč sa frázy na obsluhu zákazníkov, reklamácie, platby a každodennú komunikáciu.",
+    tipsSk: [
+      "Kartičky ťa naučia základné frázy pre zákazníkov",
+      "V Llama Run si precvičíš členy – der Kassenbon, die Karte, das Wechselgeld",
+      "Skladanie viet simuluje skutočné situácie pri pokladnici",
+    ],
   },
   uklizecka: {
     professionId: "uklízečka",
@@ -440,6 +507,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Починай з карток для засобів та інструментів прибирання",
       "У Llama Run відпрацюй артиклі — der Besen, die Seife, das Putzmittel",
       "Складання речень навчить розуміти вказівки",
+    ],
+    h1Sk: "Nemčina pre upratovačky",
+    introSk: "Pracuješ v upratovaní v Nemecku? Nauč sa názvy čistiacich prostriedkov, nástrojov a frázy na komunikáciu s nadriadenými.",
+    tipsSk: [
+      "Začni s kartičkami na čistiace prostriedky a pomôcky",
+      "V Llama Run si precvičíš členy – der Besen, die Seife, das Putzmittel",
+      "Skladanie viet ťa naučí rozumieť pokynom",
     ],
   },
   kancelar: {
@@ -482,6 +556,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "У Llama Run відпрацюй артиклі — der Drucker, die Besprechung, das Dokument",
       "Складання речень навчить писати листи та вести переговори",
     ],
+    h1Sk: "Nemčina v kancelárii",
+    introSk: "Pracuješ v kancelárii v Nemecku? Nauč sa frázy pre e-maily, stretnutia, telefonáty a komunikáciu s kolegami.",
+    tipsSk: [
+      "Kartičky na kancelársku slovnú zásobu",
+      "V Llama Run si precvičíš členy – der Drucker, die Besprechung, das Dokument",
+      "Skladanie viet ťa naučí písať e-maily a viesť jednania",
+    ],
   },
   zahradnik: {
     professionId: "zahradník",
@@ -522,6 +603,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Починай з карток для рослин та садових інструментів",
       "У Llama Run відпрацюй артиклі — der Rasen, die Pflanze, das Beet",
       "Складання речень підготує до замовлень клієнтів",
+    ],
+    h1Sk: "Nemčina pre záhradníkov",
+    introSk: "Pracuješ v záhradníctve v Nemecku? Nauč sa názvy rastlín, náradia a frázy na komunikáciu so zákazníkmi aj kolegami.",
+    tipsSk: [
+      "Začni s kartičkami na rastliny a záhradné náradie",
+      "V Llama Run si precvičíš členy – der Rasen, die Pflanze, das Beet",
+      "Skladanie viet ťa pripraví na zákazky zákazníkov",
     ],
   },
   ucitel: {
@@ -564,6 +652,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "У Llama Run відпрацюй артиклі — der Schüler, die Tafel, das Zeugnis",
       "Складання речень навчить спілкуватися з батьками",
     ],
+    h1Sk: "Nemčina pre učiteľov",
+    introSk: "Učíš v Nemecku alebo to plánuješ? Nauč sa slovíčka pre školu, vyučovanie a komunikáciu s rodičmi, žiakmi aj kolegami.",
+    tipsSk: [
+      "Kartičky na školskú slovnú zásobu",
+      "V Llama Run si precvičíš členy – der Schüler, die Tafel, das Zeugnis",
+      "Skladanie viet ťa naučí komunikovať s rodičmi",
+    ],
   },
   kadernik: {
     professionId: "kadeřník",
@@ -604,6 +699,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "Картки навчать назвам процедур та інструментів",
       "У Llama Run відпрацюй артиклі — der Föhn, die Schere, das Shampoo",
       "Складання речень симулює розмову з клієнтом",
+    ],
+    h1Sk: "Nemčina pre kaderníkov",
+    introSk: "Pracuješ v kaderníctve v Nemecku? Nauč sa frázy na komunikáciu so zákazníkmi – od konzultácie až po platenie.",
+    tipsSk: [
+      "Kartičky ťa naučia názvy procedúr a nástrojov",
+      "V Llama Run si precvičíš členy – der Föhn, die Schere, das Shampoo",
+      "Skladanie viet simuluje rozhovor so zákazníkom",
     ],
   },
   haseni: {
@@ -646,6 +748,13 @@ const PAGES: Record<string, ProfessionPageData> = {
       "У Llama Run відпрацюй артиклі — der Feuerlöscher, die Sprinkleranlage, das Löschmittel",
       "Складання речень підготує до інструктажів з безпеки",
     ],
+    h1Sk: "Nemčina pre hasiace systémy",
+    introSk: "Pracuješ s hasiacimi systémami v Nemecku? Nauč sa odborné názvoslovie pre inštaláciu, údržbu a bezpečnostné predpisy.",
+    tipsSk: [
+      "Začni s kartičkami na hasiacu techniku",
+      "V Llama Run si precvičíš členy – der Feuerlöscher, die Sprinkleranlage, das Löschmittel",
+      "Skladanie viet ťa pripraví na bezpečnostné školenia",
+    ],
   },
 };
 
@@ -656,6 +765,7 @@ const WAREHOUSE_TITLE: Record<Lang, string> = {
 const ProfessionLanding = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLanguage();
+  const r = useRedesignStrings();
   const page = slug ? PAGES[slug] : undefined;
 
   if (!page) return <Navigate to="/nemcina-do-prace" replace />;
@@ -667,13 +777,12 @@ const ProfessionLanding = () => {
   const sampleWords = profCards.slice(0, 10).map(v => ({ german: v.german, translation: lang === "ko" ? v.ko : lang === "pl" ? (v.pl ?? v.czech) : lang === "en" ? (v.en ?? v.czech) : lang === "uk" ? (v.uk ?? v.en ?? v.czech) : lang === "sk" ? (v.sk ?? v.czech) : v.czech }));
   const totalVocab = profCards.length;
 
-  const h1 = lang === "ko" ? page.h1Ko : lang === "en" ? page.h1En : lang === "pl" ? page.h1Pl : lang === "uk" ? (page.h1Uk ?? page.h1En) : page.h1;
-  const intro = lang === "ko" ? page.introKo : lang === "en" ? page.introEn : lang === "pl" ? page.introPl : lang === "uk" ? (page.introUk ?? page.introEn) : page.intro;
-  const tips = lang === "ko" ? page.tipsKo : lang === "en" ? page.tipsEn : lang === "pl" ? page.tipsPl : lang === "uk" ? (page.tipsUk ?? page.tipsEn) : page.tips;
+  const h1 = lang === "ko" ? page.h1Ko : lang === "en" ? page.h1En : lang === "pl" ? page.h1Pl : lang === "uk" ? (page.h1Uk ?? page.h1En) : lang === "sk" ? page.h1Sk : page.h1;
+  const intro = lang === "ko" ? page.introKo : lang === "en" ? page.introEn : lang === "pl" ? page.introPl : lang === "uk" ? (page.introUk ?? page.introEn) : lang === "sk" ? page.introSk : page.intro;
+  const tips = lang === "ko" ? page.tipsKo : lang === "en" ? page.tipsEn : lang === "pl" ? page.tipsPl : lang === "uk" ? (page.tipsUk ?? page.tipsEn) : lang === "sk" ? page.tipsSk : page.tips;
 
   // The warehouse page uses the general vocabulary, so it needs its own job name.
-  const jobKey = JOBS.find(j => j.id === page.professionId)?.labelKey;
-  const title = lang === "cs" || !jobKey ? page.title : slug === "skladnik" ? WAREHOUSE_TITLE[lang] : t(jobKey);
+  const title = lang === "cs" ? page.title : slug === "skladnik" ? WAREHOUSE_TITLE[lang] : t(jobLabelKey(page.professionId));
 
   // Games opened from here use this page's job and start right away, like "Hrát!" on the homepage
   const fromHome: FromHomeState = { fromHome: true };
@@ -682,19 +791,24 @@ const ProfessionLanding = () => {
     window.scrollTo(0, 0);
   };
 
+  // Czech has its own search texts, the other languages reuse the translated heading and intro
+  const metaTitle = lang === "cs" ? page.metaTitle : `${h1} | GermanLlama`;
+  const metaDesc = lang === "cs" ? page.metaDesc : intro;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: page.metaTitle,
-    description: page.metaDesc,
+    name: metaTitle,
+    description: metaDesc,
+    inLanguage: lang,
     url: `https://www.germanllama.com/nemcina-do-prace/${slug}`,
   };
 
   return (
     <>
       <SEOHead
-        title={page.metaTitle}
-        description={page.metaDesc}
+        title={metaTitle}
+        description={metaDesc}
         canonical={`/nemcina-do-prace/${slug}`}
         jsonLd={jsonLd}
       />
@@ -746,8 +860,8 @@ const ProfessionLanding = () => {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
           {[
             { to: "/llama-run", icon: <Gamepad2 className="w-6 h-6" />, label: "Llama Run" },
-            { to: "/flashcards", icon: <Layers className="w-6 h-6" />, label: "Flash Cards" },
-            { to: "/pexeso", icon: <Brain className="w-6 h-6" />, label: lang === "ko" ? "메모리" : "Pexeso" },
+            { to: "/flashcards", icon: <Layers className="w-6 h-6" />, label: r.games.karticky.name },
+            { to: "/pexeso", icon: <Brain className="w-6 h-6" />, label: r.games.pexeso.name },
             { to: "/skladani-vet", icon: <PuzzleIcon className="w-6 h-6" />, label: t("sentenceBuilderName") },
           ].map((game) => (
             <Link
