@@ -5,6 +5,8 @@ import { type Profession, type Level, PROFESSION_LIST } from "@/game/vocabularyD
 import { generateCrossword, getWordsForProfession, type CrosswordData, type PlacedWord } from "./crosswordGenerator";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { currentShareUrl } from "@/lib/utils";
+import { useProfessionFilter } from "@/hooks/useProfessionFilter";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import ScrabbleLobby from "./ScrabbleLobby";
 import ScrabbleGrid from "./ScrabbleGrid";
 import ScrabbleClues from "./ScrabbleClues";
@@ -47,7 +49,8 @@ interface ScrabbleGameProps {
 export default function ScrabbleGame({ onGameComplete, challengeMode = false, initialProfession, levelOverride }: ScrabbleGameProps) {
   const { t, lang } = useLanguage();
   const [phase, setPhase] = useState<GamePhase>("lobby");
-  const [selectedProfessions, setSelectedProfessions] = useState<Profession[]>([]);
+  const profFilter = useProfessionFilter();
+  const selectedProfessions = profFilter.selected;
   const [crossword, setCrossword] = useState<CrosswordData | null>(null);
 
   // Confirmed (correct) cells
@@ -98,7 +101,6 @@ export default function ScrabbleGame({ onGameComplete, challengeMode = false, in
     setActiveWordNum(null);
     setCursorPos(0);
     setTilePool(buildTilePool(cw));
-    setSelectedProfessions(profs);
     setPhase("playing");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -113,12 +115,6 @@ export default function ScrabbleGame({ onGameComplete, challengeMode = false, in
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
-
-  const toggleProfession = useCallback((p: Profession) => {
-    setSelectedProfessions(prev =>
-      prev.includes(p) ? prev.filter(x => x !== p) : [...prev, p]
-    );
-  }, []);
 
   const buildTilePool = useCallback((cw: CrosswordData): TileItem[] => {
     const cellLetters: Record<string, string> = {};
@@ -154,6 +150,7 @@ export default function ScrabbleGame({ onGameComplete, challengeMode = false, in
     setTilePool(buildTilePool(cw));
     setPhase("playing");
   }, [selectedProfessions, buildTilePool]);
+  useAutoStartFromHome(startGame, !challengeMode);
 
   // Get cells for a placed word
   const getWordCells = useCallback((p: PlacedWord): string[] => {
@@ -525,10 +522,11 @@ export default function ScrabbleGame({ onGameComplete, challengeMode = false, in
   // Cell numbers for crossword
   const cellNumbers = useMemo(() => {
     if (!crossword) return {};
-    const nums: Record<string, number> = {};
+    const nums: Record<string, string> = {};
     for (const p of crossword.placed) {
       const key = `${p.row}-${p.col}`;
-      if (!nums[key]) nums[key] = p.number;
+      // Two words can start in the same cell: show both numbers
+      nums[key] = nums[key] ? `${nums[key]}/${p.number}` : String(p.number);
     }
     return nums;
   }, [crossword]);
@@ -564,9 +562,9 @@ export default function ScrabbleGame({ onGameComplete, challengeMode = false, in
   if (phase === "lobby") {
     return <ScrabbleLobby
       selected={selectedProfessions}
-      onToggle={toggleProfession}
-      onSelectAll={() => setSelectedProfessions([])}
-      isAllSelected={selectedProfessions.length === 0}
+      onToggle={profFilter.toggle}
+      onSelectAll={profFilter.selectAll}
+      isAllSelected={profFilter.isAllSelected}
       onStart={startGame}
       groupColors={GROUP_COLORS}
     />;

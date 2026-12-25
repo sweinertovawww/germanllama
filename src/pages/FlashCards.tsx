@@ -1,4 +1,8 @@
 import { useState, useMemo, useCallback } from "react";
+import SEOHead from "@/components/SEOHead";
+import { useRedesignStrings } from "@/redesign/strings";
+import { filterBySelectedLevels } from "@/redesign/selection";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { ChevronLeft, ChevronRight, BookOpen, ArrowLeft, Gamepad2 } from "lucide-react";
 import { getAllFlashCards, filterByProfession, type FlashCard, type Profession } from "@/game/vocabularyData";
 import germanLlamaLogo from "@/assets/germanllama-logo.png";
@@ -29,6 +33,7 @@ function getCardFace(card: FlashCard, language: Lang): string {
 type Category = "mix" | "nouns" | "sentences";
 
 const FlashCards = () => {
+  const r = useRedesignStrings();
   const { t, lang, targetLanguage } = useLanguage();
   const allCardsRaw = useMemo(() => getAllFlashCards(), []);
   const profFilter = useProfessionFilter();
@@ -40,7 +45,7 @@ const FlashCards = () => {
   const [flipped, setFlipped] = useState(false);
 
   const startGame = useCallback(() => {
-    let filtered = filterByProfession(allCardsRaw, profFilter.selected);
+    let filtered = filterBySelectedLevels(filterByProfession(allCardsRaw, profFilter.selected));
     if (filtered.length === 0) {
       filtered = allCardsRaw.filter(c => c.profession === "obecné");
     }
@@ -50,6 +55,7 @@ const FlashCards = () => {
     setCategory("mix");
     setInLobby(false);
   }, [allCardsRaw, profFilter.selected]);
+  useAutoStartFromHome(startGame);
 
   const goToLobby = useCallback(() => {
     setInLobby(true);
@@ -69,7 +75,7 @@ const FlashCards = () => {
 
   const handleCategoryChange = useCallback(
     (cat: Category) => {
-      const filtered = filterByProfession(allCardsRaw, profFilter.selected);
+      const filtered = filterBySelectedLevels(filterByProfession(allCardsRaw, profFilter.selected));
       const byCat = filteredByCategory(cat, filtered);
       setCategory(cat);
       setFlipped(false);
@@ -93,6 +99,7 @@ const FlashCards = () => {
 
   return (
     <section className="py-4 sm:py-8 px-3 sm:px-4">
+      <SEOHead title={`${r.games.karticky.name} | GermanLlama`} description={r.games.karticky.desc} canonical="/flashcards" />
       <div className="max-w-4xl mx-auto">
         {/* Instructions box */}
         <div className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground rounded-t-2xl px-4 sm:px-8 py-2 sm:py-2.5 text-center">

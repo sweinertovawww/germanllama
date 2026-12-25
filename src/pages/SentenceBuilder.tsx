@@ -1,4 +1,8 @@
 import React, { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import { filterBySelectedLevels } from "@/redesign/selection";
+import SEOHead from "@/components/SEOHead";
+import { useRedesignStrings } from "@/redesign/strings";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { FILL_QUESTIONS, filterByProfession, filterByLevel, type Level } from "@/game/vocabularyData";
 import { useProfessionFilter } from "@/hooks/useProfessionFilter";
 import ProfessionFilter from "@/components/ProfessionFilter";
@@ -13,6 +17,7 @@ import {
   useSensor,
   useSensors,
   DragStartEvent,
+  DragOverEvent,
   DragEndEvent,
 } from "@dnd-kit/core";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -120,7 +125,7 @@ function DraggableEnd({
         isDragging
           ? "opacity-30 border-primary/30 bg-muted/50"
           : selected
-            ? "border-primary bg-primary/10 shadow-md ring-2 ring-primary/30"
+            ? "border-gold bg-sel-soft shadow-md ring-2 ring-gold/40"
             : disabled
               ? "opacity-40 border-border bg-muted/30 cursor-default"
               : "border-border bg-card hover:border-primary/50 hover:shadow-sm"
@@ -157,18 +162,18 @@ function DroppableSlot({
     <div
       ref={setNodeRef}
       onClick={onTap}
-      className={`min-h-[44px] sm:min-h-[44px] rounded-lg border-2 border-dashed px-3 py-2.5 sm:px-4 sm:py-2.5 transition-all flex items-center ${
+      className={`min-h-[44px] sm:min-h-[44px] rounded-lg border-2 px-3 py-2.5 sm:px-4 sm:py-2.5 transition-all flex items-center ${
         matched
-          ? "border-primary bg-primary/10 border-solid"
+          ? "border-solid border-leaf bg-leaf-soft"
           : isOver
-            ? "border-primary bg-primary/5 scale-[1.02] border-primary"
+            ? "border-dashed border-primary bg-primary/5 scale-[1.02]"
             : clickable
-              ? "border-primary/50 bg-primary/5 cursor-pointer animate-pulse"
-              : "border-border bg-muted/30"
+              ? "border-dashed border-primary/50 bg-primary/5 cursor-pointer animate-pulse"
+              : "border-dashed border-border bg-muted/30"
       }`}
     >
       {matched ? (
-        <span className="font-body text-sm font-bold text-primary">{matchedText}</span>
+        <span className="font-body text-sm font-bold text-leaf">{matchedText}</span>
       ) : clickable ? (
         <span className="font-body text-xs text-primary font-semibold">{t("tapHere")}</span>
       ) : (
@@ -188,10 +193,11 @@ interface SentenceBuilderProps {
 
 const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride }: SentenceBuilderProps) => {
   const isMobile = useIsMobile();
+  const r = useRedesignStrings();
   const { t, lang } = useLanguage();
   const profFilter = useProfessionFilter();
   const filteredQuestions = useMemo(
-    () => levelOverride ? filterByLevel(FILL_QUESTIONS, levelOverride) : filterByProfession(FILL_QUESTIONS, profFilter.selected),
+    () => levelOverride ? filterByLevel(FILL_QUESTIONS, levelOverride) : filterBySelectedLevels(filterByProfession(FILL_QUESTIONS, profFilter.selected)),
     [profFilter.selected, levelOverride]
   );
   // --- localStorage persistence ---
@@ -258,6 +264,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
     setSelectedEndId(null);
     setInLobby(false);
   }, [filteredQuestions, popRound]);
+  useAutoStartFromHome(startGame, !challengeMode);
 
   const goToLobby = useCallback(() => {
     setInLobby(true);
@@ -285,7 +292,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
     setSelectedEndId(null);
   }, []);
 
-  const handleDragOver = useCallback((event: any) => {
+  const handleDragOver = useCallback((event: DragOverEvent) => {
     setOverSlotId(event.over?.id ? String(event.over.id) : null);
   }, []);
 
@@ -380,6 +387,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
 
   return (
     <>
+      {!challengeMode && <SEOHead title={`${r.games.vety.name} | GermanLlama`} description={r.games.vety.desc} canonical="/skladani-vet" />}
       {/* Rules */}
       <section className="py-4 sm:py-8 px-3 sm:px-4">
         <div className="max-w-4xl mx-auto">
@@ -457,7 +465,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
                   <div
                     key={pair.id}
                     className={`rounded-xl border-2 p-3 sm:p-4 transition-all ${
-                      pair.matched ? "border-primary/40 bg-primary/5" : "border-border bg-card"
+                      pair.matched ? "border-leaf/50 bg-leaf-soft/60" : "border-border bg-card"
                     }`}
                   >
                     <p className="font-body text-xs text-muted-foreground mb-1.5 italic">

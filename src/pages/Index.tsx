@@ -26,13 +26,13 @@ const Index = () => {
       <SEOHead
         title="Llama Run – němčina hrou | GermanLlama"
         description="Skákej s lamou a uč se německá slovíčka a členy. Zábavná hra pro úroveň A2+. Zdarma a bez registrace."
-        canonical="/"
+        canonical="/llama-run"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "VideoGame",
           name: "Llama Run",
           description: "Skákací hra pro učení německých slovíček a členů",
-          url: "https://www.germanllama.com/",
+          url: "https://www.germanllama.com/llama-run",
           inLanguage: "cs",
           genre: "Educational",
           playMode: "SinglePlayer",

@@ -70,7 +70,7 @@ function PoolTile({
         isDragging
           ? "opacity-30 border-primary/30 bg-muted/50"
           : selected
-            ? "border-primary bg-primary/10 shadow-md ring-2 ring-primary/30"
+            ? "border-gold bg-sel-soft shadow-md ring-2 ring-gold/40"
             : hintActive
               ? "border-primary/50 bg-primary/5 ring-2 ring-primary/20 animate-pulse"
               : "border-border bg-card hover:border-primary/50 hover:shadow-sm"
@@ -115,7 +115,7 @@ function Slot({
             : isOver
               ? "border-primary bg-primary/10 scale-[1.03]"
               : selected
-                ? "border-primary bg-primary/10 shadow-md ring-2 ring-primary/30 cursor-pointer"
+                ? "border-gold bg-sel-soft shadow-md ring-2 ring-gold/40 cursor-pointer"
                 : hintActive
                   ? "border-primary/50 bg-primary/5 cursor-pointer border-dashed animate-pulse"
                   : "border-border bg-muted/30 border-dashed cursor-pointer hover:border-primary/40"

@@ -14,10 +14,26 @@ export default {
     },
     extend: {
       fontFamily: {
-        game: ['Press Start 2P', 'monospace'],
-        body: ['Quicksand', 'sans-serif'],
+        // Pixelová dílna: the old pixel/rounded fonts are swapped for Nunito + Rubik,
+        // so every existing game picks up the new look without per-game changes.
+        game: ['Nunito', 'Noto Sans KR', 'sans-serif'],
+        body: ['Rubik', 'Noto Sans KR', 'system-ui', 'sans-serif'],
+        display: ['Nunito', 'Noto Sans KR', 'sans-serif'],
       },
       colors: {
+        paper: "#F5FBF9",
+        ink: { DEFAULT: "#1D1B16", soft: "#5E584C", muted: "#3D392F" },
+        gold: { DEFAULT: "#F9A21F", soft: "#E1F4F0" },
+        turq: "#1DAF92",
+        // step numbers 1., 2., 3.
+        num: "#A8E6DA",
+        // anything the user has selected or tapped
+        sel: { DEFAULT: "#FFD6A0", soft: "#FFEBD0" },
+        signal: "#15846E",
+        meadow: "#DDEFC4",
+        // "correct / matched" state in games (green), separate from the turquoise primary
+        leaf: { DEFAULT: "#2E7D4F", soft: "#E3F1DA" },
+        sand: { DEFAULT: "#E4EFEC", line: "#A39A85", text: "#6B6455" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

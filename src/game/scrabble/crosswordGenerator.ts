@@ -1,4 +1,5 @@
-import { QUESTIONS, type Profession, type Level } from "@/game/vocabularyData";
+import { QUESTIONS, filterByLevel, filterByProfession, type Profession, type Level } from "@/game/vocabularyData";
+import { filterBySelectedLevels } from "@/redesign/selection";
 
 export interface WordEntry {
   german: string;
@@ -27,6 +28,13 @@ export interface CrosswordData {
   cols: number;
 }
 
+/** Board limits in cells, so the whole crossword fits on a small phone. */
+export const MAX_COLS = 8;
+export const MAX_ROWS = 10;
+const MIN_WORD_LENGTH = 3;
+const MAX_WORD_LENGTH = Math.max(MAX_COLS, MAX_ROWS);
+const MAX_ATTEMPTS = 60;
+
 const ARTICLES = ["der", "die", "das"];
 
 function getGermanWord(text: string): string {
@@ -34,16 +42,24 @@ function getGermanWord(text: string): string {
   return m ? m[1].trim() : text.replace("?", "").trim();
 }
 
+/**
+ * Only plain one-word nouns that fit the board: no spaces, hyphens, digits
+ * or "ß" (it would turn into two letters in capitals).
+ */
+function fitsBoard(word: string): boolean {
+  return /^[A-Za-zÄÖÜäöü]+$/.test(word) && word.length >= MIN_WORD_LENGTH && word.length <= MAX_WORD_LENGTH;
+}
+
+/** A fixed level (beginner Challenge) wins; otherwise professions + the level chosen on the homepage. */
 export function getWordsForProfession(professions: Profession[], level?: Level): WordEntry[] {
   const qs = level
-    ? QUESTIONS.filter(q => q.level === level)
-    : professions.length === 0
-      ? QUESTIONS
-      : QUESTIONS.filter(q => professions.includes(q.profession));
+    ? filterByLevel(QUESTIONS, level)
+    : filterBySelectedLevels(filterByProfession(QUESTIONS, professions));
 
   return qs
+    .filter(q => fitsBoard(getGermanWord(q.text)))
     .map(q => ({
-      german: getGermanWord(q.text).toUpperCase().replace(/\s+/g, ''),
+      german: getGermanWord(q.text).toUpperCase(),
       czech: q.translation,
       ko: q.translationKo,
       en: q.translationEn ?? q.translation,
@@ -51,8 +67,7 @@ export function getWordsForProfession(professions: Profession[], level?: Level):
       uk: q.translationUk ?? q.translationEn ?? q.translation,
       sk: q.translationSk ?? q.translation,
       article: ARTICLES[q.correct],
-    }))
-    .filter(w => w.german.length >= 4 && w.german.length <= 12);
+    }));
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -64,98 +79,97 @@ function shuffle<T>(arr: T[]): T[] {
   return s;
 }
 
+interface Bounds {
+  minR: number;
+  maxR: number;
+  minC: number;
+  maxC: number;
+}
+
+function extendBounds(b: Bounds | null, length: number, row: number, col: number, dir: "H" | "V"): Bounds {
+  const endR = dir === "H" ? row : row + length - 1;
+  const endC = dir === "H" ? col + length - 1 : col;
+  if (!b) return { minR: row, maxR: endR, minC: col, maxC: endC };
+  return {
+    minR: Math.min(b.minR, row),
+    maxR: Math.max(b.maxR, endR),
+    minC: Math.min(b.minC, col),
+    maxC: Math.max(b.maxC, endC),
+  };
+}
+
+function fitsBounds(b: Bounds): boolean {
+  return b.maxC - b.minC < MAX_COLS && b.maxR - b.minR < MAX_ROWS;
+}
+
+/** Tries several random layouts and keeps the one with the most words. */
 export function generateCrossword(words: WordEntry[], maxWords = 7): CrosswordData {
-  const SIZE = 30;
+  let best: CrosswordData = { grid: [], placed: [], rows: 0, cols: 0 };
+  for (let attempt = 0; attempt < MAX_ATTEMPTS && best.placed.length < maxWords; attempt++) {
+    const layout = buildLayout(shuffle(words), maxWords);
+    if (layout.placed.length > best.placed.length) best = layout;
+  }
+  return best;
+}
+
+function buildLayout(candidates: WordEntry[], maxWords: number): CrosswordData {
+  // Twice the board in each direction, so the layout can grow either way from the centre
+  const SIZE = 2 * MAX_WORD_LENGTH + 2;
   const grid: (string | null)[][] = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
   const placed: PlacedWord[] = [];
-  const candidates = shuffle(words).slice(0, Math.max(maxWords + 5, 15));
+  let bounds: Bounds | null = null;
 
-  if (candidates.length === 0) {
-    return { grid: [], placed: [], rows: 0, cols: 0 };
-  }
+  const place = (entry: WordEntry, row: number, col: number, direction: "H" | "V", next: Bounds) => {
+    const word = entry.german;
+    for (let i = 0; i < word.length; i++) {
+      grid[direction === "H" ? row : row + i][direction === "H" ? col + i : col] = word[i];
+    }
+    placed.push({ word, entry, row, col, direction, number: placed.length + 1 });
+    bounds = next;
+  };
 
-  // Place first word horizontally in center
-  const first = candidates[0];
-  const startRow = Math.floor(SIZE / 2);
-  const startCol = Math.floor((SIZE - first.german.length) / 2);
-  for (let i = 0; i < first.german.length; i++) {
-    grid[startRow][startCol + i] = first.german[i];
-  }
-  placed.push({ word: first.german, entry: first, row: startRow, col: startCol, direction: "H", number: 1 });
-
-  // Try to place remaining words
-  for (let ci = 1; ci < candidates.length && placed.length < maxWords; ci++) {
-    const entry = candidates[ci];
-    const w = entry.german;
-    let bestPlacement: { row: number; col: number; dir: "H" | "V" } | null = null;
-
-    // Try to intersect with already placed words
+  const findSpot = (word: string): { row: number; col: number; dir: "H" | "V"; next: Bounds } | null => {
     for (const p of placed) {
+      const dir = p.direction === "H" ? "V" : "H";
       for (let pi = 0; pi < p.word.length; pi++) {
-        for (let wi = 0; wi < w.length; wi++) {
-          if (p.word[pi] !== w[wi]) continue;
-
-          // If placed word is H, try new word V (and vice versa)
-          const newDir: "H" | "V" = p.direction === "H" ? "V" : "H";
-          let newRow: number, newCol: number;
-
-          if (p.direction === "H") {
-            // Intersection at p's column startCol+pi, new word goes vertical
-            newCol = p.col + pi;
-            newRow = p.row - wi;
-          } else {
-            // Intersection at p's row startRow+pi, new word goes horizontal
-            newRow = p.row + pi;
-            newCol = p.col - wi;
-          }
-
-          if (canPlace(grid, w, newRow, newCol, newDir, placed)) {
-            bestPlacement = { row: newRow, col: newCol, dir: newDir };
-            break;
-          }
+        for (let wi = 0; wi < word.length; wi++) {
+          if (p.word[pi] !== word[wi]) continue;
+          const row = p.direction === "H" ? p.row - wi : p.row + pi;
+          const col = p.direction === "H" ? p.col + pi : p.col - wi;
+          const next = extendBounds(bounds, word.length, row, col, dir);
+          if (fitsBounds(next) && canPlace(grid, word, row, col, dir)) return { row, col, dir, next };
         }
-        if (bestPlacement) break;
       }
-      if (bestPlacement) break;
     }
+    return null;
+  };
 
-    if (bestPlacement) {
-      const { row, col, dir } = bestPlacement;
-      for (let i = 0; i < w.length; i++) {
-        const r = dir === "H" ? row : row + i;
-        const c = dir === "H" ? col + i : col;
-        grid[r][c] = w[i];
-      }
-      placed.push({ word: w, entry, row, col, direction: dir, number: placed.length + 1 });
+  for (const entry of candidates) {
+    if (placed.length >= maxWords) break;
+    const word = entry.german;
+    if (placed.length === 0) {
+      // Words longer than the board is wide can only go down
+      const dir = word.length <= MAX_COLS ? "H" : "V";
+      const start = Math.floor((SIZE - word.length) / 2);
+      const middle = Math.floor(SIZE / 2);
+      const row = dir === "H" ? middle : start;
+      const col = dir === "H" ? start : middle;
+      const next = extendBounds(null, word.length, row, col, dir);
+      if (fitsBounds(next)) place(entry, row, col, dir, next);
+      continue;
     }
+    const spot = findSpot(word);
+    if (spot) place(entry, spot.row, spot.col, spot.dir, spot.next);
   }
 
-  // Calculate bounding box
-  let minR = SIZE, maxR = 0, minC = SIZE, maxC = 0;
-  for (const p of placed) {
-    for (let i = 0; i < p.word.length; i++) {
-      const r = p.direction === "H" ? p.row : p.row + i;
-      const c = p.direction === "H" ? p.col + i : p.col;
-      minR = Math.min(minR, r);
-      maxR = Math.max(maxR, r);
-      minC = Math.min(minC, c);
-      maxC = Math.max(maxC, c);
-    }
-  }
-
-  const rows = maxR - minR + 1;
-  const cols = maxC - minC + 1;
-  const croppedGrid: (string | null)[][] = Array.from({ length: rows }, (_, r) =>
-    Array.from({ length: cols }, (_, c) => grid[minR + r][minC + c])
-  );
-
-  const adjustedPlaced = placed.map(p => ({
-    ...p,
-    row: p.row - minR,
-    col: p.col - minC,
-  }));
-
-  return { grid: croppedGrid, placed: adjustedPlaced, rows, cols };
+  if (!bounds) return { grid: [], placed: [], rows: 0, cols: 0 };
+  const { minR, maxR, minC, maxC } = bounds as Bounds;
+  return {
+    grid: grid.slice(minR, maxR + 1).map(r => r.slice(minC, maxC + 1)),
+    placed: placed.map(p => ({ ...p, row: p.row - minR, col: p.col - minC })),
+    rows: maxR - minR + 1,
+    cols: maxC - minC + 1,
+  };
 }
 
 function canPlace(
@@ -163,8 +177,7 @@ function canPlace(
   word: string,
   row: number,
   col: number,
-  dir: "H" | "V",
-  placed: PlacedWord[]
+  dir: "H" | "V"
 ): boolean {
   const SIZE = grid.length;
 

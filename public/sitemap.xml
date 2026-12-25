@@ -21,6 +21,16 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/flashcards</loc>
@@ -39,6 +49,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/flashcards?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/flashcards?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/flashcards?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -63,6 +83,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/pexeso?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/pexeso?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/skladani-vet</loc>
@@ -81,6 +111,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/skladani-vet?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/skladani-vet?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/skladani-vet?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -105,6 +145,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/wortpaare?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/wortpaare?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/scrabble</loc>
@@ -123,6 +173,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/scrabble?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/scrabble?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/scrabble?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -147,6 +207,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/elektrikar</loc>
@@ -165,6 +235,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/elektrikar?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/elektrikar?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/elektrikar?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -189,6 +269,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/skladnik?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/skladnik?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/stavba</loc>
@@ -207,6 +297,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/stavba?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/stavba?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/stavba?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -231,6 +331,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/gastro?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/gastro?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/sestra</loc>
@@ -249,6 +359,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/sestra?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/sestra?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/sestra?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -273,6 +393,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/pokladni?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/pokladni?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/truhlar</loc>
@@ -291,6 +421,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/truhlar?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/truhlar?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/truhlar?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -315,6 +455,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/instalater?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/instalater?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/uklizecka</loc>
@@ -333,6 +483,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/uklizecka?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/uklizecka?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/uklizecka?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -357,6 +517,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/kancelar?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/kancelar?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/zahradnik</loc>
@@ -375,6 +545,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/zahradnik?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/zahradnik?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/zahradnik?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -399,6 +579,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/ucitel?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/ucitel?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/kadernik</loc>
@@ -417,6 +607,16 @@
   </url>
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/kadernik?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/kadernik?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/kadernik?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -441,6 +641,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/automechanik?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/automechanik?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/nemcina-do-prace/haseni</loc>
@@ -462,9 +672,385 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/haseni?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/nemcina-do-prace/haseni?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/llama-run</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/llama-run?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/llama-run?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/llama-run?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/llama-run?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/llama-run?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/challenge</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/challenge-a1</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge-a1?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge-a1?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge-a1?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge-a1?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/challenge-a1?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=sk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.germanllama.com/kontakt</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/kontakt?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/kontakt?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/kontakt?lang=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/kontakt?lang=uk</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.germanllama.com/kontakt?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

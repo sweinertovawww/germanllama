@@ -24,7 +24,7 @@ const ScrabbleClues = memo(function ScrabbleClues({
       key={p.number}
       onClick={() => onClueClick(p.number)}
       className={`block w-full text-left font-body text-sm px-2 py-1 rounded transition-colors ${
-        activeWordNum === p.number ? "bg-primary/10" : "hover:bg-muted"
+        activeWordNum === p.number ? "bg-sel-soft" : "hover:bg-muted"
       } ${completedWords.has(p.number) ? "line-through text-muted-foreground" : "text-foreground"}`}
     >
       <span className="text-muted-foreground">{p.number}.</span>{" "}

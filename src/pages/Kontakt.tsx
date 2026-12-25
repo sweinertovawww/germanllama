@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { CheckCircle, Send } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import SEOHead from "@/components/SEOHead";
 
 const Kontakt = () => {
   const { t } = useLanguage();
@@ -42,9 +43,10 @@ const Kontakt = () => {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-10 sm:py-16">
+      <SEOHead title={`${t("contactTitle")} | GermanLlama`} description={t("contactDesc")} canonical="/kontakt" />
       {submitted ? (
         <div className="text-center space-y-4 py-12">
-          <CheckCircle className="w-16 h-16 text-primary mx-auto" />
+          <CheckCircle className="w-16 h-16 text-leaf mx-auto" />
           <h2 className="font-game text-xl sm:text-2xl text-foreground">
             {t("thankYou")}
           </h2>

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import { filterBySelectedLevels } from "@/redesign/selection";
+import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { supabase } from "@/integrations/supabase/client";
 import { Copy, Check, ArrowLeft, Gamepad2 } from "lucide-react";
 import { QUESTIONS, FILL_QUESTIONS, filterByProfession, filterByLevel, isTranslationCorrect, getGermanWordFromText, getTranslation, type Question, type FillQuestion, type Profession, type Level } from "./vocabularyData";
@@ -385,16 +387,19 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
   const [isFullscreen, setIsFullscreen] = useState(false);
   const filteredQuestions = useMemo(() => {
     if (levelOverride) return filterByLevel(QUESTIONS, levelOverride);
-    const result = filterByProfession(QUESTIONS, profFilter.selected);
+    const result = filterBySelectedLevels(filterByProfession(QUESTIONS, profFilter.selected));
     return result.length > 0 ? result : QUESTIONS.filter(q => q.profession === "obecné");
   }, [profFilter.selected, levelOverride]);
   const filteredFill = useMemo(() => {
     if (levelOverride) return filterByLevel(FILL_QUESTIONS, levelOverride);
-    const result = filterByProfession(FILL_QUESTIONS, profFilter.selected);
+    const result = filterBySelectedLevels(filterByProfession(FILL_QUESTIONS, profFilter.selected));
     return result.length > 0 ? result : FILL_QUESTIONS.filter(q => q.profession === "obecné");
   }, [profFilter.selected, levelOverride]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  // Everything rendered under the canvas while playing (score panel + JUMP button).
+  // Measured so the canvas is always shrunk enough for both to fit on screen.
+  const controlsRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(() => {
@@ -658,36 +663,57 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     };
   }, [isFullscreen]);
 
-  // Responsive scaling - fit within viewport
+  // Responsive scaling — the whole canvas must always fit inside the visible
+  // screen (laptop or phone), never hidden under the bottom edge / browser bar.
   useEffect(() => {
+    if (inLobby) return;
     const updateScale = () => {
       const container = containerRef.current;
       if (!container) return;
+      const vh = window.innerHeight;
+      const controlsH = controlsRef.current?.getBoundingClientRect().height ?? 0;
 
       if (isFullscreen) {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        // Reserve space for jump button (64px) and score bar (40px)
-        const reservedHeight = 110;
-        const availW = vw - 8;
-        const availH = vh - reservedHeight;
-        const scaleByWidth = availW / CANVAS_WIDTH;
-        const scaleByHeight = availH / CANVAS_HEIGHT;
-        setScale(Math.min(scaleByWidth, scaleByHeight));
+        // Phone: canvas + controls fill the screen; 24px = gaps + safe padding
+        const availW = window.innerWidth - 8;
+        const availH = vh - controlsH - 24;
+        setScale(Math.max(0.3, Math.min(availW / CANVAS_WIDTH, availH / CANVAS_HEIGHT)));
       } else {
+        // Laptop: canvas + score panel fit between the fixed nav and the bottom edge
         const parentWidth = container.parentElement?.clientWidth || window.innerWidth;
         const maxWidth = Math.min(parentWidth - 16, CANVAS_WIDTH);
+        const navHeight = document.querySelector('[data-site-header]')?.getBoundingClientRect().height || 0;
+        const availableHeight = vh - navHeight - controlsH - 40;
         const scaleByWidth = maxWidth / CANVAS_WIDTH;
-        const navHeight = document.querySelector('nav')?.getBoundingClientRect().height || 0;
-        const availableHeight = window.innerHeight - navHeight - 140;
         const scaleByHeight = Math.max(0.3, availableHeight / CANVAS_HEIGHT);
         setScale(Math.min(scaleByWidth, scaleByHeight));
       }
     };
     updateScale();
     window.addEventListener("resize", updateScale);
-    return () => window.removeEventListener("resize", updateScale);
-  }, [isFullscreen]);
+    window.addEventListener("orientationchange", updateScale);
+    const ro = new ResizeObserver(updateScale);
+    if (controlsRef.current) ro.observe(controlsRef.current);
+    return () => {
+      window.removeEventListener("resize", updateScale);
+      window.removeEventListener("orientationchange", updateScale);
+      ro.disconnect();
+    };
+  }, [isFullscreen, inLobby]);
+
+  // Laptop: when the game starts, scroll it so the canvas sits right under the
+  // fixed nav — the hero and game menu above it would otherwise push it down.
+  useEffect(() => {
+    if (inLobby || isFullscreen) return;
+    const id = window.setTimeout(() => {
+      const container = containerRef.current;
+      if (!container) return;
+      const navHeight = document.querySelector('[data-site-header]')?.getBoundingClientRect().height || 0;
+      const top = container.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+      window.scrollTo({ top, behavior: "smooth" });
+    }, 50);
+    return () => window.clearTimeout(id);
+  }, [inLobby, isFullscreen]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -935,6 +961,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     setInLobby(false);
     setNameEntry(true);
   }, []);
+  useAutoStartFromHome(goToNameEntry, !challengeMode);
 
   const enterGame = useCallback(() => {
     if (!playerName.trim()) return;
@@ -992,7 +1019,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     setGameState("idle");
   }, []);
 
-  // Challenge: auto-start with all questions, no lobby or name entry
+  // Challenge: auto-start with the chosen questions, no lobby or name entry
   useEffect(() => {
     if (!challengeMode) return;
     playerNameRef.current = "GermanLlama";
@@ -1013,12 +1040,11 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     g.groundOffset = 0;
     questionIndexRef.current = 0;
     fillIndexRef.current = 0;
-    const pool = levelOverride ? QUESTIONS.filter(q => q.level === levelOverride) : QUESTIONS;
+    const pool = filteredQuestions;
     const lamaQ = pool.find(q => q.text.includes("Lama"));
     const rest = pool.filter(q => !q.text.includes("Lama")).sort(() => Math.random() - 0.5);
     shuffledQuestionsRef.current = lamaQ ? [lamaQ, ...rest] : rest;
-    const fillPool = levelOverride ? FILL_QUESTIONS.filter(q => q.level === levelOverride) : FILL_QUESTIONS;
-    shuffledFillRef.current = [...fillPool].sort(() => Math.random() - 0.5);
+    shuffledFillRef.current = [...filteredFill].sort(() => Math.random() - 0.5);
     setScore(0);
     challengeStartTimeRef.current = Date.now();
     setGameState("playing");
@@ -1132,7 +1158,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
                         disabled={articleResult !== null}
                         className={`font-game text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-3 rounded-lg border-2 transition-all ${
                           articleResult !== null && i === currentQuestion.correct
-                            ? "border-primary bg-primary/20 text-card-foreground scale-105"
+                            ? "border-leaf bg-leaf-soft text-card-foreground scale-105"
                             : articleResult === "wrong"
                             ? "bg-destructive/20 text-card-foreground border-destructive/50 opacity-60"
                             : "bg-card text-card-foreground border-border hover:border-primary hover:bg-muted"
@@ -1290,8 +1316,9 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
         </div>{/* close container */}
       </div>{/* close relative */}
 
+      <div ref={controlsRef} className="flex flex-col items-center gap-1 sm:gap-2 w-full">
       {!inLobby && gameState !== "over" && (
-        <div className="flex flex-col items-center gap-2">
+        <div className="flex flex-col items-center gap-1 sm:gap-2">
           {challengeMode && remainingSeconds !== null && (
             <div className="font-game text-sm text-foreground">
               {t("challengeTimeLeft", { s: String(remainingSeconds) })}
@@ -1315,14 +1342,14 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
               ⭐ Level: <span className="text-primary">{level}</span>
             </span>
           </div>
-          {dailyBest && (
+          {dailyBest && !isFullscreen && (
             <div className="font-game text-xs text-muted-foreground">
               {t("todayBest")}: <span className="text-primary">{dailyBest.name}</span> — <span className="text-foreground">{dailyBest.score} b.</span>
             </div>
           )}
-          <div className="font-game text-xs text-muted-foreground">
+          {!isFullscreen && <div className="font-game text-xs text-muted-foreground">
             {t("playersToday")}: <span className="text-foreground">{dailyPlayerCount}</span>
-          </div>
+          </div>}
         </div>
       )}
 
@@ -1336,18 +1363,19 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
             if (gameState === "playing") jump();
             else if (gameState !== "quiz" && gameState !== "starQuiz") startGame();
           }}
-          className="bg-primary text-primary-foreground font-game text-sm w-full max-w-xs py-5 rounded-xl hover:opacity-90 transition-opacity md:hidden active:scale-95 touch-manipulation shadow-md"
+          className={`bg-primary text-primary-foreground font-game text-sm w-full max-w-xs ${isFullscreen ? 'py-4' : 'py-5'} rounded-xl hover:opacity-90 transition-opacity md:hidden active:scale-95 touch-manipulation shadow-md`}
         >
           {t("jumpBtn")}
         </button>
       )}
+      </div>{/* close controls */}
 
       <p className="text-muted-foreground text-xs sm:text-sm hidden sm:block">
         {t("useKeys")} <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">↑</kbd> {t("orKey")}{" "}
         <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">SPACE</kbd> {t("forJump")}
       </p>
 
-      {!challengeMode && <div className="w-full max-w-xs mt-2">
+      {!challengeMode && !isFullscreen && <div className="w-full max-w-xs mt-2">
           <h3 className="font-game text-xs text-center text-primary mb-2">{t("globalTop10")}</h3>
           <table className="w-full text-xs font-game">
             <thead>
@@ -1384,7 +1412,10 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
         style={{ touchAction: 'none', overscrollBehavior: 'none' }}
       >
         <div className="w-full h-full max-w-[500px] flex flex-col items-center justify-center overflow-hidden"
-          style={{ aspectRatio: '9/16', maxHeight: '100dvh' }}
+          style={{
+            paddingTop: 'max(4px, env(safe-area-inset-top))',
+            paddingBottom: 'max(8px, env(safe-area-inset-bottom))',
+          }}
         >
           {gameContent}
         </div>

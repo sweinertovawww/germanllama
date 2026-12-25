@@ -5,7 +5,7 @@ interface ScrabbleGridProps {
   crossword: CrosswordData;
   filledCells: Record<string, string>;
   pendingCells: Record<string, string>;
-  cellNumbers: Record<string, number>;
+  cellNumbers: Record<string, string>;
   activeWordCells: Set<string>;
   cursorCellKey: string | null;
   shakingCells: Set<string>;
@@ -27,11 +27,12 @@ const ScrabbleGrid = memo(function ScrabbleGrid({
   onCellRef,
 }: ScrabbleGridProps) {
   return (
-    <div className="flex justify-center mb-6 overflow-x-auto">
+    <div className="flex justify-center mb-6">
       <div
-        className="inline-grid gap-0"
+        className="grid gap-0 w-full"
         style={{
-          gridTemplateColumns: `repeat(${crossword.cols}, auto)`,
+          gridTemplateColumns: `repeat(${crossword.cols}, minmax(0, 1fr))`,
+          maxWidth: `${crossword.cols * 2.75}rem`,
         }}
       >
         {Array.from({ length: crossword.rows }, (_, row) =>
@@ -46,7 +47,7 @@ const ScrabbleGrid = memo(function ScrabbleGrid({
             const num = cellNumbers[key];
 
             if (!letter) {
-              return <div key={key} className="w-10 h-10 sm:w-12 sm:h-12" />;
+              return <div key={key} className="aspect-square" />;
             }
 
             const displayLetter = filled || pending;
@@ -59,13 +60,13 @@ const ScrabbleGrid = memo(function ScrabbleGrid({
                 ref={el => onCellRef(key, el)}
                 onClick={() => onCellClick(row, col)}
                 className={`
-                  relative w-10 h-10 sm:w-12 sm:h-12 border flex items-center justify-center
+                  relative aspect-square min-w-0 border flex items-center justify-center
                   font-body font-bold text-sm sm:text-base cursor-pointer select-none transition-all
-                  ${isFilled ? "bg-primary text-primary-foreground border-primary/50" : ""}
+                  ${isFilled ? "bg-leaf text-white border-leaf/60" : ""}
                   ${isPending ? "bg-card text-muted-foreground border-border/50" : ""}
                   ${!displayLetter ? "bg-card border-border/50" : ""}
-                  ${isActive && !isFilled ? "ring-2 ring-primary/40" : ""}
-                  ${isCursor && !isFilled ? "ring-2 ring-primary border-primary" : ""}
+                  ${isActive && !isFilled ? "ring-2 ring-gold/50" : ""}
+                  ${isCursor && !isFilled ? "ring-2 ring-gold border-gold" : ""}
                   ${isShaking ? "animate-shake" : ""}
                 `}
                 onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; }}
