@@ -50,3 +50,16 @@ it("shows a word shared by several professions only once", () => {
   const cards = filterBySelectedLevels(filterByProfession(getAllFlashCards(), ["zedník", "uklízečka"]), ["lehka"]);
   expect(repeated(cards.map((c) => c.german))).toEqual([]);
 });
+
+/** Professions already extended to the larger vocabulary; add each one here once it is done. */
+describe.each(["elektrikář"] as const)("extended vocabulary: %s", (profession) => {
+  const words = filterByProfession(QUESTIONS, [profession]);
+  const sentences = filterByProfession(FILL_QUESTIONS, [profession]);
+
+  it.each(["lehka", "tezsi"] as const)("has 60 words, 30 for Scrabble and 100 sentences for %s", (level) => {
+    const list = filterBySelectedLevels(words, [level]).map((w) => getGermanWordFromText(w.text));
+    expect(list.length).toBeGreaterThanOrEqual(60);
+    expect(list.filter((w) => /^[a-zäöü]{3,10}$/i.test(w)).length).toBeGreaterThanOrEqual(30);
+    expect(filterBySelectedLevels(sentences, [level]).length).toBeGreaterThanOrEqual(100);
+  });
+});

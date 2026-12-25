@@ -30,7 +30,7 @@ function getCardFace(card: FlashCard, language: Lang): string {
   return card.en ?? card.czech;
 }
 
-type Category = "mix" | "nouns" | "sentences";
+type Category = "mix" | "nouns" | "phrases" | "sentences";
 
 const FlashCards = () => {
   const r = useRedesignStrings();
@@ -67,6 +67,7 @@ const FlashCards = () => {
   const filteredByCategory = useCallback(
     (cat: Category, source: FlashCard[]) => {
       if (cat === "nouns") return source.filter((c) => c.type === "noun");
+      if (cat === "phrases") return source.filter((c) => c.type === "phrase");
       if (cat === "sentences") return source.filter((c) => c.type === "sentence");
       return source;
     },
@@ -83,6 +84,11 @@ const FlashCards = () => {
       setCurrentIndex(0);
     },
     [allCardsRaw, profFilter.selected, filteredByCategory]
+  );
+
+  const hasPhrases = useMemo(
+    () => filterByProfession(allCardsRaw, profFilter.selected).some((c) => c.type === "phrase"),
+    [allCardsRaw, profFilter.selected]
   );
 
   const card = cards[currentIndex];
@@ -159,9 +165,10 @@ const FlashCards = () => {
             </div>
 
             {/* Category filter */}
-            <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-4 sm:mb-6">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-4 sm:mb-6">
               {([
                 { key: "nouns" as Category, label: t("wordsCategory") },
+                ...(hasPhrases ? [{ key: "phrases" as Category, label: t("phrasesCategory") }] : []),
                 { key: "sentences" as Category, label: t("sentencesCategory") },
                 { key: "mix" as Category, label: t("mixCategory") },
               ]).map(({ key, label }) => (
@@ -203,10 +210,10 @@ const FlashCards = () => {
                       />
                       <div className="flex flex-col items-center gap-2 w-full">
                         <span className="text-[10px] sm:text-xs font-body text-muted-foreground uppercase tracking-wider">
-                          {card.type === "noun" ? t("noun") : t("sentence")}
+                          {t(card.type)}
                         </span>
                         <p
-                          className={`font-body font-bold text-foreground text-center break-words hyphens-auto ${card.type === "sentence" ? "text-base sm:text-xl" : "text-xl sm:text-3xl"}`}
+                          className={`font-body font-bold text-foreground text-center break-words hyphens-auto ${card.type !== "noun" ? "text-base sm:text-xl" : "text-xl sm:text-3xl"}`}
                           style={{ lineHeight: 1.5, marginBottom: "0.5em" }}
                         >
                           {getCardFace(card, targetLanguage)}
@@ -236,7 +243,7 @@ const FlashCards = () => {
                           {t("translationLabel")}
                         </span>
                         <p
-                          className={`font-body font-bold text-foreground text-center break-words hyphens-auto ${card.type === "sentence" ? "text-base sm:text-xl" : "text-xl sm:text-3xl"}`}
+                          className={`font-body font-bold text-foreground text-center break-words hyphens-auto ${card.type !== "noun" ? "text-base sm:text-xl" : "text-xl sm:text-3xl"}`}
                           style={{ lineHeight: 1.5, marginBottom: "0.5em" }}
                         >
                           {getCardFace(card, lang)}

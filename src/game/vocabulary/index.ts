@@ -1,6 +1,6 @@
-import type { FillQuestion, Question } from "../vocabularyData";
+import type { FillQuestion, Phrase, Question } from "../vocabularyData";
 import { AUTOMECHANIK_FILL_QUESTIONS, AUTOMECHANIK_QUESTIONS } from "./automechanik";
-import { ELEKTRIKAR_FILL_QUESTIONS, ELEKTRIKAR_QUESTIONS } from "./elektrikar";
+import { ELEKTRIKAR_FILL_QUESTIONS, ELEKTRIKAR_PHRASES, ELEKTRIKAR_QUESTIONS } from "./elektrikar";
 import { GASTRO_FILL_QUESTIONS, GASTRO_QUESTIONS } from "./gastro";
 import { INSTALATER_FILL_QUESTIONS, INSTALATER_QUESTIONS } from "./instalater";
 import { KADERNIK_FILL_QUESTIONS, KADERNIK_QUESTIONS } from "./kadernik";
@@ -50,4 +50,9 @@ export const PROFESSION_FILL_QUESTIONS: FillQuestion[] = [
   ...UKLIZECKA_FILL_QUESTIONS,
   ...ZAHRADNIK_FILL_QUESTIONS,
   ...ZEDNIK_FILL_QUESTIONS,
+];
+
+/** Fixed expressions, used only in Flash Cards, Pexeso and Llama Labyrinth. */
+export const PHRASES: Phrase[] = [
+  ...ELEKTRIKAR_PHRASES,
 ];
