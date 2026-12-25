@@ -60,8 +60,8 @@ const Layout = ({ children }: LayoutProps) => {
       <FlagStripe />
 
       <header data-site-header className="bg-white border-b-[3px] border-ink">
-        {/* Desktop: logo | slogan + visitors | menu + flags */}
-        <div className="hidden md:flex max-w-[1240px] mx-auto px-6 py-3.5 items-center gap-6">
+        {/* Desktop (tablets get the mobile header, the full one does not fit): logo | slogan + visitors | menu + flags */}
+        <div className="hidden lg:flex max-w-[1240px] mx-auto px-6 py-3.5 items-center gap-6">
           <Link to="/" className="flex-1 flex items-center gap-3 no-underline text-ink hover:opacity-85">
             <img src={germanLlamaLogo} alt="GermanLlama logo" className="flex-none w-[60px] h-[60px] border-[3px] border-ink rounded-lg object-cover" />
             <span className="font-display font-black text-[22px] whitespace-nowrap">Germanllama.com</span>
@@ -71,7 +71,7 @@ const Layout = ({ children }: LayoutProps) => {
             <span className="text-sm">{t("platform")}</span>
             {visitors}
           </div>
-          <div className="flex-none flex items-center justify-end gap-3 lg:gap-4">
+          <div className="flex-none flex items-center justify-end gap-4">
             <nav aria-label={r.menu} className="flex gap-1">
               <Link to="/nemcina-do-prace" className="inline-flex items-center min-h-11 px-2.5 font-medium text-base text-ink no-underline hover:text-signal">{t("professions")}</Link>
               <Link to="/kontakt" className="inline-flex items-center min-h-11 px-2.5 font-medium text-base text-ink no-underline hover:text-signal">{t("contact")}</Link>
@@ -81,7 +81,7 @@ const Layout = ({ children }: LayoutProps) => {
         </div>
 
         {/* Mobile: logo + hamburger, flags row, slogan strip */}
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <div className="flex items-center gap-2.5 pl-4 pr-3 py-2">
             <Link to="/" className="flex-1 min-w-0 flex items-center gap-2.5 no-underline text-ink">
               <img src={germanLlamaLogo} alt="GermanLlama logo" className="flex-none w-11 h-11 border-[3px] border-ink rounded-md object-cover" />

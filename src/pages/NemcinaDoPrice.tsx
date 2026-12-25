@@ -4,6 +4,9 @@ import { PROFESSION_LIST, type Profession } from "@/game/vocabularyData";
 import { Gamepad2, Layers, Brain, PuzzleIcon, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { type translations } from "@/i18n/translations";
+import { JOBS } from "@/redesign/data";
+
+const jobLabelKey = (id: Profession) => JOBS.find((j) => j.id === id)?.labelKey;
 
 const PROF_DESC_KEYS: Record<Profession, keyof typeof translations.cs> = {
   obecné: "profDescObecne",
@@ -79,7 +82,7 @@ const NemcinaDoPrice = () => {
                 <div className="bg-card border border-border rounded-xl p-5 hover:border-primary/50 hover:shadow-md transition-all h-full flex flex-col">
                   <div className="flex items-center gap-3 mb-2">
                     <span className="text-2xl">{prof.emoji}</span>
-                    <h2 className="font-game text-base text-foreground">{prof.label}</h2>
+                    <h2 className="font-game text-base text-foreground">{jobLabelKey(prof.id) ? t(jobLabelKey(prof.id)!) : prof.label}</h2>
                   </div>
                   <p className="font-body text-sm text-muted-foreground leading-relaxed flex-1">
                     {t(PROF_DESC_KEYS[prof.id])}
@@ -100,7 +103,7 @@ const NemcinaDoPrice = () => {
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { to: "/", icon: <Gamepad2 className="w-6 h-6" />, label: "Llama Run", descKey: "llamaRunGameDesc" as const },
+            { to: "/llama-run", icon: <Gamepad2 className="w-6 h-6" />, label: "Llama Run", descKey: "llamaRunGameDesc" as const },
             { to: "/flashcards", icon: <Layers className="w-6 h-6" />, label: "Flash Cards", descKey: "flashCardsGameDesc" as const },
             { to: "/pexeso", icon: <Brain className="w-6 h-6" />, label: "Pexeso", descKey: "pexesoGameDesc" as const },
             { to: "/skladani-vet", icon: <PuzzleIcon className="w-6 h-6" />, label: t("sentenceBuilderName"), descKey: "sentenceBuilderGameDesc" as const },
@@ -127,7 +130,7 @@ const NemcinaDoPrice = () => {
               {t("nemcinaWhyP3")}{" "}
               <Link to="/flashcards" className="text-primary underline">{t("flashcardsLink")}</Link>
               {" · "}
-              <Link to="/" className="text-primary underline">{t("llamaRunLink")}</Link>
+              <Link to="/llama-run" className="text-primary underline">{t("llamaRunLink")}</Link>
               {" · "}
               <Link to="/skladani-vet" className="text-primary underline">{t("sentenceBuilderLink")}</Link>
             </p>

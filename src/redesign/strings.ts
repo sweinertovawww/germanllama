@@ -49,7 +49,6 @@ export interface RedesignStrings {
   allJobs: string;
   bothLevels: string;
   noJobsInGame: string;
-  testBadge: string;
 }
 
 export type GameKey =
@@ -114,7 +113,6 @@ const cs: RedesignStrings = {
   allJobs: "všechny",
   bothLevels: "Lehká + Těžší",
   noJobsInGame: "Tahle hra má vlastní slovíčka, výběr oborů nepoužívá.",
-  testBadge: "Testovací verze nového designu",
 };
 
 const en: RedesignStrings = {
@@ -175,7 +173,6 @@ const en: RedesignStrings = {
   allJobs: "all",
   bothLevels: "Easy + Harder",
   noJobsInGame: "This game has its own words and doesn't use the field choice.",
-  testBadge: "Test version of the new design",
 };
 
 const pl: RedesignStrings = {
@@ -236,7 +233,6 @@ const pl: RedesignStrings = {
   allJobs: "wszystkie",
   bothLevels: "Łatwy + Trudniejszy",
   noJobsInGame: "Ta gra ma własne słówka i nie korzysta z wyboru branż.",
-  testBadge: "Wersja testowa nowego designu",
 };
 
 const de: RedesignStrings = {
@@ -297,7 +293,6 @@ const de: RedesignStrings = {
   allJobs: "alle",
   bothLevels: "Leicht + Schwerer",
   noJobsInGame: "Dieses Spiel hat eigene Wörter und nutzt die Berufswahl nicht.",
-  testBadge: "Testversion des neuen Designs",
 };
 
 const uk: RedesignStrings = {
@@ -358,7 +353,6 @@ const uk: RedesignStrings = {
   allJobs: "усі",
   bothLevels: "Легкий + Складніший",
   noJobsInGame: "Ця гра має власні слова й не використовує вибір галузей.",
-  testBadge: "Тестова версія нового дизайну",
 };
 
 const sk: RedesignStrings = {
@@ -419,7 +413,6 @@ const sk: RedesignStrings = {
   allJobs: "všetky",
   bothLevels: "Ľahká + Ťažšia",
   noJobsInGame: "Táto hra má vlastné slovíčka a výber odborov nepoužíva.",
-  testBadge: "Testovacia verzia nového dizajnu",
 };
 
 const ko: RedesignStrings = {
@@ -480,7 +473,6 @@ const ko: RedesignStrings = {
   allJobs: "전체",
   bothLevels: "쉬움 + 어려움",
   noJobsInGame: "이 게임은 자체 단어를 사용하며 분야 선택을 쓰지 않아요.",
-  testBadge: "새 디자인 테스트 버전",
 };
 
 const STRINGS: Record<Lang, RedesignStrings> = { cs, en, pl, de, uk, sk, ko };

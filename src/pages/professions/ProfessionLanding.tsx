@@ -4,6 +4,8 @@ import GameSEOContent from "@/components/GameSEOContent";
 import { PROFESSION_LIST, type Profession, FILL_QUESTIONS, getAllFlashCards } from "@/game/vocabularyData";
 import { Gamepad2, Layers, Brain, PuzzleIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { JOBS } from "@/redesign/data";
+import type { Lang } from "@/i18n/translations";
 
 interface ProfessionPageData {
   professionId: Profession;
@@ -645,6 +647,10 @@ const PAGES: Record<string, ProfessionPageData> = {
   },
 };
 
+const WAREHOUSE_TITLE: Record<Lang, string> = {
+  cs: "Skladník", sk: "Skladník", en: "Warehouse worker", pl: "Magazynier", ko: "창고 직원", uk: "Комірник", de: "Lagerist",
+};
+
 const ProfessionLanding = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLanguage();
@@ -662,6 +668,10 @@ const ProfessionLanding = () => {
   const h1 = lang === "ko" ? page.h1Ko : lang === "en" ? page.h1En : lang === "pl" ? page.h1Pl : lang === "uk" ? (page.h1Uk ?? page.h1En) : page.h1;
   const intro = lang === "ko" ? page.introKo : lang === "en" ? page.introEn : lang === "pl" ? page.introPl : lang === "uk" ? (page.introUk ?? page.introEn) : page.intro;
   const tips = lang === "ko" ? page.tipsKo : lang === "en" ? page.tipsEn : lang === "pl" ? page.tipsPl : lang === "uk" ? (page.tipsUk ?? page.tipsEn) : page.tips;
+
+  // The warehouse page uses the general vocabulary, so it needs its own job name.
+  const jobKey = JOBS.find(j => j.id === page.professionId)?.labelKey;
+  const title = lang === "cs" || !jobKey ? page.title : slug === "skladnik" ? WAREHOUSE_TITLE[lang] : t(jobKey);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -686,7 +696,7 @@ const ProfessionLanding = () => {
           {" › "}
           <Link to="/nemcina-do-prace" className="hover:text-primary">{t("nemcinaWork")}</Link>
           {" › "}
-          <span className="text-foreground">{page.title}</span>
+          <span className="text-foreground">{title}</span>
         </nav>
 
         <h1 className="font-game text-2xl sm:text-3xl text-foreground mb-3 flex items-center gap-3">
@@ -726,7 +736,7 @@ const ProfessionLanding = () => {
         <h2 className="font-game text-lg text-foreground mb-4">{t("tryGames")}</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
           {[
-            { to: "/", icon: <Gamepad2 className="w-6 h-6" />, label: "Llama Run" },
+            { to: "/llama-run", icon: <Gamepad2 className="w-6 h-6" />, label: "Llama Run" },
             { to: "/flashcards", icon: <Layers className="w-6 h-6" />, label: "Flash Cards" },
             { to: "/pexeso", icon: <Brain className="w-6 h-6" />, label: lang === "ko" ? "메모리" : "Pexeso" },
             { to: "/skladani-vet", icon: <PuzzleIcon className="w-6 h-6" />, label: t("sentenceBuilderName") },
@@ -745,14 +755,14 @@ const ProfessionLanding = () => {
         {/* SEO content */}
         {sampleWords.length > 0 && (
           <GameSEOContent
-            title={t("profLandingVocabTitle", { title: page.title })}
-            intro={t("profLandingVocabIntro", { title: page.title.toLowerCase() })}
+            title={t("profLandingVocabTitle", { title })}
+            intro={t("profLandingVocabIntro", { title: lang === "de" ? title : title.toLowerCase() })}
             sampleWords={sampleWords}
             faqs={[
               { q: t("profLandingFaq1q"), a: t("profLandingFaq1a") },
               { q: t("profLandingFaq2q"), a: t("profLandingFaq2a") },
               {
-                q: t("profLandingFaq3q", { title: page.title.toLowerCase() }),
+                q: t("profLandingFaq3q", { title: lang === "de" ? title : title.toLowerCase() }),
                 a: t("profLandingFaq3a", { vocab: String(totalVocab), sentences: String(sentenceCount) }),
               },
             ]}

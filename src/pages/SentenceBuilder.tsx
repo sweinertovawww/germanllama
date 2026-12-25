@@ -17,6 +17,7 @@ import {
   useSensor,
   useSensors,
   DragStartEvent,
+  DragOverEvent,
   DragEndEvent,
 } from "@dnd-kit/core";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -291,7 +292,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
     setSelectedEndId(null);
   }, []);
 
-  const handleDragOver = useCallback((event: any) => {
+  const handleDragOver = useCallback((event: DragOverEvent) => {
     setOverSlotId(event.over?.id ? String(event.over.id) : null);
   }, []);
 

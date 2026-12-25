@@ -226,7 +226,6 @@ const Home = () => {
         description="Vyber si obor, hru a úroveň a uč se německá slovíčka a fráze do práce. Zdarma a bez registrace."
         canonical="/"
       />
-      <div className="bg-signal text-white text-center text-sm font-medium px-4 py-1.5">{r.testBadge}</div>
 
       {/* KROK 1 */}
       <section aria-labelledby="krok-1" className="max-w-[1240px] mx-auto pt-7 md:pt-14 pb-3 md:pb-16 md:px-6">
