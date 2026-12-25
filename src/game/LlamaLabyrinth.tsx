@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { drawStar } from "@/game/collectibles";
 import { filterByProfession, getTranslation, isTranslationCorrect, type Phrase } from "@/game/vocabularyData";
 import { PHRASES } from "@/game/vocabulary";
-import { isPhraseCorrect, phraseHint } from "@/game/phraseAnswer";
+import { isPhraseCorrect, isShortPhrase, phraseHint } from "@/game/phraseAnswer";
 import { filterBySelectedLevels, loadProfessions } from "@/redesign/selection";
 import { VERB_CONJUGATIONS, PRONOUNS, getNativePhrase, getGermanAnswer, type Pronoun } from "@/data/verbConjugations";
 
@@ -488,9 +488,9 @@ function placeWolf(state: GameState) {
   state.wolf = pickWolfStartCell(state.maze, state.pos, minDist);
 }
 
-/** Phrases for the professions and level chosen on the homepage, in random order. */
+/** Short phrases (max 4 words) for the professions and level chosen on the homepage, in random order. */
 function chosenPhrases(): Phrase[] {
-  const list = [...filterBySelectedLevels(filterByProfession(PHRASES, loadProfessions()))];
+  const list = filterBySelectedLevels(filterByProfession(PHRASES, loadProfessions())).filter((p) => isShortPhrase(p.german));
   for (let i = list.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [list[i], list[j]] = [list[j], list[i]];

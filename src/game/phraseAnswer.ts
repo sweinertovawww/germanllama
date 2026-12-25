@@ -36,6 +36,13 @@ export function isPhraseCorrect(input: string, expected: string): boolean {
   });
 }
 
+/** Longer phrases take too long to type while the clock is running. */
+export const MAX_TYPED_WORDS = 4;
+
+export function isShortPhrase(phrase: string): boolean {
+  return phrase.trim().split(/\s+/).length <= MAX_TYPED_WORDS;
+}
+
 /** "Einen Moment, bitte." -> "E···· M·····, b····." */
 export function phraseHint(phrase: string): string {
   return phrase.replace(/\p{L}+/gu, (word) => word[0] + "·".repeat(word.length - 1));

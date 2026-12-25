@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPhraseCorrect, phraseHint } from "@/game/phraseAnswer";
+import { isPhraseCorrect, isShortPhrase, phraseHint } from "@/game/phraseAnswer";
 import { PHRASES } from "@/game/vocabulary";
 import { FILL_QUESTIONS, filterByProfession } from "@/game/vocabularyData";
 import { filterBySelectedLevels } from "@/redesign/selection";
@@ -21,6 +21,11 @@ describe("phrase answers", () => {
     ["Der Strom ist eingeschaltet", "Der Strom ist abgeschaltet."],
   ])("rejects %s", (typed, expected) => expect(isPhraseCorrect(typed, expected)).toBe(false));
 
+  it("counts words", () => {
+    expect(isShortPhrase("Wo soll ich anfangen?")).toBe(true);
+    expect(isShortPhrase("Daran habe ich nicht gedacht.")).toBe(false);
+  });
+
   it("hints with first letters", () => expect(phraseHint("Einen Moment, bitte.")).toBe("E···· M·····, b····."));
 });
 
@@ -31,6 +36,12 @@ describe.each([...new Set(PHRASES.map((p) => p.profession))])("phrases: %s", (pr
     expect(filterBySelectedLevels(list, ["lehka"]).length).toBeGreaterThanOrEqual(30);
     expect(filterBySelectedLevels(list, ["tezsi"]).length).toBeGreaterThanOrEqual(30);
     expect(new Set(list.map((p) => p.german)).size).toBe(list.length);
+  });
+
+  it("has enough phrases of up to 4 words for the Labyrinth", () => {
+    for (const level of ["lehka", "tezsi"] as const) {
+      expect(filterBySelectedLevels(list, [level]).filter((p) => isShortPhrase(p.german)).length).toBeGreaterThanOrEqual(15);
+    }
   });
 
   it("is short, fully translated and does not repeat sentences", () => {
