@@ -5,6 +5,8 @@ import { PROFESSION_LIST, type Profession, FILL_QUESTIONS, getAllFlashCards } fr
 import { Gamepad2, Layers, Brain, PuzzleIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { JOBS } from "@/redesign/data";
+import { saveProfessions } from "@/redesign/selection";
+import type { FromHomeState } from "@/redesign/useAutoStart";
 import type { Lang } from "@/i18n/translations";
 
 interface ProfessionPageData {
@@ -673,6 +675,13 @@ const ProfessionLanding = () => {
   const jobKey = JOBS.find(j => j.id === page.professionId)?.labelKey;
   const title = lang === "cs" || !jobKey ? page.title : slug === "skladnik" ? WAREHOUSE_TITLE[lang] : t(jobKey);
 
+  // Games opened from here use this page's job and start right away, like "Hrát!" on the homepage
+  const fromHome: FromHomeState = { fromHome: true };
+  const chooseJob = () => {
+    saveProfessions([page.professionId]);
+    window.scrollTo(0, 0);
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -744,6 +753,8 @@ const ProfessionLanding = () => {
             <Link
               key={game.to}
               to={game.to}
+              state={fromHome}
+              onClick={chooseJob}
               className="bg-card border border-border rounded-xl p-4 text-center hover:border-primary/50 transition-all"
             >
               <div className="text-primary mx-auto mb-2">{game.icon}</div>
