@@ -7,14 +7,13 @@ import ScrabbleGame from "@/game/scrabble/ScrabbleGame";
 import LlamaGame from "@/game/LlamaGame";
 import ChallengeInterstitial from "./ChallengeInterstitial";
 import ChallengeSummary from "./ChallengeSummary";
-import type { Profession, Level } from "@/game/vocabularyData";
+import type { Level } from "@/game/vocabularyData";
+import { loadProfessions } from "@/redesign/selection";
 
 type ChallengePhase = "intro" | "playing" | "interstitial" | "summary";
 type ChallengeVariant = "standard" | "a1";
 
 const GAME_COUNT = 5;
-// "obecné" is guaranteed to have sufficient vocabulary for Scrabble
-const SCRABBLE_PROFESSION: Profession[] = ["obecné"];
 const LLAMA_TIME_LIMIT = 180;
 
 interface ChallengeModeProps {
@@ -73,7 +72,7 @@ export default function ChallengeMode({ variant = "standard" }: ChallengeModePro
             <ScrabbleGame
               key="scrabble"
               challengeMode
-              initialProfession={levelOverride ? undefined : SCRABBLE_PROFESSION}
+              initialProfession={levelOverride ? undefined : loadProfessions()}
               levelOverride={levelOverride}
               onGameComplete={handleGameComplete}
             />

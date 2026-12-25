@@ -80,15 +80,19 @@ export const GAMES: Game[] = [
   { key: "pexeso", path: "/pexeso", art: artPexeso, style: "white", usesChoice: true },
   { key: "vety", path: "/skladani-vet", art: artVety, style: "white", usesChoice: true },
   { key: "pary", path: "/wortpaare", art: artPary, style: "white", usesChoice: false },
-  { key: "scrabble", path: "/scrabble", art: artScrabble, style: "white", usesChoice: false },
+  { key: "scrabble", path: "/scrabble", art: artScrabble, style: "white", usesChoice: true },
   { key: "labyrint", path: "/start-from-beginning/verbs/llama-labyrint", art: artLabyrint, style: "white", usesChoice: false },
   { key: "jump", path: `${STORY}/llama-jump`, art: artJump, style: "white", usesChoice: false },
   { key: "pribehy", path: STORY, art: artPribehy, style: "white", usesChoice: false },
-  { key: "challenge", path: "/challenge", art: artChallenge, style: "dark", usesChoice: false },
+  { key: "challenge", path: "/challenge", art: artChallenge, style: "dark", usesChoice: true },
 ];
 
 export function gameForPath(pathname: string): Game | undefined {
-  if (pathname === "/challenge-a1") return GAMES.find((g) => g.key === "challenge");
+  if (pathname === "/challenge-a1") {
+    // The beginner variant always uses A1 words, whatever is chosen on the homepage
+    const challenge = GAMES.find((g) => g.key === "challenge");
+    return challenge && { ...challenge, usesChoice: false };
+  }
   // longest matching path wins (Llama Jump lives under the story path)
   return [...GAMES].sort((a, b) => b.path.length - a.path.length).find((g) => pathname === g.path || pathname.startsWith(g.path + "/"));
 }

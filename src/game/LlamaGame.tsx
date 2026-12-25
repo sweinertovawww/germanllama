@@ -1019,7 +1019,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     setGameState("idle");
   }, []);
 
-  // Challenge: auto-start with all questions, no lobby or name entry
+  // Challenge: auto-start with the chosen questions, no lobby or name entry
   useEffect(() => {
     if (!challengeMode) return;
     playerNameRef.current = "GermanLlama";
@@ -1040,12 +1040,11 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
     g.groundOffset = 0;
     questionIndexRef.current = 0;
     fillIndexRef.current = 0;
-    const pool = levelOverride ? QUESTIONS.filter(q => q.level === levelOverride) : QUESTIONS;
+    const pool = filteredQuestions;
     const lamaQ = pool.find(q => q.text.includes("Lama"));
     const rest = pool.filter(q => !q.text.includes("Lama")).sort(() => Math.random() - 0.5);
     shuffledQuestionsRef.current = lamaQ ? [lamaQ, ...rest] : rest;
-    const fillPool = levelOverride ? FILL_QUESTIONS.filter(q => q.level === levelOverride) : FILL_QUESTIONS;
-    shuffledFillRef.current = [...fillPool].sort(() => Math.random() - 0.5);
+    shuffledFillRef.current = [...filteredFill].sort(() => Math.random() - 0.5);
     setScore(0);
     challengeStartTimeRef.current = Date.now();
     setGameState("playing");
