@@ -47,12 +47,15 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const MAX_FLIPS = 3;
+const MAX_CARD_TEXT = 45;
 
 function buildCards(pairCount: number, professions: import("@/game/vocabularyData").Profession[] = [], nativeLang: Lang = "cs", targetLang: Lang = "de", level?: Level): MemoryCard[] {
   let allCards = level
     ? filterByLevel(getAllFlashCards(), level)
     : filterBySelectedLevels(filterByProfession(getAllFlashCards(), professions));
-  if (!allCards || allCards.length === 0) {
+  // Long sentences do not fit on the small cards
+  allCards = allCards.filter((c) => getCardFace(c, targetLang).length <= MAX_CARD_TEXT && getCardFace(c, nativeLang).length <= MAX_CARD_TEXT);
+  if (allCards.length === 0) {
     allCards = [
       { german: "der Hund", czech: "pes", ko: "개", pl: "pies", en: "dog", type: "noun", profession: "obecné" },
       { german: "die Katze", czech: "kočka", ko: "고양이", pl: "kot", en: "cat", type: "noun", profession: "obecné" },

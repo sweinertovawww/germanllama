@@ -41,6 +41,18 @@ export default defineConfig(({ mode }) => ({
       },
     }),
   ].filter(Boolean),
+  build: {
+    rollupOptions: {
+      output: {
+        // Each file must stay under 2 MiB, or the offline app cannot store it
+        manualChunks(id) {
+          const file = id.match(/\/src\/game\/vocabulary\/([a-zA-Z]+)\.ts$/)?.[1];
+          if (!file || file === "index") return undefined;
+          return file < "o" ? "vocabulary-a" : "vocabulary-b";
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

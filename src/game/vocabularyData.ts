@@ -1,5 +1,5 @@
 import type { Lang } from "@/i18n/translations";
-import { PROFESSION_FILL_QUESTIONS, PROFESSION_QUESTIONS } from "./vocabulary";
+import { PHRASES, PROFESSION_FILL_QUESTIONS, PROFESSION_QUESTIONS } from "./vocabulary";
 
 export type Profession = "obecné" | "truhlář" | "zedník" | "instalatér" | "elektrikář" | "gastro" | "pokladní" | "uklízečka" | "sestřička" | "kancelář" | "automechanik" | "zahradník" | "učitel" | "kadeřník" | "systemy_pro_haseni";
 
@@ -61,8 +61,13 @@ export interface FillQuestion {
   level?: Level;
 }
 
-/** Picks the right-language translation off a Question/FillQuestion, falling back to Czech. */
-export function getTranslation(q: Question | FillQuestion, lang: Lang): string {
+/** A fixed expression learned as a whole ("Einen Moment, bitte."). */
+export interface Phrase extends Omit<FillQuestion, "sentence" | "answer"> {
+  german: string;
+}
+
+/** Picks the right-language translation off a vocabulary item, falling back to Czech. */
+export function getTranslation(q: Question | FillQuestion | Phrase, lang: Lang): string {
   if (lang === "ko") return q.translationKo;
   if (lang === "en") return q.translationEn ?? q.translation;
   if (lang === "pl") return q.translationPl ?? q.translation;
@@ -3150,7 +3155,7 @@ export interface FlashCard {
   en?: string;
   uk?: string;
   sk?: string;
-  type: "noun" | "sentence";
+  type: "noun" | "sentence" | "phrase";
   profession: Profession;
   level?: Level;
 }
@@ -3182,7 +3187,20 @@ export function getAllFlashCards(): FlashCard[] {
     level: q.level,
   }));
 
-  return [...nounCards, ...sentenceCards];
+  const phraseCards: FlashCard[] = PHRASES.map((p) => ({
+    german: p.german,
+    czech: p.translation,
+    ko: p.translationKo,
+    pl: p.translationPl,
+    en: p.translationEn,
+    uk: p.translationUk,
+    sk: p.translationSk,
+    type: "phrase" as const,
+    profession: p.profession,
+    level: p.level,
+  }));
+
+  return [...nounCards, ...sentenceCards, ...phraseCards];
 }
 
 export function normalizeText(text: string): string {

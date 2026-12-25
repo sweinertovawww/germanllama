@@ -3,7 +3,10 @@ import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { useRedesignStrings } from "@/redesign/strings";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { drawStar } from "@/game/collectibles";
-import { isTranslationCorrect } from "@/game/vocabularyData";
+import { filterByProfession, getTranslation, isTranslationCorrect, type Phrase } from "@/game/vocabularyData";
+import { PHRASES } from "@/game/vocabulary";
+import { isPhraseCorrect, isShortPhrase, phraseHint } from "@/game/phraseAnswer";
+import { filterBySelectedLevels, loadProfessions } from "@/redesign/selection";
 import { VERB_CONJUGATIONS, PRONOUNS, getNativePhrase, getGermanAnswer, type Pronoun } from "@/data/verbConjugations";
 
 // A single persistent maze per game. The llama roams it freely, collecting stars —
@@ -21,6 +24,8 @@ const STARS_ACTIVE = 3;
 const MOVE_FRAMES = 8; // frames for one cell-to-cell slide
 const CORRECT_FLASH_MS = 900;
 const WRONG_FLASH_MS = 1400;
+/** A whole phrase takes longer to read than a verb form. */
+const WRONG_PHRASE_FLASH_MS = 3000;
 // A freshly-spawned star sits at least this many *path* steps from the llama's
 // current spot, so it's never handed to you for free.
 const STAR_MIN_DIST = 2;
@@ -430,6 +435,10 @@ interface GameState {
   remainingFrames: number;
   score: number;
   lastVerbIdx: number;
+  /** Phrases not asked yet in this run, shuffled; refilled when they run out. */
+  phraseQueue: Phrase[];
+  /** Verbs and phrases take turns. */
+  phraseNext: boolean;
   wolf: { col: number; row: number };
   wolfFacing: Dir;
   wolfMoveFrames: number;
@@ -456,6 +465,8 @@ function makeInitialGameState(): GameState {
     remainingFrames: GAME_FRAMES,
     score: 0,
     lastVerbIdx: -1,
+    phraseQueue: [],
+    phraseNext: Math.random() < 0.5,
     newPathFlash: null,
     scorePopup: null,
     firstStarPending: true,
@@ -477,6 +488,16 @@ function placeWolf(state: GameState) {
   state.wolf = pickWolfStartCell(state.maze, state.pos, minDist);
 }
 
+/** Short phrases (max 4 words) for the professions and level chosen on the homepage, in random order. */
+function chosenPhrases(): Phrase[] {
+  const list = filterBySelectedLevels(filterByProfession(PHRASES, loadProfessions())).filter((p) => isShortPhrase(p.german));
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
 const LlamaLabyrinth = () => {
   const { t, lang } = useLanguage();
   const r = useRedesignStrings();
@@ -492,6 +513,7 @@ const LlamaLabyrinth = () => {
 
   const [currentPhrase, setCurrentPhrase] = useState("");
   const [currentAnswer, setCurrentAnswer] = useState(""); // "/"-separated accepted variants, for isTranslationCorrect
+  const [isPhrase, setIsPhrase] = useState(false);
   const [input, setInput] = useState("");
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
   const [pathOpened, setPathOpened] = useState(false);
@@ -548,7 +570,7 @@ const LlamaLabyrinth = () => {
 
   const handleSubmit = useCallback(() => {
     if (result !== null) return;
-    const isCorrect = isTranslationCorrect(input, currentAnswer);
+    const isCorrect = isPhrase ? isPhraseCorrect(input, currentAnswer) : isTranslationCorrect(input, currentAnswer);
     setResult(isCorrect ? "correct" : "wrong");
     if (isCorrect) {
       g.current.score += STAR_POINTS;
@@ -575,8 +597,8 @@ const LlamaLabyrinth = () => {
     const opened = openNewPath(g.current.maze, g.current.pos);
     setPathOpened(opened !== null);
     if (opened) g.current.newPathFlash = { ...opened, framesLeft: NEW_PATH_FLASH_FRAMES, kind: isCorrect ? "correct" : "wrong" };
-    setTimeout(resumeGame, isCorrect ? CORRECT_FLASH_MS : WRONG_FLASH_MS);
-  }, [input, currentAnswer, result, resumeGame]);
+    setTimeout(resumeGame, isCorrect ? CORRECT_FLASH_MS : isPhrase ? WRONG_PHRASE_FLASH_MS : WRONG_FLASH_MS);
+  }, [input, currentAnswer, isPhrase, result, resumeGame]);
 
   // Landing on a star freezes movement and poses a translation quiz — picking up
   // the star mid-frame so it visually vanishes the instant it's touched.
@@ -586,16 +608,25 @@ const LlamaLabyrinth = () => {
       state.stars = state.stars.filter((s) => s !== star);
       state.firstStarPending = false; // the wolf's grace period ends the moment any star is reached
 
-      let idx = Math.floor(Math.random() * VERB_CONJUGATIONS.length);
-      if (VERB_CONJUGATIONS.length > 1) {
-        while (idx === state.lastVerbIdx) idx = Math.floor(Math.random() * VERB_CONJUGATIONS.length);
-      }
-      state.lastVerbIdx = idx;
-      const verb = VERB_CONJUGATIONS[idx];
-      const pronoun = PRONOUNS[Math.floor(Math.random() * PRONOUNS.length)] as Pronoun;
+      if (state.phraseQueue.length === 0) state.phraseQueue = chosenPhrases();
+      const phrase = state.phraseNext ? state.phraseQueue.pop() : undefined;
+      state.phraseNext = !state.phraseNext;
 
-      setCurrentPhrase(getNativePhrase(verb, lang, pronoun));
-      setCurrentAnswer(getGermanAnswer(verb, pronoun));
+      if (phrase) {
+        setCurrentPhrase(lang === "de" ? phrase.german : getTranslation(phrase, lang));
+        setCurrentAnswer(phrase.german);
+      } else {
+        let idx = Math.floor(Math.random() * VERB_CONJUGATIONS.length);
+        if (VERB_CONJUGATIONS.length > 1) {
+          while (idx === state.lastVerbIdx) idx = Math.floor(Math.random() * VERB_CONJUGATIONS.length);
+        }
+        state.lastVerbIdx = idx;
+        const verb = VERB_CONJUGATIONS[idx];
+        const pronoun = PRONOUNS[Math.floor(Math.random() * PRONOUNS.length)] as Pronoun;
+        setCurrentPhrase(getNativePhrase(verb, lang, pronoun));
+        setCurrentAnswer(getGermanAnswer(verb, pronoun));
+      }
+      setIsPhrase(phrase !== undefined);
       setInput("");
       setResult(null);
       setGameState("quiz");
@@ -814,6 +845,11 @@ const LlamaLabyrinth = () => {
             <div className="bg-card rounded-xl p-3 sm:p-6 shadow-2xl text-center max-w-[95%] sm:max-w-md mx-2 sm:mx-4 border-2 border-accent">
               <p className="font-game text-xs sm:text-sm text-accent mb-2">{t("labyrinthStarPrompt")}</p>
               <p className="font-game text-sm sm:text-base text-card-foreground mb-3 sm:mb-4">{currentPhrase}</p>
+              {isPhrase && (
+                <p className="font-body text-xs sm:text-sm text-muted-foreground mb-3 break-words">
+                  {t("labyrinthPhraseHint")}: <span className="tracking-wide">{phraseHint(currentAnswer)}</span>
+                </p>
+              )}
               <div className="flex gap-2 justify-center items-center">
                 <input
                   ref={inputRef}
@@ -822,7 +858,7 @@ const LlamaLabyrinth = () => {
                   onChange={(e) => setInput(e.target.value)}
                   disabled={result !== null}
                   placeholder={t("fillPlaceholder")}
-                  className="font-game text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg border-2 border-border bg-card text-card-foreground focus:border-accent focus:outline-none w-32 sm:w-48"
+                  className={`font-game text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg border-2 border-border bg-card text-card-foreground focus:border-accent focus:outline-none ${isPhrase ? "w-full min-w-0" : "w-32 sm:w-48"}`}
                 />
                 <button
                   onClick={handleSubmit}
@@ -847,7 +883,7 @@ const LlamaLabyrinth = () => {
               {result === "wrong" && (
                 <>
                   <p className="font-game text-xs text-destructive mt-3">
-                    {t("labyrinthWrongPenalty", { word: currentAnswer.split("/")[0], points: WRONG_PENALTY })}
+                    {t("labyrinthWrongPenalty", { word: isPhrase ? currentAnswer : currentAnswer.split("/")[0], points: WRONG_PENALTY })}
                   </p>
                   {pathOpened && <p className="font-game text-[10px] sm:text-xs mt-1.5 text-destructive">{t("labyrinthNewPathOpened")}</p>}
                 </>
