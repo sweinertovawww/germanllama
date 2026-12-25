@@ -1,8 +1,10 @@
+import type { Profession } from "@/game/vocabularyData";
 import React, { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { filterBySelectedLevels } from "@/redesign/selection";
 import SEOHead from "@/components/SEOHead";
 import { useRedesignStrings } from "@/redesign/strings";
 import { useAutoStartFromHome } from "@/redesign/useAutoStart";
+import { jobLabelKey } from "@/redesign/data";
 import { getAllFlashCards, FlashCard, filterByProfession, filterByLevel, type Level } from "@/game/vocabularyData";
 import germanLlamaLogo from "@/assets/germanllama-logo.png";
 import { Brain, RotateCcw, Trophy, Skull, Copy, Check, ArrowLeft } from "lucide-react";
@@ -32,7 +34,7 @@ interface MemoryCard {
   matched: boolean;
   flipCount: number;
   locked: boolean;
-  profession: string;
+  profession: Profession;
 }
 
 function shuffleArray<T>(arr: T[]): T[] {
@@ -418,7 +420,7 @@ const Pexeso = ({ onGameComplete, challengeMode = false, levelOverride }: Pexeso
                         <span className={`mt-1.5 font-body text-[9px] sm:text-xs font-semibold uppercase ${card.lang === "de" ? "text-primary" : "text-accent"}`}>
                           {card.lang === "de" ? targetLanguage.toUpperCase() : lang.toUpperCase()}
                         </span>
-                        <span className="font-body text-[7px] sm:text-[8px] text-muted-foreground/60 mt-0.5">[{card.profession}]</span>
+                        <span className="font-body text-[7px] sm:text-[8px] text-muted-foreground/60 mt-0.5">[{t(jobLabelKey(card.profession))}]</span>
                       </div>
                     ) : isLocked ? (
                       <div className="absolute inset-0 flex items-center justify-center">

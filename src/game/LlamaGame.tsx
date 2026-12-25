@@ -1135,7 +1135,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
             onClick={exitGame}
             className="absolute top-2 right-2 font-game text-xs px-3 py-1 rounded bg-destructive/80 text-destructive-foreground hover:bg-destructive transition-colors z-20"
           >
-            Exit
+            {t("exitBtn")}
           </button>
         )}
         {/* Quiz overlay */}
@@ -1339,7 +1339,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
               🏆 {"🏆".repeat(trophiesInLevel)}{"◦".repeat(10 - trophiesInLevel)} <span className="text-foreground">{totalTrophies}</span>
             </span>
             <span className="text-muted-foreground">
-              ⭐ Level: <span className="text-primary">{level}</span>
+              ⭐ {t("gameLevelLabel")}: <span className="text-primary">{level}</span>
             </span>
           </div>
           {dailyBest && !isFullscreen && (
@@ -1372,7 +1372,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
 
       <p className="text-muted-foreground text-xs sm:text-sm hidden sm:block">
         {t("useKeys")} <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">↑</kbd> {t("orKey")}{" "}
-        <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">SPACE</kbd> {t("forJump")}
+        <kbd className="bg-muted px-2 py-1 rounded text-xs font-game">{t("spaceKey")}</kbd> {t("forJump")}
       </p>
 
       {!challengeMode && !isFullscreen && <div className="w-full max-w-xs mt-2">

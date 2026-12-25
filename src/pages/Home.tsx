@@ -170,7 +170,7 @@ function LevelCard({ level, selected, onToggle, compact }: { level: LevelChoice;
 }
 
 const Home = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const r = useRedesignStrings();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -222,8 +222,8 @@ const Home = () => {
   return (
     <>
       <SEOHead
-        title="GermanLlama – němčina do práce hravě"
-        description="Vyber si obor, hru a úroveň a uč se německá slovíčka a fráze do práce. Zdarma a bez registrace."
+        title={lang === "cs" ? "GermanLlama – němčina do práce hravě" : `GermanLlama – ${t("slogan")}`}
+        description={lang === "cs" ? "Vyber si obor, hru a úroveň a uč se německá slovíčka a fráze do práce. Zdarma a bez registrace." : t("nemcinaPageDesc")}
         canonical="/"
       />
 

@@ -104,7 +104,7 @@ const FlashCards = () => {
         {/* Instructions box */}
         <div className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground rounded-t-2xl px-4 sm:px-8 py-2 sm:py-2.5 text-center">
           <h2 className="font-game text-base sm:text-xl font-bold">
-            Flash Cards
+            {r.games.karticky.name}
           </h2>
         </div>
         <div className="bg-muted rounded-b-2xl border border-t-0 border-border px-4 sm:px-8 py-3 sm:py-4 shadow-sm mb-6 sm:mb-8">

@@ -98,3 +98,6 @@ export function gameForPath(pathname: string): Game | undefined {
   // longest matching path wins (Llama Jump lives under the story path)
   return [...GAMES].sort((a, b) => b.path.length - a.path.length).find((g) => pathname === g.path || pathname.startsWith(g.path + "/"));
 }
+
+/** Translation key of a job name, e.g. "elektrikář" -> profLabelElektrikar. */
+export const jobLabelKey = (id: Profession): TKey => JOBS.find((j) => j.id === id)?.labelKey ?? "profLabelObecne";

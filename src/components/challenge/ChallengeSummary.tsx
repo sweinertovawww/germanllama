@@ -58,7 +58,7 @@ export default function ChallengeSummary({ perGameScores, onPlayAgain, variant =
           {perGameScores.map((pts, i) => (
             <div key={i} className="flex items-center justify-between">
               <span className="font-body text-sm text-foreground">{getGameName(i)}</span>
-              <span className="font-game text-sm text-primary">{pts} pts</span>
+              <span className="font-game text-sm text-primary">{pts} {t("pointsShort")}</span>
             </div>
           ))}
         </div>

@@ -1,15 +1,17 @@
+import { useRedesignStrings } from "@/redesign/strings";
 import SEOHead from "@/components/SEOHead";
 import ScrabbleGame from "@/game/scrabble/ScrabbleGame";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const Scrabble = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const r = useRedesignStrings();
 
   return (
     <>
       <SEOHead
-        title="Scrabble – křížovka ze slovíček | GermanLlama"
-        description="Skládej německá slovíčka do křížovky. Přetahuj písmena a procvičuj slovní zásobu hravě."
+        title={lang === "cs" ? "Scrabble – křížovka ze slovíček | GermanLlama" : `Scrabble – ${t("slogan")} | GermanLlama`}
+        description={lang === "cs" ? "Skládej německá slovíčka do křížovky. Přetahuj písmena a procvičuj slovní zásobu hravě." : r.games.scrabble.desc}
         canonical="/scrabble"
       />
       <section className="py-4 sm:py-6 px-3 sm:px-4">
