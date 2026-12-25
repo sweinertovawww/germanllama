@@ -58,7 +58,7 @@ function AppRoutes() {
           <Route path="/start-from-beginning/sentence-structure/:storyId/llama-jump" element={<Layout><LlamaJumpPage /></Layout>} />
           <Route path="/start-from-beginning/verbs/llama-labyrint" element={<Layout><LlamaLabyrinthPage /></Layout>} />
           <Route path="/kontakt" element={<Layout><Kontakt /></Layout>} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
         </Suspense>
       </BrowserRouter>

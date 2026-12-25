@@ -114,7 +114,7 @@ const Layout = ({ children }: LayoutProps) => {
 
       <InstallPrompt />
 
-      {game && <GameChoiceBar usesChoice={game.usesChoice} />}
+      {game && <GameChoiceBar usesChoice={game.usesChoice} levelOnly={game.levelOnly} />}
 
       <main className="flex-1">{children}</main>
 
@@ -173,7 +173,7 @@ const Layout = ({ children }: LayoutProps) => {
 };
 
 /** Strip above a game: back to the homepage choice + what is currently chosen. */
-function GameChoiceBar({ usesChoice }: { usesChoice: boolean }) {
+function GameChoiceBar({ usesChoice, levelOnly = false }: { usesChoice: boolean; levelOnly?: boolean }) {
   const { t } = useLanguage();
   const r = useRedesignStrings();
   const profs = loadProfessions();
@@ -194,7 +194,10 @@ function GameChoiceBar({ usesChoice }: { usesChoice: boolean }) {
             <strong className="text-ink">{r.barJobs}:</strong> {jobTxt} · <strong className="text-ink">{r.barLevel}:</strong> {levelTxt}
           </span>
         ) : (
-          <span className="text-sm text-ink-muted min-w-0">{r.noJobsInGame}</span>
+          <span className="text-sm text-ink-muted min-w-0">
+            {levelOnly && <><strong className="text-ink">{r.barLevel}:</strong> {levelTxt} · </>}
+            {r.noJobsInGame}
+          </span>
         )}
       </div>
     </div>

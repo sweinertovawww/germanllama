@@ -307,8 +307,8 @@ const cs = {
   profLabelZednik: "Zedník",
 
   // NotFound
-  pageNotFound: "Oops! Page not found",
-  returnHome: "Return to Home",
+  pageNotFound: "Jejda! Tahle stránka neexistuje",
+  returnHome: "Zpět na úvodní stránku",
 
   // Scrabble page
   scrabblePageDesc: "Křížovka ze slovíček",

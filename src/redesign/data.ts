@@ -70,6 +70,8 @@ export interface Game {
   style: GameStyle;
   /** Does the game use the profession + level choice? */
   usesChoice: boolean;
+  /** Own words for all professions, but the level choice applies. */
+  levelOnly?: boolean;
 }
 
 const STORY = "/start-from-beginning/sentence-structure/life-in-germany";
@@ -79,7 +81,7 @@ export const GAMES: Game[] = [
   { key: "karticky", path: "/flashcards", art: artKarticky, style: "white", usesChoice: true },
   { key: "pexeso", path: "/pexeso", art: artPexeso, style: "white", usesChoice: true },
   { key: "vety", path: "/skladani-vet", art: artVety, style: "white", usesChoice: true },
-  { key: "pary", path: "/wortpaare", art: artPary, style: "white", usesChoice: false },
+  { key: "pary", path: "/wortpaare", art: artPary, style: "white", usesChoice: false, levelOnly: true },
   { key: "scrabble", path: "/scrabble", art: artScrabble, style: "white", usesChoice: true },
   { key: "labyrint", path: "/start-from-beginning/verbs/llama-labyrint", art: artLabyrint, style: "white", usesChoice: false },
   { key: "jump", path: `${STORY}/llama-jump`, art: artJump, style: "white", usesChoice: false },

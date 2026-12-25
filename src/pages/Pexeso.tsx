@@ -1,5 +1,7 @@
 import React, { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { filterBySelectedLevels } from "@/redesign/selection";
+import SEOHead from "@/components/SEOHead";
+import { useRedesignStrings } from "@/redesign/strings";
 import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { getAllFlashCards, FlashCard, filterByProfession, filterByLevel, type Level } from "@/game/vocabularyData";
 import germanLlamaLogo from "@/assets/germanllama-logo.png";
@@ -93,6 +95,7 @@ interface PexesoProps {
 }
 
 const Pexeso = ({ onGameComplete, challengeMode = false, levelOverride }: PexesoProps) => {
+  const r = useRedesignStrings();
   const { t, lang, targetLanguage } = useLanguage();
   const isMobile = useIsMobile();
   const pairCount = 5;
@@ -216,6 +219,7 @@ const Pexeso = ({ onGameComplete, challengeMode = false, levelOverride }: Pexeso
 
   return (
     <>
+      {!challengeMode && <SEOHead title={`${r.games.pexeso.name} | GermanLlama`} description={r.games.pexeso.desc} canonical="/pexeso" />}
       {/* Rules - always visible */}
       <section className="py-4 sm:py-8 px-3 sm:px-4">
         <div className="max-w-4xl mx-auto">

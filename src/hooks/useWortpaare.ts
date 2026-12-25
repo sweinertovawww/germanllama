@@ -1,32 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import type { Level } from "@/game/vocabularyData";
-
-// A1-appropriate subset of the seeded word_pairs — both sides genuinely beginner-level.
-const A1_WORD_A_VALUES = [
-  "groß", "schnell", "alt", "sauber", "laut", "öffnen", "stark", "billig",
-  "krank", "kaufen", "Antwort", "anfangen",
-];
-
-export interface WordPair {
-  id: string;
-  word_a: string;
-  word_b: string;
-  pair_type: "synonym" | "antonym";
-  translation_a: string;
-  translation_b: string;
-  translation_a_ko: string | null;
-  translation_b_ko: string | null;
-  translation_a_pl: string | null;
-  translation_b_pl: string | null;
-  translation_a_en: string | null;
-  translation_b_en: string | null;
-  translation_a_uk: string | null;
-  translation_b_uk: string | null;
-  translation_a_sk: string | null;
-  translation_b_sk: string | null;
-  category: string | null;
-}
+import { useState, useEffect, useCallback, useMemo } from "react";
+import { WORD_PAIRS, pickPairs, type WordPair } from "@/game/wordPairs";
+import { filterByLevel, type Level } from "@/game/vocabularyData";
+import { filterBySelectedLevels } from "@/redesign/selection";
 
 export interface GameCard {
   id: string;
@@ -39,6 +14,8 @@ export interface MatchedPairData {
   pair: WordPair;
 }
 
+export const pairId = (pair: WordPair) => `${pair.a}-${pair.b}`;
+
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -49,43 +26,26 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export function useWortpaare(pairCount = 6, levelOverride?: Level) {
-  const [allPairs, setAllPairs] = useState<WordPair[]>([]);
+  // A fixed level (beginner Challenge) wins; otherwise the level chosen on the homepage
+  const allPairs = useMemo(
+    () => (levelOverride ? filterByLevel(WORD_PAIRS, levelOverride) : filterBySelectedLevels(WORD_PAIRS)),
+    [levelOverride]
+  );
   const [gamePairs, setGamePairs] = useState<WordPair[]>([]);
   const [cards, setCards] = useState<GameCard[]>([]);
   const [matched, setMatched] = useState<MatchedPairData[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [shaking, setShaking] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
   const [completed, setCompleted] = useState(false);
-
-  // Fetch pairs from DB
-  useEffect(() => {
-    const fetchPairs = async () => {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from("word_pairs")
-        .select("*");
-      if (!error && data && data.length > 0) {
-        const rows = data as WordPair[];
-        setAllPairs(
-          levelOverride === "A1"
-            ? rows.filter((p) => A1_WORD_A_VALUES.includes(p.word_a))
-            : rows
-        );
-      }
-      setLoading(false);
-    };
-    fetchPairs();
-  }, [levelOverride]);
 
   const startGame = useCallback(() => {
     if (allPairs.length === 0) return;
-    const selected = shuffle(allPairs).slice(0, pairCount);
+    const selected = pickPairs(allPairs, pairCount);
     setGamePairs(selected);
     const gameCards: GameCard[] = [];
     selected.forEach((pair) => {
-      gameCards.push({ id: `${pair.id}-a`, pairId: pair.id, word: pair.word_a, side: "a" });
-      gameCards.push({ id: `${pair.id}-b`, pairId: pair.id, word: pair.word_b, side: "b" });
+      gameCards.push({ id: `${pairId(pair)}-a`, pairId: pairId(pair), word: pair.a, side: "a" });
+      gameCards.push({ id: `${pairId(pair)}-b`, pairId: pairId(pair), word: pair.b, side: "b" });
     });
     setCards(shuffle(gameCards));
     setMatched([]);
@@ -94,7 +54,7 @@ export function useWortpaare(pairCount = 6, levelOverride?: Level) {
     setCompleted(false);
   }, [allPairs, pairCount]);
 
-  // Start game when data is loaded
+  // Start the first round
   useEffect(() => {
     if (allPairs.length > 0 && gamePairs.length === 0) {
       startGame();
@@ -106,7 +66,7 @@ export function useWortpaare(pairCount = 6, levelOverride?: Level) {
     // If already matched, ignore
     const card = cards.find((c) => c.id === cardId);
     if (!card) return;
-    if (matched.some((m) => m.pair.id === card.pairId)) return;
+    if (matched.some((m) => pairId(m.pair) === card.pairId)) return;
 
     if (!selected) {
       setSelected(cardId);
@@ -124,7 +84,7 @@ export function useWortpaare(pairCount = 6, levelOverride?: Level) {
     // Check match
     if (firstCard.pairId === card.pairId && firstCard.side !== card.side) {
       // Correct match
-      const pair = gamePairs.find((p) => p.id === card.pairId)!;
+      const pair = gamePairs.find((p) => pairId(p) === card.pairId)!;
       const newMatched = [...matched, { pair }];
       setMatched(newMatched);
       setSelected(null);
@@ -142,7 +102,7 @@ export function useWortpaare(pairCount = 6, levelOverride?: Level) {
   }, [selected, cards, matched, gamePairs, shaking]);
 
   const remainingCards = cards.filter(
-    (c) => !matched.some((m) => m.pair.id === c.pairId)
+    (c) => !matched.some((m) => pairId(m.pair) === c.pairId)
   );
 
   return {
@@ -150,7 +110,6 @@ export function useWortpaare(pairCount = 6, levelOverride?: Level) {
     matched,
     selected,
     shaking,
-    loading,
     completed,
     selectCard,
     startGame,

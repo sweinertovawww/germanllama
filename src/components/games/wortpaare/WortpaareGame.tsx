@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useWortpaare } from "@/hooks/useWortpaare";
+import { pairId, useWortpaare } from "@/hooks/useWortpaare";
 import WordCard from "./WordCard";
 import MatchedPair from "./MatchedPair";
 import germanLlamaLogo from "@/assets/germanllama-logo.png";
@@ -16,7 +16,7 @@ interface WortpaareGameProps {
 
 const WortpaareGame: React.FC<WortpaareGameProps> = ({ onGameComplete, challengeMode = false, levelOverride }) => {
   const { t, lang } = useLanguage();
-  const { cards, matched, selected, shaking, loading, completed, selectCard, startGame } = useWortpaare(6, levelOverride);
+  const { cards, matched, selected, shaking, completed, selectCard, startGame } = useWortpaare(6, levelOverride);
   const [copied, setCopied] = useState(false);
 
   const completionCalledRef = useRef(false);
@@ -42,15 +42,6 @@ const WortpaareGame: React.FC<WortpaareGameProps> = ({ onGameComplete, challenge
       setTimeout(() => setCopied(false), 2000);
     }
   };
-
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-      </div>
-    );
-  }
 
   return (
     <div className="max-w-2xl mx-auto w-full">
@@ -101,7 +92,7 @@ const WortpaareGame: React.FC<WortpaareGameProps> = ({ onGameComplete, challenge
           {/* Show all matched pairs */}
           <div className="w-full space-y-2 mt-4">
             {matched.map((m) => (
-              <MatchedPair key={m.pair.id} data={m} />
+              <MatchedPair key={pairId(m.pair)} data={m} />
             ))}
           </div>
         </div>
@@ -141,7 +132,7 @@ const WortpaareGame: React.FC<WortpaareGameProps> = ({ onGameComplete, challenge
                 {t("pairedWords")}
               </h4>
               {matched.map((m) => (
-                <MatchedPair key={m.pair.id} data={m} />
+                <MatchedPair key={pairId(m.pair)} data={m} />
               ))}
             </div>
           )}

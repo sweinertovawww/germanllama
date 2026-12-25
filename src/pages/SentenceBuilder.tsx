@@ -1,5 +1,7 @@
 import React, { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { filterBySelectedLevels } from "@/redesign/selection";
+import SEOHead from "@/components/SEOHead";
+import { useRedesignStrings } from "@/redesign/strings";
 import { useAutoStartFromHome } from "@/redesign/useAutoStart";
 import { FILL_QUESTIONS, filterByProfession, filterByLevel, type Level } from "@/game/vocabularyData";
 import { useProfessionFilter } from "@/hooks/useProfessionFilter";
@@ -190,6 +192,7 @@ interface SentenceBuilderProps {
 
 const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride }: SentenceBuilderProps) => {
   const isMobile = useIsMobile();
+  const r = useRedesignStrings();
   const { t, lang } = useLanguage();
   const profFilter = useProfessionFilter();
   const filteredQuestions = useMemo(
@@ -383,6 +386,7 @@ const SentenceBuilder = ({ onGameComplete, challengeMode = false, levelOverride 
 
   return (
     <>
+      {!challengeMode && <SEOHead title={`${r.games.vety.name} | GermanLlama`} description={r.games.vety.desc} canonical="/skladani-vet" />}
       {/* Rules */}
       <section className="py-4 sm:py-8 px-3 sm:px-4">
         <div className="max-w-4xl mx-auto">

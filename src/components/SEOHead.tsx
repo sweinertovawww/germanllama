@@ -1,16 +1,25 @@
 import { useEffect } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE_LANGS } from "@/redesign/ui";
+import type { Lang } from "@/i18n/translations";
 
 interface SEOHeadProps {
   title: string;
   description: string;
   canonical?: string;
   jsonLd?: object;
+  /** Keeps the page out of search results (404). */
+  noindex?: boolean;
 }
 
 const BASE_URL = "https://www.germanllama.com";
-const CANONICAL_BASE = "https://www.germanllama.com";
 
-const SEOHead = ({ title, description, canonical, jsonLd }: SEOHeadProps) => {
+/** Czech is the default without a parameter, other languages use ?lang=. */
+const pageUrl = (path: string, lang: Lang) => `${BASE_URL}${path}${lang === "cs" ? "" : `?lang=${lang}`}`;
+
+const SEOHead = ({ title, description, canonical, jsonLd, noindex = false }: SEOHeadProps) => {
+  const { lang } = useLanguage();
+
   useEffect(() => {
     document.title = title;
 
@@ -32,7 +41,7 @@ const SEOHead = ({ title, description, canonical, jsonLd }: SEOHeadProps) => {
     setMeta("twitter:description", description);
 
     // Canonical
-    const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : undefined;
+    const canonicalUrl = canonical ? pageUrl(canonical, lang) : undefined;
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (canonicalUrl) {
       if (!link) {
@@ -43,13 +52,16 @@ const SEOHead = ({ title, description, canonical, jsonLd }: SEOHeadProps) => {
       link.href = canonicalUrl;
     }
 
+    document.querySelector('meta[name="robots"]')?.remove();
+    if (noindex) setMeta("robots", "noindex");
+
     // Hreflang
-    const hreflangData = [
-      { hreflang: "cs", href: `${CANONICAL_BASE}${canonical || "/"}` },
-      { hreflang: "ko", href: `${CANONICAL_BASE}${canonical || "/"}?lang=ko` },
-      { hreflang: "uk", href: `${CANONICAL_BASE}${canonical || "/"}?lang=uk` },
-      { hreflang: "x-default", href: `${CANONICAL_BASE}${canonical || "/"}` },
-    ];
+    const hreflangData = noindex
+      ? []
+      : [
+          ...SITE_LANGS.map(({ code }) => ({ hreflang: code as string, href: pageUrl(canonical || "/", code) })),
+          { hreflang: "x-default", href: pageUrl(canonical || "/", "cs") },
+        ];
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
     hreflangData.forEach(({ hreflang, href }) => {
       const el = document.createElement("link");
@@ -75,7 +87,7 @@ const SEOHead = ({ title, description, canonical, jsonLd }: SEOHeadProps) => {
       if (s) s.remove();
       document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
     };
-  }, [title, description, canonical, jsonLd]);
+  }, [title, description, canonical, jsonLd, noindex, lang]);
 
   return null;
 };
