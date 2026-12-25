@@ -24,7 +24,7 @@ const WordCard: React.FC<WordCardProps> = ({ word, isSelected, isShaking, onClic
         "active:scale-[0.97]",
         fontSize,
         isSelected
-          ? "border-primary bg-primary/10 shadow-lg scale-[1.03] ring-2 ring-primary/30"
+          ? "border-gold bg-sel shadow-lg scale-[1.03] ring-2 ring-gold/40"
           : "border-border",
         isShaking && "animate-shake border-destructive"
       )}

@@ -32,7 +32,7 @@ function JobTile({ job, selected, onToggle, size }: { job: Job; selected: boolea
       className={`relative w-full flex flex-col p-0 bg-white border-[3px] border-ink rounded-[4px] overflow-hidden text-left text-ink transition-[transform,box-shadow] duration-100 ${shadow} ${selected ? SEL_SHIFT : ""}`}
     >
       <img src={job.img} alt="" loading="lazy" width={480} height={640} className="block w-full aspect-[3/4] object-cover bg-meadow" />
-      <span className={`flex-1 flex items-center justify-between gap-1.5 py-1.5 border-t-[3px] border-ink font-display font-black leading-[1.12] [overflow-wrap:anywhere] ${label} ${selected ? "bg-gold" : "bg-white"}`}>
+      <span className={`flex-1 flex items-center justify-between gap-1.5 py-1.5 border-t-[3px] border-ink font-display font-black leading-[1.12] [overflow-wrap:anywhere] ${label} ${selected ? "bg-sel" : "bg-white"}`}>
         <span>{t(job.labelKey)}</span>
         {selected && <CheckMark size={size === "sm" ? 16 : size === "md" ? 20 : 24} />}
       </span>
@@ -119,7 +119,7 @@ function GameTile({ game, selected, onPick, compact }: { game: Game; selected: b
   const r = useRedesignStrings();
   const txt = r.games[game.key];
   const bg = game.style === "gold" ? "bg-gold" : game.style === "dark" ? "bg-ink" : "bg-white";
-  const sc = game.style === "dark" ? "#C8102E" : "#1D1B16";
+  const sc = game.style === "dark" ? "#1DAF92" : "#1D1B16";
   const off = compact ? 4 : 6;
   const on = compact ? 7 : 9;
   return (
@@ -157,8 +157,8 @@ function LevelCard({ level, selected, onToggle, compact }: { level: LevelChoice;
       }`}
     >
       <img src={LEVEL_IMAGES[level]} alt="" loading="lazy" width={480} height={640} className={`flex-none aspect-[3/4] object-cover border-r-[3px] border-ink bg-meadow ${compact ? "w-[38%]" : "w-[42%]"}`} />
-      <span className={`flex-1 min-w-0 flex flex-col ${compact ? "gap-2 px-3.5 py-4" : "gap-3.5 px-6 py-7"} ${selected ? "bg-gold-soft" : "bg-white"}`}>
-        <span className={`self-start border-2 border-ink rounded-[3px] font-display font-black leading-none text-white ${easy ? "bg-leaf" : "bg-signal"} ${compact ? "px-2 py-1 text-base" : "px-3 py-1.5 text-[22px]"}`}>
+      <span className={`flex-1 min-w-0 flex flex-col ${compact ? "gap-2 px-3.5 py-4" : "gap-3.5 px-6 py-7"} ${selected ? "bg-sel-soft" : "bg-white"}`}>
+        <span className={`self-start border-2 border-ink rounded-[3px] font-display font-black leading-none text-ink ${easy ? "bg-turq" : "bg-gold"} ${compact ? "px-2 py-1 text-base" : "px-3 py-1.5 text-[22px]"}`}>
           {easy ? "A1–A2" : "B1–B2"}
         </span>
         <span className={`font-display font-black leading-[1.05] ${compact ? "text-[26px]" : "text-4xl"}`}>{easy ? r.easyName : r.hardName}</span>
@@ -203,7 +203,7 @@ const Home = () => {
     window.scrollTo(0, 0);
   };
 
-  const chip = (ok: boolean) => `px-2.5 md:px-3 py-1 md:py-1.5 border-2 border-ink rounded-[3px] text-sm md:text-base font-medium ${ok ? "bg-gold-soft text-ink" : "bg-sand text-sand-text"}`;
+  const chip = (ok: boolean) => `px-2.5 md:px-3 py-1 md:py-1.5 border-2 border-ink rounded-[3px] text-sm md:text-base font-medium ${ok ? "bg-sel-soft text-ink" : "bg-sand text-sand-text"}`;
   const playButton = (big: boolean) => (
     <button
       type="button"
@@ -266,7 +266,7 @@ const Home = () => {
                     type="button"
                     onClick={() => toggleJob(j.id)}
                     aria-label={fill(r.remove, { name: t(j.labelKey) })}
-                    className="min-h-9 inline-flex items-center gap-1.5 pl-2.5 pr-2 bg-gold border-2 border-ink rounded-[3px] text-sm font-medium text-ink"
+                    className="min-h-9 inline-flex items-center gap-1.5 pl-2.5 pr-2 bg-sel border-2 border-ink rounded-[3px] text-sm font-medium text-ink"
                   >
                     {t(j.labelKey)}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D1B16" strokeWidth="3.5" strokeLinecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

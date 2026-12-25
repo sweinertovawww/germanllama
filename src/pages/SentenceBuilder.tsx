@@ -124,7 +124,7 @@ function DraggableEnd({
         isDragging
           ? "opacity-30 border-primary/30 bg-muted/50"
           : selected
-            ? "border-primary bg-primary/10 shadow-md ring-2 ring-primary/30"
+            ? "border-gold bg-sel-soft shadow-md ring-2 ring-gold/40"
             : disabled
               ? "opacity-40 border-border bg-muted/30 cursor-default"
               : "border-border bg-card hover:border-primary/50 hover:shadow-sm"

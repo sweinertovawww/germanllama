@@ -30,7 +30,7 @@ const ScrabbleTilePool = memo(function ScrabbleTilePool({
               cursor-grab active:cursor-grabbing select-none transition-all
               bg-card border-2 shadow-sm hover:shadow-md
               ${selectedTile === tile.id
-                ? "border-primary ring-2 ring-primary/30 scale-110"
+                ? "border-gold bg-sel ring-2 ring-gold/40 scale-110"
                 : "border-border text-foreground hover:border-primary/40"
               }
             `}

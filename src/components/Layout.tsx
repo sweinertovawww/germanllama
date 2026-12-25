@@ -104,7 +104,7 @@ const Layout = ({ children }: LayoutProps) => {
             </nav>
           )}
           <div role="group" aria-label={r.langGroup} className="flex justify-center gap-1 px-3 py-1.5 border-t-2 border-ink">{langButtons}</div>
-          <div className="flex flex-col items-center gap-0.5 px-4 pt-2 pb-2.5 border-t-2 border-ink text-center bg-[#FFF8E6]">
+          <div className="flex flex-col items-center gap-0.5 px-4 pt-2 pb-2.5 border-t-2 border-ink text-center bg-[#E1F4F0]">
             <span className="font-display font-black text-[17px] leading-tight">{t("slogan")}</span>
             <span className="text-[13px]">{t("platform")}</span>
             {visitors}
@@ -159,10 +159,10 @@ const Layout = ({ children }: LayoutProps) => {
         <div className="max-w-[1240px] mx-auto px-6 pt-4 pb-7 border-t border-[#4A463C] flex flex-wrap items-center justify-between gap-4">
           <span className="text-sm text-[#BDB5A3]">© 2026 Germanllama.com · {r.rights}</span>
           <nav aria-label="Instagram, Facebook" className="flex gap-3">
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="inline-flex items-center justify-center w-11 h-11 bg-paper border-2 border-paper rounded-[4px] shadow-[3px_3px_0_#FFC93C]">
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="inline-flex items-center justify-center w-11 h-11 bg-paper border-2 border-paper rounded-[4px] shadow-[3px_3px_0_#F9A21F]">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1B16" strokeWidth="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.2" fill="#1D1B16" stroke="none" /></svg>
             </a>
-            <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="inline-flex items-center justify-center w-11 h-11 bg-paper border-2 border-paper rounded-[4px] shadow-[3px_3px_0_#FFC93C]">
+            <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="inline-flex items-center justify-center w-11 h-11 bg-paper border-2 border-paper rounded-[4px] shadow-[3px_3px_0_#F9A21F]">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="#1D1B16" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z" /></svg>
             </a>
           </nav>

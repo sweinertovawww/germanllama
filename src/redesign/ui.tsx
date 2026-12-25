@@ -58,7 +58,7 @@ export const SITE_LANGS: { code: Lang; name: string }[] = [
 export function StepHeading({ n, id, children }: { n: number; id: string; children: ReactNode }) {
   return (
     <h2 id={id} className="m-0 flex items-center gap-3.5 md:gap-5 font-display font-black text-[34px] md:text-[52px] leading-[1.05] tracking-[-0.02em]">
-      <span className="flex-none w-[52px] h-[52px] md:w-[76px] md:h-[76px] flex items-center justify-center bg-gold text-ink border-[3px] border-ink rounded-[4px] shadow-[4px_4px_0_#1D1B16] md:shadow-[5px_5px_0_#1D1B16] text-[30px] md:text-[44px] tracking-normal">
+      <span className="flex-none w-[52px] h-[52px] md:w-[76px] md:h-[76px] flex items-center justify-center bg-num text-ink border-[3px] border-ink rounded-[4px] shadow-[4px_4px_0_#1D1B16] md:shadow-[5px_5px_0_#1D1B16] text-[30px] md:text-[44px] tracking-normal">
         {n}.
       </span>
       <span className="min-w-0">{children}</span>
@@ -77,7 +77,7 @@ export function CheckMark({ size = 22 }: { size?: number }) {
 /** Gold corner tab with a check mark, shown on a selected tile. */
 export function CornerCheck({ size = 40 }: { size?: number }) {
   return (
-    <span aria-hidden="true" className="absolute -top-[3px] -right-[3px] flex items-center justify-center bg-gold border-[3px] border-ink rounded-[0_4px_0_4px]" style={{ width: size, height: size }}>
+    <span aria-hidden="true" className="absolute -top-[3px] -right-[3px] flex items-center justify-center bg-sel border-[3px] border-ink rounded-[0_4px_0_4px]" style={{ width: size, height: size }}>
       <CheckMark size={Math.round(size * 0.55)} />
     </span>
   );
@@ -87,8 +87,8 @@ export function FlagStripe() {
   return (
     <div className="flex h-1.5" aria-hidden="true">
       <div className="flex-1 bg-ink" />
-      <div className="flex-1 bg-signal" />
-      <div className="flex-1 bg-gold" />
+      <div className="flex-1 bg-[#C8102E]" />
+      <div className="flex-1 bg-[#FFC93C]" />
     </div>
   );
 }

@@ -1158,7 +1158,7 @@ const LlamaGame = ({ onGameComplete, challengeMode = false, timeLimitSeconds, le
                         disabled={articleResult !== null}
                         className={`font-game text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-3 rounded-lg border-2 transition-all ${
                           articleResult !== null && i === currentQuestion.correct
-                            ? "border-primary bg-primary/20 text-card-foreground scale-105"
+                            ? "border-leaf bg-leaf-soft text-card-foreground scale-105"
                             : articleResult === "wrong"
                             ? "bg-destructive/20 text-card-foreground border-destructive/50 opacity-60"
                             : "bg-card text-card-foreground border-border hover:border-primary hover:bg-muted"

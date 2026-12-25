@@ -406,7 +406,7 @@ const Pexeso = ({ onGameComplete, challengeMode = false, levelOverride }: Pexeso
                         : isLocked
                           ? "bg-muted/60 border-border opacity-50 cursor-not-allowed"
                           : isRevealed
-                            ? "bg-card border-primary shadow-md"
+                            ? "bg-sel-soft border-gold shadow-md"
                             : "bg-card border-border hover:border-primary/50 hover:shadow-sm cursor-pointer"
                     }`}
                   >

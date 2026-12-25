@@ -65,8 +65,8 @@ const ScrabbleGrid = memo(function ScrabbleGrid({
                   ${isFilled ? "bg-leaf text-white border-leaf/60" : ""}
                   ${isPending ? "bg-card text-muted-foreground border-border/50" : ""}
                   ${!displayLetter ? "bg-card border-border/50" : ""}
-                  ${isActive && !isFilled ? "ring-2 ring-primary/40" : ""}
-                  ${isCursor && !isFilled ? "ring-2 ring-primary border-primary" : ""}
+                  ${isActive && !isFilled ? "ring-2 ring-gold/50" : ""}
+                  ${isCursor && !isFilled ? "ring-2 ring-gold border-gold" : ""}
                   ${isShaking ? "animate-shake" : ""}
                 `}
                 onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; }}

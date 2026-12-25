@@ -21,14 +21,19 @@ export default {
         display: ['Nunito', 'Noto Sans KR', 'sans-serif'],
       },
       colors: {
-        paper: "#FBF6EA",
+        paper: "#F5FBF9",
         ink: { DEFAULT: "#1D1B16", soft: "#5E584C", muted: "#3D392F" },
-        gold: { DEFAULT: "#FFC93C", soft: "#FFF1C7" },
-        signal: "#C8102E",
+        gold: { DEFAULT: "#F9A21F", soft: "#E1F4F0" },
+        turq: "#1DAF92",
+        // step numbers 1., 2., 3.
+        num: "#A8E6DA",
+        // anything the user has selected or tapped
+        sel: { DEFAULT: "#FFD6A0", soft: "#FFEBD0" },
+        signal: "#15846E",
         meadow: "#DDEFC4",
-        // "correct / matched" state in games (green), separate from the red primary
+        // "correct / matched" state in games (green), separate from the turquoise primary
         leaf: { DEFAULT: "#2E7D4F", soft: "#E3F1DA" },
-        sand: { DEFAULT: "#F3EDDD", line: "#A39A85", text: "#6B6455" },
+        sand: { DEFAULT: "#E4EFEC", line: "#A39A85", text: "#6B6455" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
