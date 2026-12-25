@@ -16,9 +16,12 @@ describe.each(PROFESSION_LIST.map((p) => p.id))("vocabulary: %s", (profession) =
   const words = filterByProfession(QUESTIONS, [profession]);
   const sentences = filterByProfession(FILL_QUESTIONS, [profession]);
 
-  it.each(["lehka", "tezsi"] as const)("has at least 30 words and 50 sentences for %s", (level) => {
-    expect(filterBySelectedLevels(words, [level]).length).toBeGreaterThanOrEqual(30);
-    expect(filterBySelectedLevels(sentences, [level]).length).toBeGreaterThanOrEqual(50);
+  it.each(["lehka", "tezsi"] as const)("has 60 words, 50 of them for every game, and 100 sentences for %s", (level) => {
+    const list = filterBySelectedLevels(words, [level]).map((w) => getGermanWordFromText(w.text));
+    expect(list.length).toBeGreaterThanOrEqual(60);
+    // Scrabble is the strictest game: 3 to 10 letters, no spaces, hyphens or ß
+    expect(list.filter((w) => /^[a-zäöü]{3,10}$/i.test(w)).length).toBeGreaterThanOrEqual(50);
+    expect(filterBySelectedLevels(sentences, [level]).length).toBeGreaterThanOrEqual(100);
   });
 
   it("has a level everywhere, no duplicates and one gap per sentence", () => {
@@ -49,17 +52,4 @@ describe.each(PROFESSION_LIST.map((p) => p.id))("vocabulary: %s", (profession) =
 it("shows a word shared by several professions only once", () => {
   const cards = filterBySelectedLevels(filterByProfession(getAllFlashCards(), ["zedník", "uklízečka"]), ["lehka"]);
   expect(repeated(cards.map((c) => c.german))).toEqual([]);
-});
-
-/** Professions already extended to the larger vocabulary; add each one here once it is done. */
-describe.each(["elektrikář"] as const)("extended vocabulary: %s", (profession) => {
-  const words = filterByProfession(QUESTIONS, [profession]);
-  const sentences = filterByProfession(FILL_QUESTIONS, [profession]);
-
-  it.each(["lehka", "tezsi"] as const)("has 60 words, 30 for Scrabble and 100 sentences for %s", (level) => {
-    const list = filterBySelectedLevels(words, [level]).map((w) => getGermanWordFromText(w.text));
-    expect(list.length).toBeGreaterThanOrEqual(60);
-    expect(list.filter((w) => /^[a-zäöü]{3,10}$/i.test(w)).length).toBeGreaterThanOrEqual(30);
-    expect(filterBySelectedLevels(sentences, [level]).length).toBeGreaterThanOrEqual(100);
-  });
 });

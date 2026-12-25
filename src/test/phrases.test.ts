@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isPhraseCorrect, isShortPhrase, phraseHint } from "@/game/phraseAnswer";
 import { PHRASES } from "@/game/vocabulary";
-import { FILL_QUESTIONS, filterByProfession } from "@/game/vocabularyData";
+import { FILL_QUESTIONS, PROFESSION_LIST, filterByProfession } from "@/game/vocabularyData";
 import { filterBySelectedLevels } from "@/redesign/selection";
 
 describe("phrase answers", () => {
@@ -29,7 +29,7 @@ describe("phrase answers", () => {
   it("hints with first letters", () => expect(phraseHint("Einen Moment, bitte.")).toBe("E···· M·····, b····."));
 });
 
-describe.each([...new Set(PHRASES.map((p) => p.profession))])("phrases: %s", (profession) => {
+describe.each(PROFESSION_LIST.map((p) => p.id))("phrases: %s", (profession) => {
   const list = filterByProfession(PHRASES, [profession]);
 
   it("has 30 different phrases per level", () => {
