@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-/** Navigation state set by the homepage "Hrát!" button. */
+/** Navigation state set by the homepage "Hrát!" button and the game links on profession pages. */
 export interface FromHomeState {
   fromHome: true;
 }
