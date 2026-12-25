@@ -42,14 +42,15 @@ export function saveLevels(list: LevelChoice[]): void {
 
 /**
  * Applies the level choice to vocabulary items.
- * Lehká = items tagged A1. Těžší = everything else (B1–B2 content doesn't
- * exist yet, so for now it means "all non-A1 items"). Both / none = all.
+ * Lehká = A1–A2, Těžší = B1–B2. Items without a level (professions not
+ * sorted yet) still count as Těžší. Both / none = all.
  * Never returns an empty list: falls back to the unfiltered items.
  */
 export function filterBySelectedLevels<T extends { level?: Level }>(items: T[], levels: LevelChoice[] = loadLevels()): T[] {
   const easy = levels.includes("lehka");
   const hard = levels.includes("tezsi");
   if (easy === hard) return items;
-  const out = easy ? items.filter((i) => i.level === "A1") : items.filter((i) => i.level !== "A1");
+  const isEasy = (i: T) => i.level === "A1" || i.level === "A1-A2";
+  const out = items.filter((i) => isEasy(i) === easy);
   return out.length > 0 ? out : items;
 }
