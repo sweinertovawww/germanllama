@@ -399,6 +399,30 @@ function chosenPhrases(): Phrase[] {
   return list;
 }
 
+/** Stopwatch with the seconds left in the middle and a ring that empties as they run out. */
+const CountdownClock = ({ seconds, label }: { seconds: number; label: string }) => (
+  <svg viewBox="0 0 64 70" role="img" aria-label={label} className="w-14 h-auto sm:w-16 shrink-0">
+    <rect x="27" y="1" width="10" height="7" rx="2" className="fill-foreground" />
+    <rect x="48" y="9" width="8" height="5" rx="2" transform="rotate(45 52 11.5)" className="fill-foreground" />
+    <circle cx="32" cy="38" r="29" className="fill-card stroke-foreground" strokeWidth="3" />
+    <circle cx="32" cy="38" r="23" fill="none" className="stroke-muted" strokeWidth="6" />
+    <circle
+      cx="32"
+      cy="38"
+      r="23"
+      fill="none"
+      pathLength={GAME_SECONDS}
+      strokeDasharray={`${seconds} ${GAME_SECONDS}`}
+      transform="rotate(-90 32 38)"
+      className="stroke-primary"
+      strokeWidth="6"
+    />
+    <text x="32" y="38" textAnchor="middle" dominantBaseline="central" fontSize="22" className="font-game font-bold fill-foreground">
+      {seconds}
+    </text>
+  </svg>
+);
+
 const LlamaLabyrinth = () => {
   const { t, lang } = useLanguage();
   const r = useRedesignStrings();
@@ -756,7 +780,7 @@ const LlamaLabyrinth = () => {
           {freezeLeft > 0 && (
             <span className="font-game text-[10px] sm:text-xs text-primary">{t("labyrinthWolfStopped", { s: freezeLeft })}</span>
           )}
-          <span className="font-game text-[10px] sm:text-xs text-muted-foreground">{t("challengeTimeLeft", { s: timeLeft })}</span>
+          <CountdownClock seconds={timeLeft} label={t("challengeTimeLeft", { s: timeLeft })} />
         </div>
       )}
 
@@ -881,34 +905,34 @@ const LlamaLabyrinth = () => {
       </div>
 
       {gameState === "playing" && (
-        <div className="grid grid-cols-3 grid-rows-3 gap-1.5 w-36 sm:w-40">
+        <div className="grid grid-cols-3 grid-rows-3 gap-2 sm:gap-1.5 w-64 sm:w-40">
           <div />
           <button
             onClick={() => tryMove("N")}
-            className="flex items-center justify-center py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
+            className="flex items-center justify-center py-4 sm:py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
           >
-            <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ArrowUp className="w-7 h-7 sm:w-5 sm:h-5" />
           </button>
           <div />
           <button
             onClick={() => tryMove("W")}
-            className="flex items-center justify-center py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
+            className="flex items-center justify-center py-4 sm:py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
           >
-            <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ArrowLeft className="w-7 h-7 sm:w-5 sm:h-5" />
           </button>
           <div className="flex items-center justify-center text-lg">🦙</div>
           <button
             onClick={() => tryMove("E")}
-            className="flex items-center justify-center py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
+            className="flex items-center justify-center py-4 sm:py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
           >
-            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ArrowRight className="w-7 h-7 sm:w-5 sm:h-5" />
           </button>
           <div />
           <button
             onClick={() => tryMove("S")}
-            className="flex items-center justify-center py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
+            className="flex items-center justify-center py-4 sm:py-2 rounded-lg border-2 border-border bg-card hover:border-primary/50 active:scale-95 transition-all touch-manipulation"
           >
-            <ArrowDown className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ArrowDown className="w-7 h-7 sm:w-5 sm:h-5" />
           </button>
           <div />
         </div>
@@ -918,7 +942,7 @@ const LlamaLabyrinth = () => {
       {(gameState === "playing" || gameState === "quiz") && (
         <button
           onClick={exitGame}
-          className="font-game text-xs px-4 py-2 rounded bg-destructive/80 text-destructive-foreground hover:bg-destructive transition-colors"
+          className="mt-2 sm:mt-0 font-game text-xs px-4 py-2 rounded bg-destructive/80 text-destructive-foreground hover:bg-destructive transition-colors"
         >
           {t("exitBtn")}
         </button>
