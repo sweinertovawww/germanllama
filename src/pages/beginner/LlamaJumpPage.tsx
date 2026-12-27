@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUp, Star, Heart } from "lucide-react";
+import { ArrowUp, Star, Heart } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
-import { getStory, getStoryTitle } from "@/data/beginnerStories";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LlamaJump from "@/game/LlamaJump";
 import sombreroIcon from "@/assets/sombrero-icon.png";
@@ -20,24 +18,16 @@ function RuleItem({ icon, title, text }: { icon: ReactNode; title: string; text:
 }
 
 const LlamaJumpPage = () => {
-  const { storyId } = useParams<{ storyId: string }>();
-  const story = storyId ? getStory(storyId) : undefined;
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <>
       <SEOHead
-        title={`Llama Jump — ${story ? getStoryTitle(story, lang) : "Vocabulary"} | GermanLlama`}
+        title="Llama Jump | GermanLlama"
         description={t("llamaJumpSeoDesc")}
-        canonical={`/start-from-beginning/sentence-structure/${storyId}/llama-jump`}
+        canonical="/llama-jump"
       />
       <section className="max-w-2xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
-        <Link
-          to={storyId ? `/start-from-beginning/sentence-structure/${storyId}` : "/start-from-beginning/sentence-structure"}
-          className="inline-flex items-center gap-1.5 font-body text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors mb-3"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> {t("backToStory")}
-        </Link>
         <h1 className="font-game text-sm sm:text-lg text-foreground mb-3">🦙 Llama Jump</h1>
 
         <div className="mb-4 sm:mb-6">
@@ -70,7 +60,7 @@ const LlamaJumpPage = () => {
           </div>
         </div>
 
-        {storyId ? <LlamaJump storyId={storyId} /> : <p className="text-muted-foreground text-sm">{t("storyNotFound")}</p>}
+        <LlamaJump />
       </section>
     </>
   );

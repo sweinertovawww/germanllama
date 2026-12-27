@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Copy, Check } from "lucide-react";
-import { getStory } from "@/data/beginnerStories";
 import { currentShareUrl } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -307,12 +306,7 @@ const SPARKLE_POSITIONS = [
   { angle: 315, delay: "1.05s" },
 ];
 
-interface LlamaJumpProps {
-  storyId: string;
-}
-
-const LlamaJump = ({ storyId }: LlamaJumpProps) => {
-  const story = useMemo(() => getStory(storyId), [storyId]);
+const LlamaJump = () => {
   const { t, lang } = useLanguage();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -852,10 +846,6 @@ const LlamaJump = ({ storyId }: LlamaJumpProps) => {
     setScore(0);
     setGameState("idle");
   };
-
-  if (!story) {
-    return <p className="font-body text-muted-foreground text-sm">{t("storyNotFound")}</p>;
-  }
 
   const gameContent = (
     <div className="flex flex-col items-center w-full gap-3 sm:gap-4">

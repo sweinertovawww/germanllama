@@ -449,6 +449,11 @@ export const STORIES: Story[] = [
   },
 ];
 
+/** Address of a story; the first one is the game's main page. */
+export function storyPath(id: string): string {
+  return id === STORIES[0].id ? "/pribehy" : `/pribehy/${id}`;
+}
+
 export function getStory(id: string): Story | undefined {
   return STORIES.find((s) => s.id === id);
 }

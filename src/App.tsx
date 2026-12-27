@@ -2,14 +2,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { lazy, Suspense, useState } from "react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
 import LanguageSelector from "@/components/LanguageSelector";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import { STORIES } from "@/data/beginnerStories";
 
 // Game pages load on demand so the main bundle stays small (PWA precache limit is 2 MiB).
 const Index = lazy(() => import("./pages/Index"));
@@ -27,6 +26,18 @@ const StoryExercise = lazy(() => import("./pages/beginner/StoryExercise"));
 const LlamaJumpPage = lazy(() => import("./pages/beginner/LlamaJumpPage"));
 const LlamaLabyrinthPage = lazy(() => import("./pages/beginner/LlamaLabyrinthPage"));
 const queryClient = new QueryClient();
+
+/** Old addresses of the beginner games. vercel.json redirects them as well; this covers the installed (offline) app. */
+function OldBeginnerRedirect() {
+  const { pathname, search } = useLocation();
+  const story = pathname.match(/\/sentence-structure\/([^/]+)\/?$/)?.[1];
+  let to = "/";
+  if (pathname.includes("/llama-labyrint")) to = "/llama-labyrint";
+  else if (pathname.includes("/llama-jump")) to = "/llama-jump";
+  else if (story && story !== "life-in-germany") to = `/pribehy/${story}`;
+  else if (pathname.includes("/sentence-structure")) to = "/pribehy";
+  return <Navigate to={to + search} replace />;
+}
 
 function AppRoutes() {
   const isNewUser = !localStorage.getItem("gl_onboarding_done") && !localStorage.getItem("gl_lang");
@@ -51,12 +62,11 @@ function AppRoutes() {
           <Route path="/scrabble" element={<Layout><Scrabble /></Layout>} />
           <Route path="/challenge" element={<Layout><Challenge /></Layout>} />
           <Route path="/challenge-a1" element={<Layout><ChallengeA1 /></Layout>} />
-          {/* Removed page; vercel.json redirects it too, this covers the installed (offline) app. */}
-          <Route path="/start-from-beginning" element={<Navigate to={`/${window.location.search}`} replace />} />
-          <Route path="/start-from-beginning/sentence-structure" element={<Navigate to={`/start-from-beginning/sentence-structure/${STORIES[0]?.id}`} replace />} />
-          <Route path="/start-from-beginning/sentence-structure/:storyId" element={<Layout><StoryExercise /></Layout>} />
-          <Route path="/start-from-beginning/sentence-structure/:storyId/llama-jump" element={<Layout><LlamaJumpPage /></Layout>} />
-          <Route path="/start-from-beginning/verbs/llama-labyrint" element={<Layout><LlamaLabyrinthPage /></Layout>} />
+          <Route path="/pribehy" element={<Layout><StoryExercise /></Layout>} />
+          <Route path="/pribehy/:storyId" element={<Layout><StoryExercise /></Layout>} />
+          <Route path="/llama-jump" element={<Layout><LlamaJumpPage /></Layout>} />
+          <Route path="/llama-labyrint" element={<Layout><LlamaLabyrinthPage /></Layout>} />
+          <Route path="/start-from-beginning/*" element={<OldBeginnerRedirect />} />
           <Route path="/kontakt" element={<Layout><Kontakt /></Layout>} />
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>

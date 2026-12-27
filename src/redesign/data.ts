@@ -74,8 +74,6 @@ export interface Game {
   levelOnly?: boolean;
 }
 
-const STORY = "/start-from-beginning/sentence-structure/life-in-germany";
-
 export const GAMES: Game[] = [
   { key: "run", path: "/llama-run", art: artRun, style: "gold", usesChoice: true },
   { key: "karticky", path: "/flashcards", art: artKarticky, style: "white", usesChoice: true },
@@ -83,9 +81,9 @@ export const GAMES: Game[] = [
   { key: "vety", path: "/skladani-vet", art: artVety, style: "white", usesChoice: true },
   { key: "pary", path: "/wortpaare", art: artPary, style: "white", usesChoice: false, levelOnly: true },
   { key: "scrabble", path: "/scrabble", art: artScrabble, style: "white", usesChoice: true },
-  { key: "labyrint", path: "/start-from-beginning/verbs/llama-labyrint", art: artLabyrint, style: "white", usesChoice: true },
-  { key: "jump", path: `${STORY}/llama-jump`, art: artJump, style: "white", usesChoice: false },
-  { key: "pribehy", path: STORY, art: artPribehy, style: "white", usesChoice: false },
+  { key: "labyrint", path: "/llama-labyrint", art: artLabyrint, style: "white", usesChoice: true },
+  { key: "jump", path: "/llama-jump", art: artJump, style: "white", usesChoice: false },
+  { key: "pribehy", path: "/pribehy", art: artPribehy, style: "white", usesChoice: false },
   { key: "challenge", path: "/challenge", art: artChallenge, style: "dark", usesChoice: true },
 ];
 
@@ -95,8 +93,7 @@ export function gameForPath(pathname: string): Game | undefined {
     const challenge = GAMES.find((g) => g.key === "challenge");
     return challenge && { ...challenge, usesChoice: false };
   }
-  // longest matching path wins (Llama Jump lives under the story path)
-  return [...GAMES].sort((a, b) => b.path.length - a.path.length).find((g) => pathname === g.path || pathname.startsWith(g.path + "/"));
+  return GAMES.find((g) => pathname === g.path || pathname.startsWith(g.path + "/"));
 }
 
 /** Translation key of a job name, e.g. "elektrikář" -> profLabelElektrikar. */
