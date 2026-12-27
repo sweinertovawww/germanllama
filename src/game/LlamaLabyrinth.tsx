@@ -7,247 +7,134 @@ import { filterByProfession, getTranslation, isTranslationCorrect, type Phrase }
 import { PHRASES } from "@/game/vocabulary";
 import { isPhraseCorrect, isShortPhrase, phraseHint } from "@/game/phraseAnswer";
 import { filterBySelectedLevels, loadProfessions } from "@/redesign/selection";
+import {
+  bfsDistances, bfsNextStep, COLS, DIR_DELTA, ensureReachableStar, generateMaze, openNewPath, pickStarCell,
+  pickWolfStartCell, ROWS, shuffle, type Cell, type Dir, type StarTile,
+} from "@/game/labyrinthMaze";
 import { VERB_CONJUGATIONS, PRONOUNS, getNativePhrase, getGermanAnswer, type Pronoun } from "@/data/verbConjugations";
 
 // A single persistent maze per game. The llama roams it freely, collecting stars —
 // each one poses a short native-language phrase ("on vaří") to translate into German.
-const COLS = 8;
-const ROWS = 8;
 const CELL = 46;
 const CANVAS_SIZE = COLS * CELL;
 
 const GAME_SECONDS = 90;
 const GAME_FRAMES = GAME_SECONDS * 60;
+// The game advances in fixed 1/60 s steps of real time, so 90 seconds last 90 seconds
+// on every display (requestAnimationFrame fires twice as often on a 120 Hz screen).
+const STEP_MS = 1000 / 60;
+/** Longest gap caught up at once — after switching away from the tab the game just continues. */
+const MAX_CATCH_UP_MS = 100;
 const STAR_POINTS = 5;
 const WRONG_PENALTY = 3;
 const STARS_ACTIVE = 3;
+/** One more may appear when the wolf cuts the llama off from all the others. */
+const STARS_MAX = STARS_ACTIVE + 1;
 const MOVE_FRAMES = 8; // frames for one cell-to-cell slide
 const CORRECT_FLASH_MS = 900;
 const WRONG_FLASH_MS = 1400;
 /** A whole phrase takes longer to read than a verb form. */
 const WRONG_PHRASE_FLASH_MS = 3000;
-// A freshly-spawned star sits at least this many *path* steps from the llama's
-// current spot, so it's never handed to you for free.
-const STAR_MIN_DIST = 2;
 // The wolf takes one cell every this many frames — slow enough that actively moving
 // llama easily stays ahead, but standing still for a few seconds lets it close in.
 const WOLF_STEP_FRAMES = 40;
+/** Head start after a question, so there is time to use the path that has just opened. */
+const WOLF_PAUSE_AFTER_QUIZ_FRAMES = 90;
 // The wolf's starting distance from the llama (in path steps) is kept in this range —
 // far enough for a real grace period, close enough that idling actually gets punished
 // in well under a minute even on a maze with a long, winding diameter.
 const WOLF_START_MIN_DIST = 10;
-const WOLF_START_MAX_DIST = 20;
 // Guarantees a real first move: the wolf's start distance is always pushed out at least
 // this much farther than the nearest star, so reaching that star — and opening the first
 // escape route — never depends on luck.
 const WOLF_SAFETY_MARGIN = 3;
+// Once per game a clock shows up at a random moment of the countdown. Picking it up stops
+// the wolf; left alone, it disappears for good. All times are game time (paused in questions).
+const CLOCK_EARLIEST_FRAMES = 10 * 60;
+const CLOCK_LATEST_FRAMES = 60 * 60;
+const CLOCK_VISIBLE_FRAMES = 10 * 60;
+const CLOCK_BLINK_FRAMES = 3 * 60;
+const WOLF_FREEZE_FRAMES = 5 * 60;
+/** Path steps from the llama — not handed over for free, but reachable within its 10 seconds. */
+const CLOCK_MIN_DIST = 4;
+const CLOCK_MAX_DIST = 12;
 
-type Dir = "N" | "S" | "E" | "W";
-const DIR_DELTA: Record<Dir, [number, number]> = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
-const OPPOSITE: Record<Dir, Dir> = { N: "S", S: "N", E: "W", W: "E" };
-
-interface Cell {
-  walls: Record<Dir, boolean>;
-}
-
-interface StarTile {
-  col: number;
-  row: number;
-}
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-/** Randomized depth-first backtracker — produces a "perfect" maze (exactly one path between any two cells). */
-function generateMaze(cols: number, rows: number): Cell[][] {
-  const grid: Cell[][] = Array.from({ length: rows }, () =>
-    Array.from({ length: cols }, () => ({ walls: { N: true, S: true, E: true, W: true } }))
-  );
-  const visited: boolean[][] = Array.from({ length: rows }, () => Array(cols).fill(false));
-  const stack: [number, number][] = [[0, 0]];
-  visited[0][0] = true;
-  while (stack.length > 0) {
-    const [c, r] = stack[stack.length - 1];
-    const options: { dir: Dir; nc: number; nr: number }[] = [];
-    if (r > 0 && !visited[r - 1][c]) options.push({ dir: "N", nc: c, nr: r - 1 });
-    if (r < rows - 1 && !visited[r + 1][c]) options.push({ dir: "S", nc: c, nr: r + 1 });
-    if (c < cols - 1 && !visited[r][c + 1]) options.push({ dir: "E", nc: c + 1, nr: r });
-    if (c > 0 && !visited[r][c - 1]) options.push({ dir: "W", nc: c - 1, nr: r });
-    if (options.length === 0) {
-      stack.pop();
-      continue;
-    }
-    const pick = options[Math.floor(Math.random() * options.length)];
-    grid[r][c].walls[pick.dir] = false;
-    grid[pick.nr][pick.nc].walls[OPPOSITE[pick.dir]] = false;
-    visited[pick.nr][pick.nc] = true;
-    stack.push([pick.nc, pick.nr]);
-  }
-  return grid;
-}
-
-/** BFS path-distance from `start` to every cell, respecting maze walls. */
-function bfsDistances(maze: Cell[][], start: { col: number; row: number }): number[][] {
-  const dist = Array.from({ length: ROWS }, () => Array(COLS).fill(-1));
-  const queue: [number, number][] = [[start.col, start.row]];
-  dist[start.row][start.col] = 0;
-  let qi = 0;
-  while (qi < queue.length) {
-    const [c, r] = queue[qi++];
-    const cell = maze[r][c];
-    const neighbors: [Dir, number, number][] = [
-      ["N", c, r - 1],
-      ["S", c, r + 1],
-      ["E", c + 1, r],
-      ["W", c - 1, r],
-    ];
-    for (const [dir, nc, nr] of neighbors) {
-      if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
-      if (cell.walls[dir]) continue;
-      if (dist[nr][nc] !== -1) continue;
-      dist[nr][nc] = dist[r][c] + 1;
-      queue.push([nc, nr]);
-    }
-  }
-  return dist;
-}
-
-/** A cell at least `minDist` (and at most WOLF_START_MAX_DIST, when that leaves any candidates)
- *  path-steps from `from` — falls back to the single farthest cell available otherwise. */
-function pickWolfStartCell(maze: Cell[][], from: { col: number; row: number }, minDist: number): { col: number; row: number } {
-  const dist = bfsDistances(maze, from);
-  const inRange: { col: number; row: number }[] = [];
-  const atLeastMin: { col: number; row: number }[] = [];
-  let farthest = from;
-  let farthestDist = -1;
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      const d = dist[r][c];
-      if (d < 0) continue;
-      if (d >= minDist && d <= WOLF_START_MAX_DIST) inRange.push({ col: c, row: r });
-      if (d >= minDist) atLeastMin.push({ col: c, row: r });
-      if (d > farthestDist) {
-        farthestDist = d;
-        farthest = { col: c, row: r };
-      }
-    }
-  }
-  if (inRange.length > 0) return shuffle(inRange)[0];
-  if (atLeastMin.length > 0) return shuffle(atLeastMin)[0];
-  return farthest;
-}
-
-/** The first step of the shortest path from `from` toward `to` — one BFS per wolf move, cheap on an 8×8 maze. */
-function bfsNextStep(maze: Cell[][], from: { col: number; row: number }, to: { col: number; row: number }): { col: number; row: number } {
-  if (from.col === to.col && from.row === to.row) return from;
-  const key = (c: number, r: number) => `${c},${r}`;
-  const prev = new Map<string, { col: number; row: number }>();
-  const visited = new Set([key(from.col, from.row)]);
-  const queue: { col: number; row: number }[] = [from];
-  let qi = 0;
-  while (qi < queue.length) {
-    const cur = queue[qi++];
-    if (cur.col === to.col && cur.row === to.row) break;
-    const cell = maze[cur.row][cur.col];
-    const neighbors: [Dir, number, number][] = [
-      ["N", cur.col, cur.row - 1],
-      ["S", cur.col, cur.row + 1],
-      ["E", cur.col + 1, cur.row],
-      ["W", cur.col - 1, cur.row],
-    ];
-    for (const [dir, nc, nr] of neighbors) {
-      if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
-      if (cell.walls[dir]) continue;
-      const k = key(nc, nr);
-      if (visited.has(k)) continue;
-      visited.add(k);
-      prev.set(k, cur);
-      queue.push({ col: nc, row: nr });
-    }
-  }
-  const toKey = key(to.col, to.row);
-  if (!visited.has(toKey)) return from; // unreachable — shouldn't happen in a perfect maze
-  let cur = to;
-  let curKey = toKey;
-  let parent = prev.get(curKey);
-  while (parent && !(parent.col === from.col && parent.row === from.row)) {
-    cur = parent;
-    curKey = key(cur.col, cur.row);
-    parent = prev.get(curKey);
-  }
-  return cur;
-}
-
-// How far around the llama a correctly-answered question can knock down a wall — close enough
-// that the new shortcut is actually reachable and useful right away.
-const OPEN_WALL_RADIUS = 3;
 // How long the newly-opened wall glows on the canvas, so it's impossible to miss.
 const NEW_PATH_FLASH_FRAMES = 90;
 // How long the floating "+5"/"−3" score popup rises and fades once play resumes.
 const SCORE_POPUP_FRAMES = 60;
 
-/** Knocks down one existing wall near `near` (grid distance, not path distance), turning the maze's
- *  single deterministic corridor into one with a genuine alternate route — a real way to lose the wolf. */
-function collectOpenableWalls(
-  maze: Cell[][],
-  near: { col: number; row: number },
-  maxRadius: number
-): { col: number; row: number; dir: Dir }[] {
-  const candidates: { col: number; row: number; dir: Dir }[] = [];
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      if (maxRadius < Infinity && Math.abs(c - near.col) + Math.abs(r - near.row) > maxRadius) continue;
-      const cell = maze[r][c];
-      for (const dir of ["N", "S", "E", "W"] as Dir[]) {
-        if (!cell.walls[dir]) continue;
-        const [dc, dr] = DIR_DELTA[dir];
-        const nc = c + dc;
-        const nr = r + dr;
-        if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
-        candidates.push({ col: c, row: r, dir });
-      }
+/** A free cell for the clock, preferably one the llama can get to before the wolf. */
+function pickClockCell(state: GameState): { col: number; row: number } {
+  const fromLlama = bfsDistances(state.maze, state.pos);
+  const fromWolf = bfsDistances(state.maze, state.wolf);
+  const free: { col: number; row: number; d: number; safe: boolean }[] = [];
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const d = fromLlama[row][col];
+      if (d < 1 || fromWolf[row][col] < 1) continue;
+      if (state.stars.some((s) => s.col === col && s.row === row)) continue;
+      free.push({ col, row, d, safe: d < fromWolf[row][col] });
     }
   }
-  return candidates;
+  const inRange = free.filter((c) => c.d >= CLOCK_MIN_DIST && c.d <= CLOCK_MAX_DIST);
+  const safe = inRange.filter((c) => c.safe);
+  const pool = safe.length > 0 ? safe : inRange.length > 0 ? inRange : free;
+  const { col, row } = shuffle(pool)[0];
+  return { col, row };
 }
 
-/** Knocks down one wall and reports exactly where, so the caller can point the player at it —
- *  falls back to the whole maze if the immediate radius has nothing left to open (never silently no-ops). */
-function openNewPath(maze: Cell[][], near: { col: number; row: number }): { col: number; row: number; dir: Dir } | null {
-  let candidates = collectOpenableWalls(maze, near, OPEN_WALL_RADIUS);
-  if (candidates.length === 0) candidates = collectOpenableWalls(maze, near, Infinity);
-  if (candidates.length === 0) return null; // only possible if the entire maze is already fully open
-  const pick = shuffle(candidates)[0];
-  const [dc, dr] = DIR_DELTA[pick.dir];
-  maze[pick.row][pick.col].walls[pick.dir] = false;
-  maze[pick.row + dr][pick.col + dc].walls[OPPOSITE[pick.dir]] = false;
-  return pick;
-}
-
-/** Picks a cell for a new star: far enough from the llama, not already holding another star. */
-function pickStarCell(maze: Cell[][], from: { col: number; row: number }, avoid: StarTile[]): { col: number; row: number } {
-  const dist = bfsDistances(maze, from);
-  const isAvoided = (c: number, r: number) => avoid.some((a) => a.col === c && a.row === r);
-  const inRange: { col: number; row: number }[] = [];
-  const fallback: { col: number; row: number }[] = [];
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      if (c === from.col && r === from.row) continue;
-      if (isAvoided(c, r)) continue;
-      const d = dist[r][c];
-      if (d < 0) continue;
-      if (d >= STAR_MIN_DIST) inRange.push({ col: c, row: r });
-      else fallback.push({ col: c, row: r });
-    }
+/** Alarm clock in the maze; blinks during its last seconds. */
+function drawClock(ctx: CanvasRenderingContext2D, cx: number, cy: number, frame: number, framesLeft: number) {
+  if (framesLeft < CLOCK_BLINK_FRAMES && Math.floor(framesLeft / 12) % 2 === 0) return;
+  const pulse = 1 + Math.sin(frame * 0.12) * 0.08;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(pulse, pulse);
+  ctx.strokeStyle = "#1D1B16";
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.fillStyle = "#15846E";
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    ctx.arc(side * 8, -10, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(side * 7, 9);
+    ctx.lineTo(side * 10, 14);
+    ctx.stroke();
   }
-  const pool = inRange.length > 0 ? inRange : fallback;
-  return shuffle(pool)[0] ?? { col: from.col, row: from.row };
+  ctx.beginPath();
+  ctx.arc(0, 0, 12, 0, Math.PI * 2);
+  ctx.fillStyle = "#1DAF92";
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(0, -6);
+  ctx.lineTo(0, 0);
+  ctx.lineTo(4, 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Icy ring around the stopped wolf, shrinking as the pause runs out. */
+function drawWolfFreeze(ctx: CanvasRenderingContext2D, cx: number, cy: number, framesLeft: number) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, CELL / 2 - 4, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(29, 175, 146, 0.25)";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, CELL / 2 - 4, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * framesLeft) / WOLF_FREEZE_FRAMES);
+  ctx.strokeStyle = "#15846E";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
 }
 
 const FACING_ANGLE: Record<Dir, number> = { E: 0, S: Math.PI / 2, W: Math.PI, N: -Math.PI / 2 };
@@ -442,6 +329,11 @@ interface GameState {
   wolf: { col: number; row: number };
   wolfFacing: Dir;
   wolfMoveFrames: number;
+  /** While above 0 the wolf stands still (the llama picked up the clock). */
+  wolfFreezeFrames: number;
+  /** The countdown value at which this game's only clock appears; null once it has. */
+  clockAtFrames: number | null;
+  clock: { col: number; row: number; framesLeft: number } | null;
   newPathFlash: { col: number; row: number; dir: Dir; framesLeft: number; kind: "correct" | "wrong" } | null;
   scorePopup: { col: number; row: number; text: string; kind: "correct" | "wrong"; framesLeft: number } | null;
   // The wolf doesn't move at all until the first star is reached — a hard guarantee (not just a
@@ -475,6 +367,10 @@ function makeInitialGameState(): GameState {
     wolf: start,
     wolfFacing: "W",
     wolfMoveFrames: WOLF_STEP_FRAMES,
+    wolfFreezeFrames: 0,
+    clockAtFrames:
+      GAME_FRAMES - CLOCK_EARLIEST_FRAMES - Math.floor(Math.random() * (CLOCK_LATEST_FRAMES - CLOCK_EARLIEST_FRAMES + 1)),
+    clock: null,
   };
 }
 
@@ -486,6 +382,11 @@ function placeWolf(state: GameState) {
   const nearestStarDist = Math.min(...state.stars.map((s) => dist[s.row][s.col]));
   const minDist = Math.max(WOLF_START_MIN_DIST, nearestStarDist + WOLF_SAFETY_MARGIN);
   state.wolf = pickWolfStartCell(state.maze, state.pos, minDist);
+}
+
+/** Keeps a star within the llama's reach; false when the wolf has left it no cell to go to. */
+function keepStarInReach(state: GameState): boolean {
+  return ensureReachableStar(state.maze, state.pos, state.wolf, state.stars, STARS_MAX, state.clock);
 }
 
 /** Short phrases (max 4 words) for the professions and level chosen on the homepage, in random order. */
@@ -506,7 +407,7 @@ const LlamaLabyrinth = () => {
   const [scale, setScale] = useState(1);
 
   const [gameState, setGameState] = useState<"idle" | "playing" | "quiz" | "over">("idle");
-  const [outcome, setOutcome] = useState<"timeup" | "caught" | null>(null);
+  const [outcome, setOutcome] = useState<"won" | "caught" | null>(null);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_SECONDS);
   const [highScore, setHighScore] = useState(() => parseInt(localStorage.getItem("llama-labyrinth-highscore") || "0"));
@@ -517,13 +418,14 @@ const LlamaLabyrinth = () => {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
   const [pathOpened, setPathOpened] = useState(false);
+  const [freezeLeft, setFreezeLeft] = useState(0); // seconds the wolf still stands still
   const [scoreFlash, setScoreFlash] = useState<"up" | "down" | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const g = useRef<GameState>(makeInitialGameState());
 
   const spawnStar = useCallback((state: GameState) => {
-    const cell = pickStarCell(state.maze, state.pos, state.stars);
+    const cell = pickStarCell(state.maze, state.pos, state.clock ? [...state.stars, state.clock] : state.stars);
     state.stars.push({ col: cell.col, row: cell.row });
   }, []);
 
@@ -531,9 +433,11 @@ const LlamaLabyrinth = () => {
     const state = makeInitialGameState();
     for (let i = 0; i < STARS_ACTIVE; i++) spawnStar(state);
     placeWolf(state);
+    keepStarInReach(state);
     g.current = state;
     setScore(0);
     setTimeLeft(GAME_SECONDS);
+    setFreezeLeft(0);
     setResult(null);
     setPathOpened(false);
     setScoreFlash(null);
@@ -541,7 +445,7 @@ const LlamaLabyrinth = () => {
     setGameState("playing");
   }, [spawnStar]);
 
-  const endGame = useCallback((reason: "timeup" | "caught") => {
+  const endGame = useCallback((reason: "won" | "caught") => {
     const finalScore = g.current.score;
     if (finalScore > parseInt(localStorage.getItem("llama-labyrinth-highscore") || "0")) {
       localStorage.setItem("llama-labyrinth-highscore", String(finalScore));
@@ -563,7 +467,10 @@ const LlamaLabyrinth = () => {
   }, []);
 
   const resumeGame = useCallback(() => {
-    spawnStar(g.current);
+    const state = g.current;
+    while (state.stars.length < STARS_ACTIVE) spawnStar(state);
+    keepStarInReach(state);
+    state.wolfMoveFrames = Math.max(state.wolfMoveFrames, WOLF_PAUSE_AFTER_QUIZ_FRAMES);
     setResult(null);
     setGameState("playing");
   }, [spawnStar]);
@@ -594,7 +501,7 @@ const LlamaLabyrinth = () => {
     setTimeout(() => setScoreFlash(null), 700);
     // openNewPath always finds *something* to open (it falls back to the whole maze), so this only
     // comes back null if literally every wall in the maze is already down.
-    const opened = openNewPath(g.current.maze, g.current.pos);
+    const opened = openNewPath(g.current.maze, g.current.pos, g.current.wolf);
     setPathOpened(opened !== null);
     if (opened) g.current.newPathFlash = { ...opened, framesLeft: NEW_PATH_FLASH_FRAMES, kind: isCorrect ? "correct" : "wrong" };
     setTimeout(resumeGame, isCorrect ? CORRECT_FLASH_MS : isPhrase ? WRONG_PHRASE_FLASH_MS : WRONG_FLASH_MS);
@@ -635,14 +542,29 @@ const LlamaLabyrinth = () => {
     [lang]
   );
 
-  const onArrive = useCallback(() => {
+  /** Returns true when arriving here stops the roaming (caught, or a star's question opens). */
+  const onArrive = useCallback((): boolean => {
     const state = g.current;
     if (state.wolf.col === state.pos.col && state.wolf.row === state.pos.row) {
       caughtByWolf();
-      return;
+      return true;
+    }
+    if (state.clock && state.clock.col === state.pos.col && state.clock.row === state.pos.row) {
+      state.clock = null;
+      state.wolfFreezeFrames = WOLF_FREEZE_FRAMES;
+      setFreezeLeft(WOLF_FREEZE_FRAMES / 60);
     }
     const star = state.stars.find((s) => s.col === state.pos.col && s.row === state.pos.row);
-    if (star) triggerQuiz(star);
+    if (star) {
+      triggerQuiz(star);
+      return true;
+    }
+    if (!keepStarInReach(state)) {
+      // Ran into a dead end with the wolf right behind: the question comes to the llama.
+      triggerQuiz({ ...state.pos });
+      return true;
+    }
+    return false;
   }, [triggerQuiz, caughtByWolf]);
 
   const tryMove = useCallback(
@@ -717,30 +639,44 @@ const LlamaLabyrinth = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animId: number;
-    const loop = () => {
-      const state = g.current;
+    /** One 1/60 s step of the game. Returns false once the roaming has stopped. */
+    const step = (state: GameState): boolean => {
       state.frameCount++;
-      state.remainingFrames -= 1;
 
-      if (state.remainingFrames <= 0) {
-        endGame("timeup");
-        return;
+      // The countdown starts together with the wolf, at the first star — otherwise standing
+      // still from the start would be enough to survive.
+      if (!state.firstStarPending) {
+        state.remainingFrames -= 1;
+        if (state.remainingFrames <= 0) {
+          endGame("won");
+          return false;
+        }
+        if (state.remainingFrames % 15 === 0) setTimeLeft(Math.ceil(state.remainingFrames / 60));
+
+        if (state.clock) {
+          state.clock.framesLeft -= 1;
+          if (state.clock.framesLeft <= 0) state.clock = null;
+        } else if (state.clockAtFrames !== null && state.remainingFrames <= state.clockAtFrames) {
+          state.clockAtFrames = null;
+          state.clock = { ...pickClockCell(state), framesLeft: CLOCK_VISIBLE_FRAMES };
+        }
       }
-      if (state.frameCount % 15 === 0) setTimeLeft(Math.max(0, Math.ceil(state.remainingFrames / 60)));
 
       if (state.tweening) {
         state.tweenProgress += 1 / MOVE_FRAMES;
         if (state.tweenProgress >= 1) {
           state.tweenProgress = 1;
           state.tweening = false;
-          onArrive();
+          if (onArrive()) return false;
         }
       }
 
       // The wolf creeps one cell closer, on its own slower cadence, always re-pathing toward
       // wherever the llama currently is — but not at all until the first star is reached.
-      if (!state.firstStarPending) {
+      if (state.wolfFreezeFrames > 0) {
+        state.wolfFreezeFrames -= 1;
+        if (state.wolfFreezeFrames % 60 === 0) setFreezeLeft(state.wolfFreezeFrames / 60);
+      } else if (!state.firstStarPending) {
         state.wolfMoveFrames -= 1;
         if (state.wolfMoveFrames <= 0) {
           state.wolfMoveFrames = WOLF_STEP_FRAMES;
@@ -752,8 +688,9 @@ const LlamaLabyrinth = () => {
           }
           if (state.wolf.col === state.pos.col && state.wolf.row === state.pos.row) {
             caughtByWolf();
-            return;
+            return false;
           }
+          keepStarInReach(state);
         }
       }
 
@@ -765,10 +702,31 @@ const LlamaLabyrinth = () => {
         state.scorePopup.framesLeft -= 1;
         if (state.scorePopup.framesLeft <= 0) state.scorePopup = null;
       }
+      return true;
+    };
+
+    let animId: number;
+    let lastTime: number | null = null;
+    let pendingMs = 0;
+    const loop = (now: number) => {
+      const state = g.current;
+      if (lastTime !== null) pendingMs += Math.min(now - lastTime, MAX_CATCH_UP_MS);
+      lastTime = now;
+      let running = true;
+      while (running && pendingMs >= STEP_MS) {
+        pendingMs -= STEP_MS;
+        running = step(state);
+      }
 
       drawMaze(ctx, state.maze);
       if (state.newPathFlash) drawNewPathGlow(ctx, state.newPathFlash);
       for (const star of state.stars) drawStar(ctx, star.col * CELL + CELL / 2, star.row * CELL + CELL / 2, state.frameCount);
+      if (state.clock) {
+        drawClock(ctx, state.clock.col * CELL + CELL / 2, state.clock.row * CELL + CELL / 2, state.frameCount, state.clock.framesLeft);
+      }
+      if (state.wolfFreezeFrames > 0) {
+        drawWolfFreeze(ctx, state.wolf.col * CELL + CELL / 2, state.wolf.row * CELL + CELL / 2, state.wolfFreezeFrames);
+      }
       drawWolfSprite(ctx, state.wolf.col * CELL + CELL / 2, state.wolf.row * CELL + CELL / 2, state.wolfFacing, state.frameCount);
 
       const fx = state.animFrom.col + (state.pos.col - state.animFrom.col) * state.tweenProgress;
@@ -776,7 +734,7 @@ const LlamaLabyrinth = () => {
       drawLlamaSprite(ctx, fx * CELL + CELL / 2, fy * CELL + CELL / 2, state.facing, state.frameCount);
       if (state.scorePopup) drawScorePopup(ctx, state.scorePopup);
 
-      animId = requestAnimationFrame(loop);
+      if (running) animId = requestAnimationFrame(loop);
     };
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
@@ -795,6 +753,9 @@ const LlamaLabyrinth = () => {
               {score}
             </span>
           </span>
+          {freezeLeft > 0 && (
+            <span className="font-game text-[10px] sm:text-xs text-primary">{t("labyrinthWolfStopped", { s: freezeLeft })}</span>
+          )}
           <span className="font-game text-[10px] sm:text-xs text-muted-foreground">{t("challengeTimeLeft", { s: timeLeft })}</span>
         </div>
       )}
@@ -816,6 +777,7 @@ const LlamaLabyrinth = () => {
           <div className="absolute inset-0 flex items-center justify-center bg-foreground/40 backdrop-blur-[2px]">
             <div className="bg-card/95 rounded-2xl p-6 shadow-2xl border-2 border-primary flex flex-col items-center gap-4 max-w-[85%]">
               <p className="font-game text-sm text-foreground text-center">🦙 {r.games.labyrint.name}</p>
+              <p className="font-body text-xs sm:text-sm text-foreground text-center">{t("labyrinthGoal")}</p>
               {highScore > 0 && (
                 <p className="font-body text-[10px] text-muted-foreground">
                   {t("bestLabel")}: {highScore}
@@ -829,15 +791,6 @@ const LlamaLabyrinth = () => {
               </button>
             </div>
           </div>
-        )}
-
-        {(gameState === "playing" || gameState === "quiz") && (
-          <button
-            onClick={exitGame}
-            className="absolute top-2 right-2 font-game text-xs px-3 py-1 rounded bg-destructive/80 text-destructive-foreground hover:bg-destructive transition-colors z-20"
-          >
-            {t("exitBtn")}
-          </button>
         )}
 
         {gameState === "quiz" && (
@@ -900,12 +853,12 @@ const LlamaLabyrinth = () => {
               {outcome === "caught" ? (
                 <>
                   <p className="font-game text-sm sm:text-lg text-destructive">{t("labyrinthCaughtTitle")}</p>
-                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthCaughtText")}</p>
+                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthCaughtText", { s: timeLeft })}</p>
                 </>
               ) : (
                 <>
-                  <p className="font-game text-sm sm:text-lg text-primary">{t("labyrinthTimeUpTitle")}</p>
-                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthTimeUpText", { score })}</p>
+                  <p className="font-game text-sm sm:text-lg text-leaf">{t("labyrinthWonTitle")}</p>
+                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthWonText", { score })}</p>
                 </>
               )}
               <p className="font-game text-xs text-muted-foreground">
@@ -920,7 +873,7 @@ const LlamaLabyrinth = () => {
                   boxShadow: "0 4px 20px hsla(168, 72%, 40%, 0.4), 0 0 30px hsla(168, 72%, 40%, 0.2)",
                 }}
               >
-                {t("tryAgainBtn")}
+                {outcome === "won" ? `🦙 ${t("playAgain")}` : t("tryAgainBtn")}
               </button>
             </div>
           </div>
@@ -959,6 +912,16 @@ const LlamaLabyrinth = () => {
           </button>
           <div />
         </div>
+      )}
+
+      {/* Outside the maze on purpose: on top of it, the button hid stars in the corner. */}
+      {(gameState === "playing" || gameState === "quiz") && (
+        <button
+          onClick={exitGame}
+          className="font-game text-xs px-4 py-2 rounded bg-destructive/80 text-destructive-foreground hover:bg-destructive transition-colors"
+        >
+          {t("exitBtn")}
+        </button>
       )}
 
       <p className="text-muted-foreground text-xs hidden sm:block">{t("labyrinthControlsHint")}</p>
