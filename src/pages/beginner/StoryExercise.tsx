@@ -1,437 +1,326 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  DndContext,
-  DragOverlay,
-  useDraggable,
-  useDroppable,
-  PointerSensor,
-  TouchSensor,
-  useSensor,
-  useSensors,
-  DragStartEvent,
-  DragEndEvent,
-} from "@dnd-kit/core";
-import { GripVertical, Eye, EyeOff, Copy, Check } from "lucide-react";
+import { Check, Copy, Lightbulb, RotateCcw } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
-import { STORIES, getStory, storyPath, getStoryTitle, getNativeChunks, chunksToWords, pairColorClass, type StoryWord } from "@/data/beginnerStories";
-import { currentShareUrl } from "@/lib/utils";
+import {
+  STORIES, chunksToWords, getNativeChunks, getStory, getStoryTitle, pairColorClass, storyPath, type Story, type StoryWord,
+} from "@/data/beginnerStories";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { LANG_OPTIONS } from "@/components/LanguageSelector";
+import { currentShareUrl } from "@/lib/utils";
+import { JOBS } from "@/redesign/data";
+import { CornerCheck } from "@/redesign/ui";
 
-function shuffleArray<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
+/** Every sentence starts with three stars; each mistake and each hint takes one away. */
+const STARS_PER_SENTENCE = 3;
+const SHAKE_MS = 400;
+
+const jobImage = (id: string) => JOBS.find((j) => j.id === id)?.img;
+const STORY_IMAGES: Record<string, string | undefined> = {
+  "life-in-germany": jobImage("obecné"),
+  shopping: jobImage("pokladní"),
+  cooking: jobImage("gastro"),
+};
+
+const PANEL = "bg-white border-[3px] border-ink rounded-[4px] shadow-[5px_5px_0_#1D1B16] md:shadow-[6px_6px_0_#1D1B16]";
+const BUTTON =
+  "inline-flex items-center justify-center gap-2.5 border-[3px] border-ink rounded-[4px] font-display font-black transition-transform active:translate-x-px active:translate-y-px";
+
+/** Progress bar: green = no mistake, orange = a mistake or hint, red = no star left. */
+function resultColor(stars: number): string {
+  if (stars === STARS_PER_SENTENCE) return "bg-leaf";
+  return stars > 0 ? "bg-gold" : "bg-destructive";
+}
+
+interface Tile {
+  id: number;
+  text: string;
+}
+
+/** The sentence's words in random order, never already in the right one. */
+function shuffledTiles(words: StoryWord[]): Tile[] {
+  const tiles = words.map((w, id) => ({ id, text: w.text }));
+  for (let i = tiles.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
-  return a;
+  const solved = tiles.every((tile, i) => tile.text === words[i].text);
+  return solved ? [...tiles.slice(1), tiles[0]] : tiles;
 }
 
-interface PoolItem {
-  id: string;
-  text: string;
-  pair: number;
-}
-
-function buildPool(sentences: StoryWord[][]): PoolItem[] {
-  const items: PoolItem[] = [];
-  sentences.forEach((words, sIdx) => {
-    words.forEach((w, wIdx) => items.push({ id: `pool-${sIdx}-${wIdx}`, text: w.text, pair: w.pair }));
-  });
-  return shuffleArray(items);
-}
-
-// Word bank tile — draggable and tappable
-function PoolTile({
-  id,
-  text,
-  colorClass,
-  selected,
-  hintActive,
-  onTap,
-}: {
-  id: string;
-  text: string;
-  colorClass: string;
-  selected: boolean;
-  hintActive: boolean;
-  onTap: () => void;
-}) {
-  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id });
+function Stars({ count, size = "text-2xl" }: { count: number; size?: string }) {
   return (
-    <div
-      ref={setNodeRef}
-      {...listeners}
-      {...attributes}
-      onClick={onTap}
-      style={{ touchAction: "none" }}
-      className={`w-full flex items-center justify-center gap-1 px-1.5 py-2 sm:px-1 sm:py-1.5 rounded-lg border-2 font-body text-xs sm:text-[11px] lg:text-[10px] text-center cursor-grab active:cursor-grabbing select-none transition-all ${
-        isDragging
-          ? "opacity-30 border-primary/30 bg-muted/50"
-          : selected
-            ? "border-gold bg-sel-soft shadow-md ring-2 ring-gold/40"
-            : hintActive
-              ? "border-primary/50 bg-primary/5 ring-2 ring-primary/20 animate-pulse"
-              : "border-border bg-card hover:border-primary/50 hover:shadow-sm"
-      }`}
-    >
-      <span className={`font-semibold break-words ${colorClass}`}>{text}</span>
-    </div>
+    <span aria-hidden="true" className={`${size} leading-none tracking-wide`}>
+      {Array.from({ length: STARS_PER_SENTENCE }, (_, i) => (
+        <span key={i} className={i < count ? "text-gold" : "text-sand-line/50"}>★</span>
+      ))}
+    </span>
   );
 }
 
-// Blank slot inside a sentence being built — droppable and tappable
-function Slot({
-  id,
-  answerText,
-  filled,
-  colorClass,
-  shaking,
-  selected,
-  hintActive,
-  onTap,
-}: {
-  id: string;
-  answerText: string;
-  filled: boolean;
-  colorClass: string;
-  shaking: boolean;
-  selected: boolean;
-  hintActive: boolean;
-  onTap: () => void;
-}) {
-  const { setNodeRef, isOver } = useDroppable({ id });
+function ColoredWords({ words }: { words: StoryWord[] }) {
   return (
-    <div
-      ref={setNodeRef}
-      onClick={onTap}
-      style={{ minWidth: `${Math.max(answerText.length, 2)}ch` }}
-      className={`min-h-[36px] sm:min-h-[30px] flex items-center justify-center px-2 py-1.5 sm:px-1.5 sm:py-1 rounded-md border-2 transition-all ${
-        shaking
-          ? "animate-shake border-destructive bg-destructive/10"
-          : filled
-            ? "border-transparent bg-transparent"
-            : isOver
-              ? "border-primary bg-primary/10 scale-[1.03]"
-              : selected
-                ? "border-gold bg-sel-soft shadow-md ring-2 ring-gold/40 cursor-pointer"
-                : hintActive
-                  ? "border-primary/50 bg-primary/5 cursor-pointer border-dashed animate-pulse"
-                  : "border-border bg-muted/30 border-dashed cursor-pointer hover:border-primary/40"
-      }`}
-    >
-      {filled && <span className={`font-body text-xs sm:text-sm font-bold ${colorClass}`}>{answerText}</span>}
+    <>
+      {words.map((w, i) => (
+        <span key={i} className={pairColorClass(w.pair)}>
+          {w.text}{" "}
+        </span>
+      ))}
+    </>
+  );
+}
+
+function StoryTabs({ current }: { current: string }) {
+  const { t, lang } = useLanguage();
+  return (
+    <nav aria-label={t("chooseTopicLabel")} className="grid grid-cols-3 gap-2.5 md:gap-4">
+      {STORIES.map((s) => {
+        const active = s.id === current;
+        return (
+          <Link
+            key={s.id}
+            to={storyPath(s.id)}
+            aria-current={active ? "page" : undefined}
+            className={`relative flex items-center gap-3 min-h-12 md:p-0 border-[3px] border-ink rounded-[4px] font-display font-black leading-tight text-[13px] md:text-lg text-ink ${
+              active ? "bg-sel-soft shadow-[5px_5px_0_#1D1B16]" : "bg-white shadow-[3px_3px_0_#1D1B16] hover:-translate-x-px hover:-translate-y-px"
+            }`}
+          >
+            <img src={STORY_IMAGES[s.id]} alt="" className="hidden md:block w-16 h-20 object-cover object-top border-r-[3px] border-ink bg-meadow" />
+            <span className="flex-1 min-w-0 px-2 py-2 md:pl-0 md:pr-10 text-center md:text-left break-words">{getStoryTitle(s, lang)}</span>
+            {active && <span className="hidden md:block"><CornerCheck size={34} /></span>}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function StoryGame({ story }: { story: Story }) {
+  const { t, lang } = useLanguage();
+  const german = useMemo(() => story.sentences.map((s) => chunksToWords(s.german)), [story]);
+  const native = useMemo(() => story.sentences.map((s) => chunksToWords(getNativeChunks(s, lang))), [story, lang]);
+  const total = german.length;
+
+  const [index, setIndex] = useState(0);
+  const [tiles, setTiles] = useState<Tile[]>(() => shuffledTiles(german[0]));
+  const [placed, setPlaced] = useState(0);
+  const [stars, setStars] = useState(STARS_PER_SENTENCE);
+  /** Stars earned in the finished sentences. */
+  const [earned, setEarned] = useState<number[]>([]);
+  const [shaking, setShaking] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const nextRef = useRef<HTMLButtonElement>(null);
+
+  const title = getStoryTitle(story, lang);
+  const words = german[index];
+  const solved = placed === words.length;
+  const score = earned.reduce((a, b) => a + b, 0);
+
+  useEffect(() => {
+    if (solved) nextRef.current?.focus({ preventScroll: true });
+  }, [solved]);
+
+  const place = useCallback(
+    (tile: Tile, starsLeft: number) => {
+      setTiles((prev) => prev.filter((x) => x.id !== tile.id));
+      setPlaced(placed + 1);
+      if (placed + 1 === words.length) setEarned((prev) => [...prev, starsLeft]);
+    },
+    [placed, words]
+  );
+
+  const tap = (tile: Tile) => {
+    if (solved) return;
+    if (tile.text === words[placed].text) {
+      place(tile, stars);
+      return;
+    }
+    setStars((s) => Math.max(0, s - 1));
+    setShaking(tile.id);
+    setTimeout(() => setShaking((s) => (s === tile.id ? null : s)), SHAKE_MS);
+  };
+
+  const hint = () => {
+    const tile = tiles.find((x) => x.text === words[placed]?.text);
+    if (!tile) return;
+    const left = Math.max(0, stars - 1);
+    setStars(left);
+    place(tile, left);
+  };
+
+  const openSentence = (i: number) => {
+    setIndex(i);
+    setTiles(shuffledTiles(german[i]));
+    setPlaced(0);
+    setStars(STARS_PER_SENTENCE);
+    setShaking(null);
+  };
+
+  const next = () => {
+    if (index + 1 < total) openSentence(index + 1);
+    else setFinished(true);
+  };
+
+  const restart = () => {
+    setEarned([]);
+    setFinished(false);
+    openSentence(0);
+  };
+
+  const share = () => {
+    navigator.clipboard.writeText(t("shareStoryRebuilt", { title, url: currentShareUrl(lang) })).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
+  if (finished) {
+    const following = STORIES[(STORIES.findIndex((s) => s.id === story.id) + 1) % STORIES.length];
+    return (
+      <div className="flex flex-col gap-6">
+        <div className={`${PANEL} flex flex-col items-center gap-4 px-4 py-6 md:py-8 text-center`}>
+          <p className="font-display font-black text-xl md:text-[28px] leading-tight text-leaf">{t("storyRebuiltSuccess")}</p>
+          <p className="font-display font-black text-3xl md:text-[44px] leading-none text-ink">
+            <span aria-hidden="true" className="text-gold">★ </span>
+            {t("storyStarsTotal", { score, max: total * STARS_PER_SENTENCE })}
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link to={storyPath(following.id)} className={`${BUTTON} min-h-[52px] px-6 text-lg bg-signal text-white shadow-[4px_4px_0_#1D1B16]`}>
+              {t("storyNextStory", { title: getStoryTitle(following, lang) })}
+            </Link>
+            <button type="button" onClick={restart} className={`${BUTTON} min-h-[52px] px-5 text-lg bg-white text-ink shadow-[4px_4px_0_#1D1B16]`}>
+              <RotateCcw className="w-5 h-5" aria-hidden="true" /> {t("playAgain")}
+            </button>
+            <button type="button" onClick={share} className={`${BUTTON} min-h-[52px] px-5 text-lg bg-gold text-ink shadow-[4px_4px_0_#1D1B16]`}>
+              {copied ? <Check className="w-5 h-5" aria-hidden="true" /> : <Copy className="w-5 h-5" aria-hidden="true" />}
+              {copied ? t("copied") : t("shareBtn")}
+            </button>
+          </div>
+        </div>
+
+        <section aria-labelledby="whole-story" className={`${PANEL} px-4 py-5 md:px-8 md:py-7`}>
+          <h2 id="whole-story" className="mb-4 font-display font-black text-xl md:text-2xl text-ink">{t("storyWhole")}</h2>
+          <ol className="flex flex-col divide-y-2 divide-sand">
+            {german.map((sentence, i) => (
+              <li key={i} className="py-3 md:grid md:grid-cols-2 md:gap-6">
+                <p lang="de" className="font-body font-bold text-lg leading-snug"><ColoredWords words={sentence} /></p>
+                <p className="font-body text-base leading-snug"><ColoredWords words={native[i]} /></p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4 md:gap-5">
+      <div>
+        <div className="mb-2 flex items-center justify-between gap-3 font-display font-black text-base md:text-lg text-ink">
+          <span>{t("storySentenceOf", { a: index + 1, n: total })}</span>
+          <span aria-label={t("storyStarsTotal", { score, max: total * STARS_PER_SENTENCE })}>
+            <span aria-hidden="true" className="text-gold">★</span> {score}
+          </span>
+        </div>
+        <div aria-hidden="true" className="flex gap-1">
+          {german.map((_, i) => {
+            const color = i < earned.length ? resultColor(earned[i]) : i === index ? "bg-sand-line/50" : "bg-white";
+            return <span key={i} data-testid="progress" className={`flex-1 h-3.5 border-2 border-ink rounded-[2px] ${color}`} />;
+          })}
+        </div>
+      </div>
+
+      <div className={`${PANEL} overflow-hidden md:flex md:items-stretch`}>
+        <img src={STORY_IMAGES[story.id]} alt="" width={480} height={640} className="hidden md:block w-[210px] flex-none object-cover border-r-[3px] border-ink bg-meadow" />
+        <div className="flex-1 min-w-0 flex flex-col gap-4 md:gap-5 p-4 md:p-7">
+          <p className="font-display font-black text-[25px] md:text-[34px] leading-[1.15] text-ink break-words">
+            {solved ? <ColoredWords words={native[index]} /> : native[index].map((w) => w.text).join(" ")}
+          </p>
+
+          <div
+            lang="de"
+            role="group"
+            aria-label={t("langNameDe")}
+            className={`min-h-[68px] flex flex-wrap items-center gap-2 p-2.5 border-[3px] border-dashed rounded-[4px] ${solved ? "border-leaf bg-leaf-soft" : "border-sand-line bg-paper"}`}
+          >
+            {words.map((w, i) =>
+              i < placed ? (
+                <span key={i} className={`px-1 font-body font-bold text-xl md:text-2xl ${solved ? pairColorClass(w.pair) : "text-ink"}`}>{w.text}</span>
+              ) : (
+                <span key={i} aria-hidden="true" className={`w-10 h-1 self-end mb-2 rounded ${i === placed ? "bg-ink" : "bg-sand-line/60"}`} />
+              )
+            )}
+          </div>
+
+          {solved ? (
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p role="status" className="flex items-center gap-3 font-display font-black text-xl md:text-2xl text-leaf">
+                {t("storyCorrect")} <Stars count={stars} />
+              </p>
+              <button
+                ref={nextRef}
+                type="button"
+                onClick={next}
+                className={`${BUTTON} w-full md:w-auto min-h-[56px] px-8 text-xl md:text-2xl bg-signal text-white shadow-[4px_4px_0_#1D1B16]`}
+              >
+                {index + 1 < total ? t("storyNextSentence") : t("storyFinish")}
+              </button>
+            </div>
+          ) : (
+            <>
+              <div lang="de" className="flex flex-wrap gap-2.5 md:gap-3">
+                {tiles.map((tile) => (
+                  <button
+                    key={tile.id}
+                    type="button"
+                    onClick={() => tap(tile)}
+                    className={`${BUTTON} min-h-[52px] px-4 text-xl md:text-2xl touch-manipulation shadow-[3px_3px_0_#1D1B16] ${
+                      shaking === tile.id ? "animate-shake bg-destructive text-white" : "bg-white text-ink hover:bg-sel-soft"
+                    }`}
+                  >
+                    {tile.text}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center justify-between gap-4 pt-1">
+                <button type="button" onClick={hint} className={`${BUTTON} min-h-11 px-3.5 text-base bg-num text-ink`}>
+                  <Lightbulb className="w-5 h-5" aria-hidden="true" /> {t("storyHint")}
+                </button>
+                <span role="status" aria-label={t("storyStarsTotal", { score: stars, max: STARS_PER_SENTENCE })}><Stars count={stars} /></span>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
 
 const StoryExercise = () => {
   const { storyId } = useParams<{ storyId: string }>();
-  const story = storyId ? getStory(storyId) : STORIES[0];
   const { t, lang } = useLanguage();
-  const nativeOption = LANG_OPTIONS.find((o) => o.code === lang);
-  const nativeFlag = nativeOption?.flag ?? "🌐";
-  const nativeLabel = nativeOption ? t(nativeOption.nameKey) : lang.toUpperCase();
-
-  const germanBySentence = useMemo(
-    () => story?.sentences.map((s) => chunksToWords(s.german)) ?? [],
-    [story]
-  );
-  const nativeBySentence = useMemo(
-    () => story?.sentences.map((s) => chunksToWords(getNativeChunks(s, lang))) ?? [],
-    [story, lang]
-  );
-
-  const [hideGerman, setHideGerman] = useState(false);
-  const [filled, setFilled] = useState<Record<string, boolean>>({});
-  const [pool, setPool] = useState<PoolItem[]>([]);
-  const [selectedPoolId, setSelectedPoolId] = useState<string | null>(null);
-  const [selectedSlot, setSelectedSlot] = useState<{ id: string; sIdx: number; wIdx: number } | null>(null);
-  const [shakeSlot, setShakeSlot] = useState<string | null>(null);
-  const [activeDragId, setActiveDragId] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    setPool(buildPool(germanBySentence));
-    setFilled({});
-    setSelectedPoolId(null);
-    setSelectedSlot(null);
-    setHideGerman(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storyId]);
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } })
-  );
-
-  const attemptPlace = useCallback(
-    (poolItem: PoolItem, slotId: string, sIdx: number, wIdx: number) => {
-      const target = germanBySentence[sIdx]?.[wIdx];
-      if (!target) return;
-      if (!filled[slotId] && target.text === poolItem.text) {
-        setFilled((prev) => ({ ...prev, [slotId]: true }));
-        setPool((prev) => prev.filter((p) => p.id !== poolItem.id));
-      } else {
-        setShakeSlot(slotId);
-        setTimeout(() => setShakeSlot((s) => (s === slotId ? null : s)), 400);
-      }
-      setSelectedPoolId(null);
-      setSelectedSlot(null);
-    },
-    [filled, germanBySentence]
-  );
-
-  const handleDragStart = useCallback((event: DragStartEvent) => {
-    setActiveDragId(String(event.active.id));
-    setSelectedPoolId(null);
-    setSelectedSlot(null);
-  }, []);
-
-  const handleDragEnd = useCallback(
-    (event: DragEndEvent) => {
-      setActiveDragId(null);
-      const { active, over } = event;
-      if (!over) return;
-      const poolItem = pool.find((p) => p.id === active.id);
-      if (!poolItem) return;
-      const match = String(over.id).match(/^slot-(\d+)-(\d+)$/);
-      if (!match) return;
-      attemptPlace(poolItem, String(over.id), Number(match[1]), Number(match[2]));
-    },
-    [pool, attemptPlace]
-  );
-
-  const handlePoolTap = useCallback(
-    (id: string) => {
-      // A slot was tapped first — place this word into it (reverse order flow).
-      if (selectedSlot) {
-        const poolItem = pool.find((p) => p.id === id);
-        if (poolItem) attemptPlace(poolItem, selectedSlot.id, selectedSlot.sIdx, selectedSlot.wIdx);
-        return;
-      }
-      setSelectedPoolId((prev) => (prev === id ? null : id));
-    },
-    [selectedSlot, pool, attemptPlace]
-  );
-
-  const handleSlotTap = useCallback(
-    (slotId: string, sIdx: number, wIdx: number) => {
-      if (filled[slotId]) return;
-      // A word was tapped first — place it into this slot (original flow).
-      if (selectedPoolId) {
-        const poolItem = pool.find((p) => p.id === selectedPoolId);
-        if (poolItem) attemptPlace(poolItem, slotId, sIdx, wIdx);
-        return;
-      }
-      // Nothing selected yet — arm this slot so the next word tap fills it.
-      setSelectedSlot((prev) => (prev?.id === slotId ? null : { id: slotId, sIdx, wIdx }));
-    },
-    [filled, selectedPoolId, pool, attemptPlace]
-  );
-
-  const activeDragItem = useMemo(() => pool.find((p) => p.id === activeDragId), [activeDragId, pool]);
-
-  const storyTitle = story ? getStoryTitle(story, lang) : "";
-
-  const handleCopy = useCallback(() => {
-    navigator.clipboard.writeText(t("shareStoryRebuilt", { title: storyTitle, url: currentShareUrl(lang) }));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [t, storyTitle, lang]);
+  const story = storyId ? getStory(storyId) : STORIES[0];
 
   if (!story) {
     return (
-      <section className="max-w-4xl mx-auto px-4 py-16 text-center">
-        <p className="font-body text-muted-foreground">{t("storyNotFound")}</p>
-        <Link to="/" className="text-accent underline font-body text-sm">
-          {t("back")}
-        </Link>
+      <section className="max-w-[900px] mx-auto px-4 py-16 text-center">
+        <p className="mb-4 font-body text-ink-soft">{t("storyNotFound")}</p>
+        <Link to="/" className="text-signal underline font-body">{t("back")}</Link>
       </section>
     );
   }
 
-  const allDone = pool.length === 0;
-
+  const title = getStoryTitle(story, lang);
   return (
     <>
-      <SEOHead
-        title={`${storyTitle} | ${t("beginnerName")} | GermanLlama`}
-        description={t("storyInstructions")}
-        canonical={storyPath(story.id)}
-      />
-      <section className="max-w-6xl mx-auto px-3 sm:px-4 pt-2 sm:pt-4 pb-[42vh] sm:pb-[38vh] lg:pb-4">
-        <div className="flex items-center justify-between flex-wrap gap-2 mb-2 sm:grid sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-x-4 sm:justify-normal">
-          <button
-            onClick={() => setHideGerman((h) => !h)}
-            className="sm:col-start-2 justify-self-start flex items-center gap-1.5 font-game text-[10px] sm:text-xs px-3 py-1.5 rounded-lg border-2 border-foreground text-foreground hover:bg-foreground/10 transition-colors w-fit"
-          >
-            {hideGerman ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            {hideGerman ? t("showGermanBtn") : t("hideGermanBtn")}
-          </button>
+      <SEOHead title={`${title} | ${t("beginnerName")} | GermanLlama`} description={t("storyInstructions")} canonical={storyPath(story.id)} />
+      <section className="max-w-[900px] mx-auto px-4 md:px-6 pt-4 md:pt-8 pb-10 md:pb-16 flex flex-col gap-4 md:gap-6">
+        <StoryTabs current={story.id} />
+        <div>
+          <h1 className="font-display font-black text-[26px] md:text-[42px] leading-tight tracking-[-0.02em] text-ink">{title}</h1>
+          <p className="mt-1 md:mt-2 font-body text-[15px] md:text-lg leading-snug text-ink-soft">{t("storyInstructions")}</p>
         </div>
-
-        {STORIES.length > 1 && (
-          <div className="mb-2">
-            <h2 className="font-game text-[9px] sm:text-[10px] text-muted-foreground mb-1">{t("chooseTopicLabel")}</h2>
-            <div className="flex flex-nowrap gap-1.5 overflow-x-auto scrollbar-visible pb-1 -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap">
-              {STORIES.map((s) => (
-                <Link
-                  key={s.id}
-                  to={storyPath(s.id)}
-                  className={`shrink-0 font-game text-[10px] sm:text-xs px-3 py-1.5 rounded-lg border-2 whitespace-nowrap transition-colors ${
-                    s.id === story.id
-                      ? "border-accent bg-accent/15 text-foreground"
-                      : "border-border bg-card text-muted-foreground hover:border-accent/50 hover:text-foreground"
-                  }`}
-                >
-                  🦙 {getStoryTitle(s, lang)}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <h1 className="font-game text-sm sm:text-lg text-foreground mb-1">{storyTitle}</h1>
-        <p className="font-body text-muted-foreground text-[11px] sm:text-xs mb-2">{t("storyInstructions")}</p>
-
-        {allDone && (
-          <div className="mb-2 rounded-xl border-2 border-accent bg-accent/10 px-4 py-3 text-center space-y-2">
-            <p className="font-game text-xs sm:text-sm text-accent">{t("storyRebuiltSuccess")}</p>
-            <div className="flex flex-col items-center gap-2">
-              <div className="relative">
-                {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
-                  const rad = (angle * Math.PI) / 180;
-                  const x = Math.cos(rad) * 38;
-                  const y = Math.sin(rad) * 38;
-                  return (
-                    <span
-                      key={i}
-                      className="absolute left-1/2 top-1/2 text-xs pointer-events-none"
-                      style={{
-                        ["--sp-x" as string]: `${x}px`,
-                        ["--sp-y" as string]: `${y}px`,
-                        animation: `sparkle-burst 1.6s ease-in-out ${(i * 0.2).toFixed(1)}s infinite`,
-                      }}
-                    >
-                      ✨
-                    </span>
-                  );
-                })}
-                <button
-                  onClick={handleCopy}
-                  className="relative z-10 flex items-center gap-2 font-game text-xs px-5 py-3 rounded-xl bg-accent text-accent-foreground hover:scale-105 transition-transform shadow-md"
-                >
-                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  {copied ? t("copied") : t("shareBtn")}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-          <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-6">
-          <div className="flex-1 min-w-0">
-          {/* Column headers (desktop) */}
-          <div className="hidden sm:grid sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-x-4 mb-0.5">
-            <span className="font-game text-[9px] text-muted-foreground">{nativeLabel}</span>
-            <span className="font-game text-[9px] text-muted-foreground">{t("langNameDe")}</span>
-            <span className="font-game text-[9px] text-muted-foreground">{t("buildColumnHeader")}</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-x-4 gap-y-0.5 sm:gap-y-0">
-            {story.sentences.map((_, sIdx) => {
-              const deWords = germanBySentence[sIdx];
-              const nativeWords = nativeBySentence[sIdx];
-              const rowBorder = "py-1 sm:py-1.5 border-b border-border/50";
-              return (
-                <React.Fragment key={sIdx}>
-                  {/* Native language column */}
-                  <p className={`font-body text-[11px] sm:text-xs text-muted-foreground flex flex-wrap content-start gap-x-1.5 ${rowBorder}`}>
-                    <span className="sm:hidden shrink-0">{nativeFlag}</span>
-                    {nativeWords.map((w, i) => (
-                      <span key={i} className={pairColorClass(w.pair)}>
-                        {w.text}
-                      </span>
-                    ))}
-                  </p>
-
-                  {/* German column (hideable) */}
-                  <p className={`font-body text-xs sm:text-sm flex flex-wrap content-start gap-x-1.5 min-h-[1.25rem] ${rowBorder}`}>
-                    {hideGerman ? (
-                      <span className="text-muted-foreground italic text-[10px]">🙈 {t("hiddenLabel")}</span>
-                    ) : (
-                      <>
-                        <span className="sm:hidden shrink-0">🇩🇪</span>
-                        {deWords.map((w, i) => (
-                          <span key={i} className={`font-semibold ${pairColorClass(w.pair)}`}>
-                            {w.text}
-                          </span>
-                        ))}
-                      </>
-                    )}
-                  </p>
-
-                  {/* Build column */}
-                  <div className={`flex flex-wrap content-start gap-1 sm:gap-1.5 ${rowBorder}`}>
-                    {deWords.map((w, wIdx) => {
-                      const slotId = `slot-${sIdx}-${wIdx}`;
-                      const isFilled = !!filled[slotId];
-                      return (
-                        <Slot
-                          key={slotId}
-                          id={slotId}
-                          answerText={w.text}
-                          filled={isFilled}
-                          colorClass={pairColorClass(w.pair)}
-                          shaking={shakeSlot === slotId}
-                          selected={selectedSlot?.id === slotId}
-                          hintActive={selectedPoolId !== null && !isFilled}
-                          onTap={() => handleSlotTap(slotId, sIdx, wIdx)}
-                        />
-                      );
-                    })}
-                  </div>
-                </React.Fragment>
-              );
-            })}
-          </div>
-          </div>
-
-          {/* Shared word bank — fixed bottom bar on mobile/tablet (always in view without scrolling),
-              sticky 4th column on desktop */}
-          <div className="lg:w-[28rem] shrink-0">
-            <div className="scrollbar-visible fixed inset-x-0 bottom-0 z-40 max-h-[36vh] overflow-y-auto bg-card border-t-2 border-border shadow-[0_-6px_16px_-4px_rgba(0,0,0,0.15)] rounded-t-2xl px-3 py-2 sm:px-4 sm:py-3 lg:sticky lg:top-28 lg:max-h-none lg:overflow-visible lg:bg-transparent lg:shadow-none lg:border-2 lg:border-dashed lg:rounded-xl lg:p-3">
-              <h3 className="font-game text-[10px] sm:text-xs text-muted-foreground mb-1.5 lg:mb-3">{t("wordBankLabel")}</h3>
-              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-1.5 sm:gap-1.5 lg:gap-1">
-                {pool.map((item) => (
-                  <PoolTile
-                    key={item.id}
-                    id={item.id}
-                    text={item.text}
-                    colorClass={pairColorClass(item.pair)}
-                    selected={selectedPoolId === item.id}
-                    hintActive={selectedSlot !== null}
-                    onTap={() => handlePoolTap(item.id)}
-                  />
-                ))}
-                {allDone && <p className="font-body text-xs text-muted-foreground italic">{t("allWordsPlaced")}</p>}
-              </div>
-            </div>
-          </div>
-          </div>
-
-          <DragOverlay>
-            {activeDragItem ? (
-              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg border-2 border-primary bg-card shadow-lg font-body text-sm opacity-80">
-                <GripVertical className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span className={`font-semibold ${pairColorClass(activeDragItem.pair)}`}>{activeDragItem.text}</span>
-              </div>
-            ) : null}
-          </DragOverlay>
-        </DndContext>
+        <StoryGame key={story.id} story={story} />
       </section>
     </>
   );
