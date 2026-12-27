@@ -59,7 +59,8 @@ export default async function middleware(request: Request) {
   let html = await origin.text();
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
-  const image = `https://www.germanllama.com/og/og-image-${lang}.jpg`;
+  // Chat apps remember a preview by its address, so a redrawn image needs a new file name
+  const image = `https://www.germanllama.com/og/og-image-${lang}-2.jpg`;
 
   html = html
     .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
