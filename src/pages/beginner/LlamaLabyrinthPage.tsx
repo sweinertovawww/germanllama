@@ -31,7 +31,7 @@ const LlamaLabyrinthPage = () => {
       />
       <section className="max-w-2xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
         <Link
-          to="/start-from-beginning"
+          to="/"
           className="inline-flex items-center gap-1.5 font-body text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors mb-3"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> {t("back")}

@@ -15,7 +15,7 @@
 - **Wortpaare** — párování synonym/antonym (`/wortpaare`, data v Supabase tabulce `word_pairs`)
 - **Scrabble** (`/scrabble`)
 - **Challenge / Challenge A1** (`/challenge`, `/challenge-a1`)
-- **Start from beginning** — příběhy + Llama Jump pro úplné začátečníky (`/start-from-beginning/...`)
+- **Příběhy, Llama Jump, Llama Labyrint** — hry z hlavní obrazovky (`/start-from-beginning/...`; samotná `/start-from-beginning` přesměruje na úvod)
 - **Němčina do práce** — landing stránky pro jednotlivé profese (`/nemcina-do-prace/:slug`)
 
 ## Tech stack

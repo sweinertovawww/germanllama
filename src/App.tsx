@@ -23,7 +23,6 @@ const Scrabble = lazy(() => import("./pages/Scrabble"));
 const Challenge = lazy(() => import("./pages/Challenge"));
 const ChallengeA1 = lazy(() => import("./pages/ChallengeA1"));
 const ProfessionLanding = lazy(() => import("./pages/professions/ProfessionLanding"));
-const StartFromBeginning = lazy(() => import("./pages/StartFromBeginning"));
 const StoryExercise = lazy(() => import("./pages/beginner/StoryExercise"));
 const LlamaJumpPage = lazy(() => import("./pages/beginner/LlamaJumpPage"));
 const LlamaLabyrinthPage = lazy(() => import("./pages/beginner/LlamaLabyrinthPage"));
@@ -52,7 +51,8 @@ function AppRoutes() {
           <Route path="/scrabble" element={<Layout><Scrabble /></Layout>} />
           <Route path="/challenge" element={<Layout><Challenge /></Layout>} />
           <Route path="/challenge-a1" element={<Layout><ChallengeA1 /></Layout>} />
-          <Route path="/start-from-beginning" element={<Layout><StartFromBeginning /></Layout>} />
+          {/* Removed page; vercel.json redirects it too, this covers the installed (offline) app. */}
+          <Route path="/start-from-beginning" element={<Navigate to={`/${window.location.search}`} replace />} />
           <Route path="/start-from-beginning/sentence-structure" element={<Navigate to={`/start-from-beginning/sentence-structure/${STORIES[0]?.id}`} replace />} />
           <Route path="/start-from-beginning/sentence-structure/:storyId" element={<Layout><StoryExercise /></Layout>} />
           <Route path="/start-from-beginning/sentence-structure/:storyId/llama-jump" element={<Layout><LlamaJumpPage /></Layout>} />

@@ -777,37 +777,6 @@
   </url>
 
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=ko</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=en</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=pl</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=uk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=sk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
     <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

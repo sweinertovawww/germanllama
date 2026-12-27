@@ -245,8 +245,8 @@ const StoryExercise = () => {
     return (
       <section className="max-w-4xl mx-auto px-4 py-16 text-center">
         <p className="font-body text-muted-foreground">{t("storyNotFound")}</p>
-        <Link to="/start-from-beginning" className="text-accent underline font-body text-sm">
-          {t("backToSentenceStructure")}
+        <Link to="/" className="text-accent underline font-body text-sm">
+          {t("back")}
         </Link>
       </section>
     );
@@ -264,7 +264,7 @@ const StoryExercise = () => {
       <section className="max-w-6xl mx-auto px-3 sm:px-4 pt-2 sm:pt-4 pb-[42vh] sm:pb-[38vh] lg:pb-4">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-2 sm:grid sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-x-4 sm:justify-normal">
           <Link
-            to="/start-from-beginning"
+            to="/"
             className="inline-flex items-center gap-1.5 font-body text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> {t("back")}
