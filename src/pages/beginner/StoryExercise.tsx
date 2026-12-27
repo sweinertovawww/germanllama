@@ -25,6 +25,12 @@ const PANEL = "bg-white border-[3px] border-ink rounded-[4px] shadow-[5px_5px_0_
 const BUTTON =
   "inline-flex items-center justify-center gap-2.5 border-[3px] border-ink rounded-[4px] font-display font-black transition-transform active:translate-x-px active:translate-y-px";
 
+/** Progress bar: green = no mistake, orange = a mistake or hint, red = no star left. */
+function resultColor(stars: number): string {
+  if (stars === STARS_PER_SENTENCE) return "bg-leaf";
+  return stars > 0 ? "bg-gold" : "bg-destructive";
+}
+
 interface Tile {
   id: number;
   text: string;
@@ -218,8 +224,8 @@ function StoryGame({ story }: { story: Story }) {
         </div>
         <div aria-hidden="true" className="flex gap-1">
           {german.map((_, i) => {
-            const color = i < earned.length ? (earned[i] === STARS_PER_SENTENCE ? "bg-turq" : "bg-gold") : i === index ? "bg-sel" : "bg-white";
-            return <span key={i} className={`flex-1 h-3.5 border-2 border-ink rounded-[2px] ${color}`} />;
+            const color = i < earned.length ? resultColor(earned[i]) : i === index ? "bg-sand-line/50" : "bg-white";
+            return <span key={i} data-testid="progress" className={`flex-1 h-3.5 border-2 border-ink rounded-[2px] ${color}`} />;
           })}
         </div>
       </div>

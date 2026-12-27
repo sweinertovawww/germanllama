@@ -53,4 +53,15 @@ describe("Stories", () => {
     first.slice(1).forEach((w) => fireEvent.click(button(w)));
     expect(screen.getByLabelText("1 z 30")).toBeInTheDocument();
   });
+
+  it("colors the progress bar by the stars earned", () => {
+    [0, 1, 3].forEach((mistakes, i) => {
+      const words = sentences[i];
+      for (let m = 0; m < mistakes; m++) fireEvent.click(button(words[2]));
+      words.forEach((w) => fireEvent.click(button(w)));
+      fireEvent.click(button("Další věta"));
+    });
+    const bars = screen.getAllByTestId("progress").map((b) => b.className);
+    ["bg-leaf", "bg-gold", "bg-destructive", "bg-sand-line/50", "bg-white"].forEach((c, i) => expect(bars[i]).toContain(c));
+  });
 });
