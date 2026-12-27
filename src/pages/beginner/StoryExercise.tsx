@@ -12,7 +12,7 @@ import {
   DragStartEvent,
   DragEndEvent,
 } from "@dnd-kit/core";
-import { ArrowLeft, GripVertical, Eye, EyeOff, Copy, Check } from "lucide-react";
+import { GripVertical, Eye, EyeOff, Copy, Check } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import { STORIES, getStory, getStoryTitle, getNativeChunks, chunksToWords, pairColorClass, type StoryWord } from "@/data/beginnerStories";
 import { currentShareUrl } from "@/lib/utils";
@@ -263,16 +263,9 @@ const StoryExercise = () => {
       />
       <section className="max-w-6xl mx-auto px-3 sm:px-4 pt-2 sm:pt-4 pb-[42vh] sm:pb-[38vh] lg:pb-4">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-2 sm:grid sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-x-4 sm:justify-normal">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 font-body text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> {t("back")}
-          </Link>
-
           <button
             onClick={() => setHideGerman((h) => !h)}
-            className="justify-self-start flex items-center gap-1.5 font-game text-[10px] sm:text-xs px-3 py-1.5 rounded-lg border-2 border-foreground text-foreground hover:bg-foreground/10 transition-colors w-fit"
+            className="sm:col-start-2 justify-self-start flex items-center gap-1.5 font-game text-[10px] sm:text-xs px-3 py-1.5 rounded-lg border-2 border-foreground text-foreground hover:bg-foreground/10 transition-colors w-fit"
           >
             {hideGerman ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             {hideGerman ? t("showGermanBtn") : t("hideGermanBtn")}
