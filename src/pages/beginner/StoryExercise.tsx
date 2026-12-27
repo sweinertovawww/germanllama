@@ -12,9 +12,9 @@ import {
   DragStartEvent,
   DragEndEvent,
 } from "@dnd-kit/core";
-import { ArrowLeft, GripVertical, Eye, EyeOff, Copy, Check } from "lucide-react";
+import { GripVertical, Eye, EyeOff, Copy, Check } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
-import { STORIES, getStory, getStoryTitle, getNativeChunks, chunksToWords, pairColorClass, type StoryWord } from "@/data/beginnerStories";
+import { STORIES, getStory, storyPath, getStoryTitle, getNativeChunks, chunksToWords, pairColorClass, type StoryWord } from "@/data/beginnerStories";
 import { currentShareUrl } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { LANG_OPTIONS } from "@/components/LanguageSelector";
@@ -128,7 +128,7 @@ function Slot({
 
 const StoryExercise = () => {
   const { storyId } = useParams<{ storyId: string }>();
-  const story = storyId ? getStory(storyId) : undefined;
+  const story = storyId ? getStory(storyId) : STORIES[0];
   const { t, lang } = useLanguage();
   const nativeOption = LANG_OPTIONS.find((o) => o.code === lang);
   const nativeFlag = nativeOption?.flag ?? "🌐";
@@ -245,8 +245,8 @@ const StoryExercise = () => {
     return (
       <section className="max-w-4xl mx-auto px-4 py-16 text-center">
         <p className="font-body text-muted-foreground">{t("storyNotFound")}</p>
-        <Link to="/start-from-beginning" className="text-accent underline font-body text-sm">
-          {t("backToSentenceStructure")}
+        <Link to="/" className="text-accent underline font-body text-sm">
+          {t("back")}
         </Link>
       </section>
     );
@@ -259,20 +259,13 @@ const StoryExercise = () => {
       <SEOHead
         title={`${storyTitle} | ${t("beginnerName")} | GermanLlama`}
         description={t("storyInstructions")}
-        canonical={`/start-from-beginning/sentence-structure/${story.id}`}
+        canonical={storyPath(story.id)}
       />
       <section className="max-w-6xl mx-auto px-3 sm:px-4 pt-2 sm:pt-4 pb-[42vh] sm:pb-[38vh] lg:pb-4">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-2 sm:grid sm:grid-cols-[1fr_1fr_1.3fr] sm:gap-x-4 sm:justify-normal">
-          <Link
-            to="/start-from-beginning"
-            className="inline-flex items-center gap-1.5 font-body text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> {t("back")}
-          </Link>
-
           <button
             onClick={() => setHideGerman((h) => !h)}
-            className="justify-self-start flex items-center gap-1.5 font-game text-[10px] sm:text-xs px-3 py-1.5 rounded-lg border-2 border-foreground text-foreground hover:bg-foreground/10 transition-colors w-fit"
+            className="sm:col-start-2 justify-self-start flex items-center gap-1.5 font-game text-[10px] sm:text-xs px-3 py-1.5 rounded-lg border-2 border-foreground text-foreground hover:bg-foreground/10 transition-colors w-fit"
           >
             {hideGerman ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             {hideGerman ? t("showGermanBtn") : t("hideGermanBtn")}
@@ -286,7 +279,7 @@ const StoryExercise = () => {
               {STORIES.map((s) => (
                 <Link
                   key={s.id}
-                  to={`/start-from-beginning/sentence-structure/${s.id}`}
+                  to={storyPath(s.id)}
                   className={`shrink-0 font-game text-[10px] sm:text-xs px-3 py-1.5 rounded-lg border-2 whitespace-nowrap transition-colors ${
                     s.id === story.id
                       ? "border-accent bg-accent/15 text-foreground"

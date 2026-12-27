@@ -777,249 +777,156 @@
   </url>
 
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning</loc>
+    <loc>https://www.germanllama.com/pribehy</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=ko</loc>
+    <loc>https://www.germanllama.com/pribehy?lang=ko</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=en</loc>
+    <loc>https://www.germanllama.com/pribehy?lang=en</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=pl</loc>
+    <loc>https://www.germanllama.com/pribehy?lang=pl</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=uk</loc>
+    <loc>https://www.germanllama.com/pribehy?lang=uk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning?lang=sk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=ko</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=en</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=pl</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=uk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany?lang=sk</loc>
+    <loc>https://www.germanllama.com/pribehy?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping</loc>
+    <loc>https://www.germanllama.com/pribehy/shopping</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=ko</loc>
+    <loc>https://www.germanllama.com/pribehy/shopping?lang=ko</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=en</loc>
+    <loc>https://www.germanllama.com/pribehy/shopping?lang=en</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=pl</loc>
+    <loc>https://www.germanllama.com/pribehy/shopping?lang=pl</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=uk</loc>
+    <loc>https://www.germanllama.com/pribehy/shopping?lang=uk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping?lang=sk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=ko</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=en</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=pl</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=uk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking?lang=sk</loc>
+    <loc>https://www.germanllama.com/pribehy/shopping?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump</loc>
+    <loc>https://www.germanllama.com/pribehy/cooking</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=ko</loc>
+    <loc>https://www.germanllama.com/pribehy/cooking?lang=ko</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=en</loc>
+    <loc>https://www.germanllama.com/pribehy/cooking?lang=en</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=pl</loc>
+    <loc>https://www.germanllama.com/pribehy/cooking?lang=pl</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=uk</loc>
+    <loc>https://www.germanllama.com/pribehy/cooking?lang=uk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/life-in-germany/llama-jump?lang=sk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=ko</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=en</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=pl</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=uk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/shopping/llama-jump?lang=sk</loc>
+    <loc>https://www.germanllama.com/pribehy/cooking?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump</loc>
+    <loc>https://www.germanllama.com/llama-jump</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=ko</loc>
+    <loc>https://www.germanllama.com/llama-jump?lang=ko</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=en</loc>
+    <loc>https://www.germanllama.com/llama-jump?lang=en</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=pl</loc>
+    <loc>https://www.germanllama.com/llama-jump?lang=pl</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=uk</loc>
+    <loc>https://www.germanllama.com/llama-jump?lang=uk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/sentence-structure/cooking/llama-jump?lang=sk</loc>
+    <loc>https://www.germanllama.com/llama-jump?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint</loc>
+    <loc>https://www.germanllama.com/llama-labyrint</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=ko</loc>
+    <loc>https://www.germanllama.com/llama-labyrint?lang=ko</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=en</loc>
+    <loc>https://www.germanllama.com/llama-labyrint?lang=en</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=pl</loc>
+    <loc>https://www.germanllama.com/llama-labyrint?lang=pl</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=uk</loc>
+    <loc>https://www.germanllama.com/llama-labyrint?lang=uk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.germanllama.com/start-from-beginning/verbs/llama-labyrint?lang=sk</loc>
+    <loc>https://www.germanllama.com/llama-labyrint?lang=sk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

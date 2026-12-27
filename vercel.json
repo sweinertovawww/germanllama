@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    { "source": "/start-from-beginning/verbs/llama-labyrint", "destination": "/llama-labyrint", "permanent": true },
+    { "source": "/start-from-beginning/sentence-structure/(.*)/llama-jump", "destination": "/llama-jump", "permanent": true },
+    { "source": "/start-from-beginning/sentence-structure/life-in-germany", "destination": "/pribehy", "permanent": true },
+    { "source": "/start-from-beginning/sentence-structure", "destination": "/pribehy", "permanent": true },
+    { "source": "/start-from-beginning/sentence-structure/:storyId", "destination": "/pribehy/:storyId", "permanent": true },
+    { "source": "/start-from-beginning", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
