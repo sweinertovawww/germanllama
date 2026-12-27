@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { STORY_JOBS, chunksToWords, loadStories, storyProfession, wordsToText, type StoryChunk } from "@/data/beginnerStories";
+import { MOVED_STORIES, STORY_JOBS, chunksToWords, loadStories, storyProfession, wordsToText, type StoryChunk } from "@/data/beginnerStories";
 import type { Profession } from "@/game/vocabularyData";
 import { JOBS } from "@/redesign/data";
 
@@ -29,6 +29,11 @@ describe("stories", () => {
         }
       }
     }
+  });
+
+  it.each(Object.entries(MOVED_STORIES))("old address %s leads to an existing story", async (_old, id) => {
+    const job = storyProfession(id);
+    expect(job && (await loadStories(job)).some((s) => s.id === id)).toBe(true);
   });
 
   it("attaches Korean endings to the word before them", () => {

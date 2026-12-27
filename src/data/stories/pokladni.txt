@@ -1,15 +1,15 @@
-## shopping
-Einkaufen / Nakupování / Nakupovanie / Zakupy / Shopping / Покупки / 쇼핑
-Ich|gehe|einkaufen. / Já|jdu|nakupovat. / Ja|idem|nakupovať. / Ja|idę|na zakupy. / I|go|shopping. / Я|йду|за покупками. / 저는|3쇼핑하러|2가요.
-Ich|brauche|Milch und Brot. / Já|potřebuju|mléko a chléb. / Ja|potrebujem|mlieko a chlieb. / Ja|potrzebuję|mleka i chleba. / I|need|milk and bread. / Я|потребую|молоко і хліб. / 저는|3우유랑 빵이|2필요해요.
-Der Supermarkt|ist|um die Ecke. / Supermarket|je|za rohem. / Supermarket|je|za rohom. / Supermarket|jest|za rogiem. / The supermarket|is|around the corner. / Супермаркет|є|за рогом. / 슈퍼마켓은|3모퉁이에|2있어요.
-Ich|kaufe|frisches Obst. / Já|kupuju|čerstvé ovoce. / Ja|kupujem|čerstvé ovocie. / Ja|kupuję|świeże owoce. / I|buy|fresh fruit. / Я|купую|свіжі фрукти. / 저는|3신선한 과일을|2사요.
-Das|kostet|drei Euro. / To|stojí|tři eura. / To|stojí|tri eurá. / To|kosztuje|trzy euro. / That|costs|three euros. / Це|коштує|три євро. / 그것은|3삼 유로|2+예요.
-Ich|bezahle|mit Karte. / Já|platím|kartou. / Ja|platím|kartou. / Ja|płacę|kartą. / I|pay|by card. / Я|плачу|карткою. / 저는|3카드로|2계산해요.
-Die Verkäuferin|ist|sehr freundlich. / Prodavačka|je|velmi milá. / Predavačka|je|veľmi milá. / Sprzedawczyni|jest|bardzo miła. / The saleswoman|is|very friendly. / Продавчиня|3дуже привітна. / 판매원은|3아주|2친절해요.
-Ich|habe|eine Einkaufsliste. / Já|mám|nákupní seznam. / Ja|mám|nákupný zoznam. / Ja|mam|listę zakupów. / I|have|a shopping list. / Я|маю|список покупок. / 저는|3쇼핑 목록이|2있어요.
-Der Laden|schließt|um acht Uhr. / Obchod|zavírá|v osm hodin. / Obchod|zatvára|o ôsmej. / Sklep|zamyka się|o ósmej. / The store|closes|at eight o'clock. / Магазин|закривається|о восьмій годині. / 가게는|3여덟 시에|2문을 닫아요.
-Ich|packe|die Sachen|in die Tasche. / Já|balím|věci|do tašky. / Ja|balím|veci|do tašky. / Ja|pakuję|rzeczy|do torby. / I|pack|the things|into the bag. / Я|складаю|речі|в сумку. / 저는|3물건을|4가방에|2넣어요.
+## zettel
+Der vergessene Zettel / Zapomenutý seznam / Zabudnutý zoznam / Zapomniana lista / The Forgotten List / Забутий список / 잊어버린 쇼핑 목록
+Herr Adam|kommt|jeden Dienstag. / Pan Adam|chodí|každé úterý. / Pán Adam|chodí|každý utorok. / Pan Adam|przychodzi|w każdy wtorek. / Mr. Adam|comes|every Tuesday. / Пан Адам|приходить|щовівторка. / 아담 씨는|3화요일마다|2와요.
+Heute|ist|sein Wagen|leer. / Dnes|3jeho vozík|2je|4prázdný. / Dnes|3jeho vozík|2je|4prázdny. / Dzisiaj|3jego wózek|2jest|4pusty. / Today|3his trolley|2is|4empty. / Сьогодні|3його візок|4порожній. / 오늘|3그의 카트가|4비어 있어요.
+Sein Zettel|liegt|zu Hause. / Jeho seznam|leží|doma. / Jeho zoznam|leží|doma. / Jego lista|leży|w domu. / His list|is|at home. / Його список|лежить|вдома. / 그의 쇼핑 목록은|3집에|2있어요.
+Zum Glück|kenne|ich|seinen Einkauf. / Naštěstí|3já|2znám|4jeho nákup. / Našťastie|3ja|2poznám|4jeho nákup. / Na szczęście|3ja|2znam|4jego zakupy. / Luckily|3I|2know|4his shopping. / На щастя,|3я|2знаю|4його покупки. / 다행히|3저는|4그가 사는 것을|2알아요.
+Er|braucht|immer|Milch und Brot. / On|3vždycky|2potřebuje|4mléko a chleba. / On|3vždy|2potrebuje|4mlieko a chlieb. / On|3zawsze|2potrzebuje|4mleka i chleba. / He|3always|2needs|4milk and bread. / Йому|3завжди|2потрібні|4молоко і хліб. / 그는|3항상|4우유와 빵이|2필요해요.
+Heute|nimmt|er|auch Blumen. / Dnes|3on|2vezme|4i kytku. / Dnes|3on|2vezme|4aj kvety. / Dzisiaj|3on|2bierze|4też kwiaty. / Today|3he|2takes|4flowers too. / Сьогодні|3він|2бере|4ще й квіти. / 오늘|3그는|4꽃도|2집어요.
+An der Kasse|klingelt|sein Handy. / U pokladny|3mu|2zazvoní|3mobil. / Pri pokladni|3mu|2zazvoní|3mobil. / Przy kasie|2dzwoni|3jego telefon. / At the checkout|3his phone|2rings. / Біля каси|2дзвонить|3його телефон. / 계산대에서|3그의 휴대폰이|2울려요.
+Seine Frau|fragt|nach dem Katzenfutter. / Jeho žena|se ptá|na krmivo pro kočku. / Jeho žena|sa pýta|na krmivo pre mačku. / Jego żona|pyta|o karmę dla kota. / His wife|asks|about the cat food. / Його дружина|питає|про корм для кішки. / 그의 아내가|3고양이 사료에 대해|2물어봐요.
+Er|läuft|schnell|zurück. / On|3rychle|2běží|4zpátky. / On|3rýchlo|2beží|4späť. / On|3szybko|2biegnie|4z powrotem. / He|3quickly|2runs|4back. / Він|3швидко|2біжить|4назад. / 그는|3빨리|4되돌아|2뛰어가요.
+Die Blumen|retten|ihm|den Abend. / Kytka|3mu|2zachrání|4večer. / Kvety|3mu|2zachránia|4večer. / Kwiaty|2ratują|3mu|4wieczór. / The flowers|save|3his|4evening. / Квіти|2рятують|3йому|4вечір. / 꽃이|3그의|4저녁을|2구해 줘요.
 ## geldbeutel
 Der volle Geldbeutel / Plná peněženka / Plná peňaženka / Pełny portfel / The Full Wallet / Повний гаманець / 두툼한 지갑
 Ich|sitze|an Kasse zwei. / Já|sedím|u pokladny dvě. / Ja|sedím|pri pokladni dva. / Ja|siedzę|przy kasie drugiej. / I|sit|at checkout two. / Я|сиджу|на касі два. / 저는|3이 번 계산대에|2앉아 있어요.

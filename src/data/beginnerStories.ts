@@ -81,11 +81,10 @@ export const STORY_JOBS = {
   "systemy_pro_haseni": "haseni",
 } satisfies Record<Profession, string>;
 
-/** The three oldest stories keep their addresses. */
-const OLD_STORIES: Record<string, Profession> = {
-  "life-in-germany": "obecné",
-  shopping: "pokladní",
-  cooking: "gastro",
+/** Replaced stories: their old addresses lead to the new ones (vercel.json redirects them as well). */
+export const MOVED_STORIES: Record<string, string> = {
+  shopping: "pokladni-zettel",
+  cooking: "gastro-zwiebeln",
 };
 
 /** Default story: shown at /pribehy when no profession is chosen. */
@@ -93,7 +92,7 @@ const DEFAULT_STORY = "life-in-germany";
 
 /** Finds the profession a story belongs to from its id alone, so only that file has to be loaded. */
 export function storyProfession(id: string): Profession | undefined {
-  if (id in OLD_STORIES) return OLD_STORIES[id];
+  if (id === DEFAULT_STORY) return "obecné";
   const slug = id.split("-")[0];
   return (Object.keys(STORY_JOBS) as Profession[]).find((p) => STORY_JOBS[p] === slug);
 }
@@ -118,7 +117,7 @@ export function parseStories(profession: Profession, source: string): Story[] {
     const [name, titles, ...lines] = block.trim().split("\n");
     const [deTitle, ...nativeTitles] = titles.split(" / ");
     return {
-      id: name in OLD_STORIES ? name : `${STORY_JOBS[profession]}-${name}`,
+      id: name === DEFAULT_STORY ? name : `${STORY_JOBS[profession]}-${name}`,
       title: { de: deTitle, ...Object.fromEntries(LANG_ORDER.map((l, i) => [l, nativeTitles[i]])) },
       sentences: lines.map((line) => {
         const [german, ...native] = line.split(" / ");
