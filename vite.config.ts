@@ -18,6 +18,8 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
+      // Registered in src/lib/appUpdate.ts, which also shows the new version
+      injectRegister: null,
       includeAssets: ["favicon.ico"],
       manifest: {
         name: "GermanLlama – Němčina do práce hravě",

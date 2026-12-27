@@ -3,12 +3,13 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Layout from "@/components/Layout";
 import LanguageSelector from "@/components/LanguageSelector";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import { applyPendingUpdate } from "./lib/appUpdate";
 
 // Game pages load on demand so the main bundle stays small (PWA precache limit is 2 MiB).
 const Index = lazy(() => import("./pages/Index"));
@@ -39,6 +40,13 @@ function OldBeginnerRedirect() {
   return <Navigate to={to + search} replace />;
 }
 
+/** Switches to a downloaded new version when the visitor moves to another page. */
+function UpdateOnNavigation() {
+  const { pathname } = useLocation();
+  useEffect(applyPendingUpdate, [pathname]);
+  return null;
+}
+
 function AppRoutes() {
   const isNewUser = !localStorage.getItem("gl_onboarding_done") && !localStorage.getItem("gl_lang");
   const [showOnboarding, setShowOnboarding] = useState(isNewUser);
@@ -49,6 +57,7 @@ function AppRoutes() {
         <LanguageSelector mode="onboarding" onClose={() => setShowOnboarding(false)} />
       )}
       <BrowserRouter>
+        <UpdateOnNavigation />
         <Suspense fallback={<div className="min-h-[100dvh] bg-paper" />}>
         <Routes>
           <Route path="/" element={<Layout><Home /></Layout>} />
