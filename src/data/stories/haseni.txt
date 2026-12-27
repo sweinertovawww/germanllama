@@ -1,0 +1,72 @@
+## halle
+Alarm in der Halle / Alarm v hale / Alarm v hale / Alarm w hali / Alarm in the Hall / Тривога в цеху / 공장의 경보
+Wir|prüfen|heute|die Sprinkler. / My|3dnes|2kontrolujeme|4sprinklery. / My|3dnes|2kontrolujeme|4sprinklery. / My|3dzisiaj|2sprawdzamy|4tryskacze. / We|2check|4the sprinklers|3today. / Ми|3сьогодні|2перевіряємо|4спринклери. / 우리는|3오늘|4스프링클러를|2점검해요.
+Die Halle|ist|sehr groß. / Hala|je|moc velká. / Hala|je|veľmi veľká. / Hala|jest|bardzo duża. / The hall|is|very big. / Цех|3дуже великий. / 공장은|3아주|2커요.
+Ich|kontrolliere|jedes Ventil. / Já|zkontroluju|každý ventil. / Ja|skontrolujem|každý ventil. / Ja|sprawdzam|każdy zawór. / I|check|every valve. / Я|перевіряю|кожен клапан. / 저는|3모든 밸브를|2확인해요.
+Plötzlich|geht|der Alarm|los. / Najednou|2se spustí|3alarm. / Zrazu|2sa spustí|3alarm. / Nagle|2włącza się|3alarm. / Suddenly|3the alarm|2goes|4off. / Раптом|2спрацьовує|3тривога. / 갑자기|3경보가|2울려요.
+Alle Leute|verlassen|die Halle. / Všichni lidé|opustí|halu. / Všetci ľudia|opustia|halu. / Wszyscy ludzie|opuszczają|halę. / Everyone|leaves|the hall. / Усі люди|залишають|цех. / 모든 사람이|3공장에서|2나가요.
+Ich|sehe|keinen Rauch. / Já|nevidím|žádný kouř. / Ja|nevidím|žiadny dym. / Ja|nie widzę|żadnego dymu. / I|see|no smoke. / Я|не бачу|жодного диму. / 저는|3연기를|2못 봐요.
+In der Küche|riecht|es|komisch. / V kuchyni|3to|4divně|2smrdí. / V kuchyni|3to|4čudne|2smrdí. / W kuchni|4dziwnie|2pachnie. / In the kitchen|3it|2smells|4funny. / На кухні|4дивно|2пахне. / 부엌에서|4이상한 냄새가|2나요.
+Ein Toast|ist|ganz schwarz. / Jeden toast|je|úplně černý. / Jeden toast|je|úplne čierny. / Jeden tost|jest|całkiem czarny. / One piece of toast|is|completely black. / Один тост|3зовсім чорний. / 토스트 하나가|3새까맣게|2탔어요.
+Zum Glück|brennt|es|nicht. / Naštěstí|3to|4ne|2hoří. / Našťastie|3to|4ne|2horí. / Na szczęście|4nic nie|2się pali. / Luckily|3there is|4no|2fire. / На щастя,|4нічого не|2горить. / 다행히|3불은|4안|2났어요.
+Der Alarm|funktioniert|also|gut. / Alarm|3tedy|2funguje|4dobře. / Alarm|3teda|2funguje|4dobre. / Alarm|3więc|2działa|4dobrze. / 3So|1the alarm|2works|4well. / Тривога|3отже|2працює|4добре. / 3그러니까|1경보는|4잘|2작동해요.
+## pumpe
+Die durstige Pumpe / Žíznivé čerpadlo / Smädné čerpadlo / Spragniona pompa / The Thirsty Pump / Спраглий насос / 목마른 펌프
+Unsere Pumpe|steht|im Keller. / Naše čerpadlo|stojí|ve sklepě. / Naše čerpadlo|stojí|v pivnici. / Nasza pompa|stoi|w piwnicy. / Our pump|is|in the basement. / Наш насос|стоїть|у підвалі. / 우리 펌프는|3지하실에|2있어요.
+Jeden Montag|testen|wir|sie. / Každé pondělí|3my|4ho|2testujeme. / Každý pondelok|3my|4ho|2testujeme. / W każdy poniedziałek|3my|4ją|2testujemy. / Every Monday|3we|2test|4it. / Щопонеділка|3ми|4його|2перевіряємо. / 매주 월요일|3우리는|4그것을|2시험해요.
+Heute|macht|sie|großen Lärm. / Dnes|3ono|2dělá|4velký hluk. / Dnes|3ono|2robí|4veľký hluk. / Dzisiaj|3ona|2robi|4duży hałas. / Today|3it|2makes|4a lot of noise. / Сьогодні|3він|2робить|4великий шум. / 오늘|3펌프가|4큰 소음을|2내요.
+Der Druck|ist|zu niedrig. / Tlak|je|moc nízký. / Tlak|je|príliš nízky. / Ciśnienie|jest|za niskie. / The pressure|is|too low. / Тиск|3занизький. / 압력이|3너무|2낮아요.
+Ich|schaue|in den Wassertank. / Já|se podívám|do nádrže na vodu. / Ja|sa pozriem|do nádrže na vodu. / Ja|zaglądam|do zbiornika na wodę. / I|look|into the water tank. / Я|заглядаю|в бак для води. / 저는|3물탱크 안을|2봐요.
+Er|ist|fast|leer. / Ta|2je|3skoro|4prázdná. / Tá|2je|3takmer|4prázdna. / On|2jest|3prawie|4pusty. / It|is|almost|empty. / Він|3майже|4порожній. / 탱크가|3거의|4비었어요.
+Der Gärtner|kommt|vorbei. / Zahradník|2jde|3kolem. / Záhradník|2ide|3okolo. / Ogrodnik|2przechodzi|3obok. / The gardener|comes|by. / Садівник|2проходить|3повз. / 정원사가|3지나|2가요.
+Er|gießt|mit unserem Wasser|die Blumen! / On|2zalévá|3naší vodou|4kytky! / On|2polieva|3našou vodou|4kvety! / On|2podlewa|3naszą wodą|4kwiaty! / He|2waters|4the flowers|3with our water! / Він|2поливає|3нашою водою|4квіти! / 그는|3우리 물로|4꽃에|2물을 줘요!
+Wir|füllen|den Tank|wieder. / My|4znovu|2naplníme|3nádrž. / My|4znova|2naplníme|3nádrž. / My|4znowu|2napełniamy|3zbiornik. / We|2fill|3the tank|4again. / Ми|4знову|2наповнюємо|3бак. / 우리는|4다시|3탱크를|2채워요.
+Der Gärtner|bekommt|eine Regentonne. / Zahradník|dostane|sud na dešťovku. / Záhradník|dostane|sud na dažďovú vodu. / Ogrodnik|dostaje|beczkę na deszczówkę. / The gardener|gets|a rain barrel. / Садівник|отримує|бочку для дощової води. / 정원사는|3빗물 통을|2받아요.
+## museum
+Nacht im Museum / Noc v muzeu / Noc v múzeu / Noc w muzeum / Night at the Museum / Ніч у музеї / 박물관의 밤
+Das Museum|braucht|eine neue Löschanlage. / Muzeum|potřebuje|nový hasicí systém. / Múzeum|potrebuje|nový hasiaci systém. / Muzeum|potrzebuje|nowego systemu gaśniczego. / The museum|needs|a new fire suppression system. / Музей|потребує|нової системи пожежогасіння. / 박물관은|3새 소화 설비가|2필요해요.
+Wasser|ist|schlecht|für alte Bilder. / Voda|2je|3špatná|4pro staré obrazy. / Voda|2je|3zlá|4pre staré obrazy. / Woda|2jest|3zła|4dla starych obrazów. / Water|is|bad|for old paintings. / Вода|3шкідлива|4для старих картин. / 물은|4오래된 그림에|3안 좋아요.
+Darum|nehmen|wir|Gas. / Proto|3my|2použijeme|4plyn. / Preto|3my|2použijeme|4plyn. / Dlatego|3my|2używamy|4gazu. / That is why|3we|2use|4gas. / Тому|3ми|2беремо|4газ. / 그래서|3우리는|4가스를|2써요.
+Wir|arbeiten|nur|in der Nacht. / My|2pracujeme|3jen|4v noci. / My|2pracujeme|3len|4v noci. / My|2pracujemy|3tylko|4w nocy. / We|3only|2work|4at night. / Ми|2працюємо|3лише|4вночі. / 우리는|4밤에|3+만|2일해요.
+Es|ist|dunkel|und still. / 2Je|tma|a ticho. / 2Je|tma|a ticho. / 2Jest|ciemno|i cicho. / It|is|dark|and quiet. / 3Темно|і тихо. / 3어둡고|4조용해요.
+Mein Kollege|hört|laute Schritte. / Můj kolega|slyší|hlasité kroky. / Môj kolega|počuje|hlasné kroky. / Mój kolega|słyszy|głośne kroki. / My colleague|hears|loud footsteps. / Мій колега|чує|гучні кроки. / 제 동료가|3큰 발소리를|2들어요.
+Hinter dem Ritter|steht|jemand! / Za rytířem|3někdo|2stojí! / Za rytierom|3niekto|2stojí! / Za rycerzem|3ktoś|2stoi! / Behind the knight|3someone|2is standing! / За лицарем|3хтось|2стоїть! / 기사 뒤에|3누군가|2서 있어요!
+Wir|machen|schnell|das Licht|an. / My|3rychle|2rozsvítíme|4světlo. / My|3rýchlo|2zasvietime|4svetlo. / My|3szybko|2włączamy|4światło. / We|3quickly|2turn on|4the light. / Ми|3швидко|2вмикаємо|4світло. / 우리는|3빨리|4불을|2켜요.
+Es|ist|nur|der Nachtwächter. / 2Je|1to|3jen|4noční hlídač. / 2Je|1to|3len|4nočný strážnik. / To|2jest|3tylko|4nocny stróż. / It|is|only|the night watchman. / Це|3лише|4нічний сторож. / 3그냥|4야간 경비원|2+이에요.
+Er|bringt|uns|heiße Suppe. / On|3nám|2nese|4horkou polévku. / On|3nám|2nesie|4horúcu polievku. / On|2przynosi|3nam|4gorącą zupę. / He|brings|us|hot soup. / Він|2приносить|3нам|4гарячий суп. / 그가|3우리에게|4뜨거운 수프를|2가져다줘요.
+## melder
+Der Rauchmelder piept / Hlásič kouře pípá / Hlásič dymu pípa / Czujnik dymu piszczy / The Beeping Smoke Detector / Датчик диму пищить / 삐삐거리는 연기 감지기
+Im Hotel|piept|ein Rauchmelder. / V hotelu|pípá|hlásič kouře. / V hoteli|pípa|hlásič dymu. / W hotelu|piszczy|czujnik dymu. / In the hotel|3a smoke detector|2is beeping. / У готелі|пищить|датчик диму. / 호텔에서|3연기 감지기가|2삐삐거려요.
+Er|piept|alle zehn Minuten. / Ten|pípá|každých deset minut. / Ten|pípa|každých desať minút. / On|piszczy|co dziesięć minut. / It|beeps|every ten minutes. / Він|пищить|кожні десять хвилин. / 감지기가|3십 분마다|2삐삐거려요.
+Die Gäste|können|nicht|schlafen. / Hosté|3ne|2můžou|4spát. / Hostia|3ne|2môžu|4spať. / Goście|3nie|2mogą|4spać. / The guests|2can|3not|4sleep. / Гості|3не|2можуть|4спати. / 손님들이|4잠을|3못|2자요.
+Ich|fahre|sofort|zum Hotel. / Já|3hned|2jedu|4do hotelu. / Ja|3hneď|2idem|4do hotela. / Ja|3od razu|2jadę|4do hotelu. / I|2drive|4to the hotel|3immediately. / Я|3одразу|2їду|4до готелю. / 저는|3바로|4호텔로|2가요.
+Ich|wechsle|die Batterie. / Já|vyměním|baterii. / Ja|vymením|batériu. / Ja|wymieniam|baterię. / I|change|the battery. / Я|міняю|батарейку. / 저는|3배터리를|2바꿔요.
+Es|piept|immer|noch! / 3Pořád|1to|4ještě|2pípá! / 3Stále|1to|4ešte|2pípa! / 3Ciągle|4jeszcze|2piszczy! / It|4still|2beeps! / 3Все|4ще|2пищить! / 3여전히|2삐삐거려요!
+Wir|suchen|in jedem Zimmer. / My|hledáme|v každém pokoji. / My|hľadáme|v každej izbe. / My|szukamy|w każdym pokoju. / We|search|in every room. / Ми|шукаємо|в кожній кімнаті. / 우리는|3모든 방을|2찾아봐요.
+An der Rezeption|sitzt|ein Papagei. / Na recepci|sedí|papoušek. / Na recepcii|sedí|papagáj. / W recepcji|siedzi|papuga. / At reception|2sits|3a parrot. / На рецепції|сидить|папуга. / 프런트에|3앵무새가|2앉아 있어요.
+Er|sieht|mich|an|und piept. / On|3se na mě|2podívá|5a pípne. / On|3sa na mňa|2pozrie|5a pípne. / On|2patrzy|3na mnie|5i piszczy. / He|looks|at me|5and beeps. / Він|2дивиться|3на мене|5і пищить. / 앵무새가|3저를|2보고|5삐삐거려요.
+Er|kann|das|wirklich gut. / On|3to|2umí|4opravdu dobře. / On|3to|2vie|4naozaj dobre. / On|4naprawdę dobrze|3to|2potrafi. / He|2can do|3that|4really well. / Він|3це|2вміє|4справді добре. / 앵무새는|3그것을|4정말 잘|2해요.
+## uebung
+Die Feuerübung / Požární cvičení / Požiarne cvičenie / Ćwiczenia przeciwpożarowe / The Fire Drill / Пожежне навчання / 소방 훈련
+Heute|üben|wir|den Notfall. / Dnes|3my|2nacvičujeme|4nouzovou situaci. / Dnes|3my|2nacvičujeme|4núdzovú situáciu. / Dzisiaj|3my|2ćwiczymy|4sytuację awaryjną. / Today|3we|2practise|4an emergency. / Сьогодні|3ми|2тренуємо|4надзвичайну ситуацію. / 오늘|3우리는|4비상 상황을|2연습해요.
+Alle|müssen|die Fabrik|verlassen. / Všichni|2musí|4opustit|3továrnu. / Všetci|2musia|4opustiť|3továreň. / Wszyscy|2muszą|4opuścić|3fabrykę. / Everyone|must|4leave|3the factory. / Усі|2мають|4залишити|3фабрику. / 모두|3공장을|4나가야|2해요.
+Wir|haben|nur|drei Minuten. / My|2máme|3jen|4tři minuty. / My|2máme|3len|4tri minúty. / My|2mamy|3tylko|4trzy minuty. / We|3only|2have|4three minutes. / Ми|2маємо|3лише|4три хвилини. / 우리는|4삼 분|3+밖에|2없어요.
+Ich|drücke|den roten Knopf. / Já|zmáčknu|červené tlačítko. / Ja|stlačím|červené tlačidlo. / Ja|naciskam|czerwony przycisk. / I|press|the red button. / Я|натискаю|червону кнопку. / 저는|3빨간 버튼을|2눌러요.
+Die Sirene|ist|sehr laut. / Siréna|je|moc hlasitá. / Siréna|je|veľmi hlasná. / Syrena|jest|bardzo głośna. / The siren|is|very loud. / Сирена|3дуже гучна. / 사이렌이|3아주|2시끄러워요.
+Niemand|benutzt|den Aufzug. / Nikdo|nepoužije|výtah. / Nikto|nepoužije|výťah. / Nikt|nie używa|windy. / Nobody|uses|the lift. / Ніхто|не користується|ліфтом. / 아무도|3엘리베이터를|2안 타요.
+Auf dem Parkplatz|zähle|ich|die Leute. / Na parkovišti|3já|2počítám|4lidi. / Na parkovisku|3ja|2počítam|4ľudí. / Na parkingu|3ja|2liczę|4ludzi. / In the car park|3I|2count|4the people. / На парковці|3я|2рахую|4людей. / 주차장에서|3저는|4사람들을|2세요.
+Nur|der Chef|fehlt|noch. / Jen|2šéf|4ještě|3chybí. / Len|2šéf|4ešte|3chýba. / Tylko|2szefa|4jeszcze|3brakuje. / Only|2the boss|3is|4still|3missing. / Лише|2шефа|4ще|3немає. / 2사장님|1+만|4아직|3없어요.
+Er|trinkt|oben|in Ruhe|Kaffee. / On|2pije|3nahoře|4v klidu|5kávu. / On|2pije|3hore|4v pokoji|5kávu. / On|3na górze|4spokojnie|2pije|5kawę. / He|2is drinking|5coffee|4in peace|3upstairs. / Він|3нагорі|4спокійно|2п'є|5каву. / 그는|3위에서|4편안하게|5커피를|2마셔요.
+Morgen|üben|wir|noch einmal. / Zítra|3my|2cvičíme|4ještě jednou. / Zajtra|3my|2cvičíme|4ešte raz. / Jutro|3my|2ćwiczymy|4jeszcze raz. / Tomorrow|3we|2practise|4once more. / Завтра|3ми|2тренуємося|4ще раз. / 내일|3우리는|4한 번 더|2연습해요.
+## feuerloescher
+Der Feuerlöscher als Türstopper / Hasičák jako zarážka / Hasiaci prístroj ako zarážka / Gaśnica zamiast klina / The Extinguisher Doorstop / Вогнегасник замість клина / 문을 받치는 소화기
+Ich|prüfe|die Feuerlöscher|im Büro. / Já|kontroluju|hasicí přístroje|v kanceláři. / Ja|kontrolujem|hasiace prístroje|v kancelárii. / Ja|sprawdzam|gaśnice|w biurze. / I|check|the fire extinguishers|in the office. / Я|перевіряю|вогнегасники|в офісі. / 저는|4사무실의|3소화기를|2점검해요.
+Auf dem Plan|sind|acht Geräte. / Na plánu|je|osm přístrojů. / Na pláne|je|osem prístrojov. / Na planie|jest|osiem urządzeń. / On the plan|2there are|3eight devices. / На плані|є|вісім пристроїв. / 도면에는|3기구 여덟 개가|2있어요.
+Ich|finde|aber|nur sieben. / Já|3ale|2najdu|4jen sedm. / Ja|3ale|2nájdem|4len sedem. / Ja|3jednak|2znajduję|4tylko siedem. / 3But|1I|2find|4only seven. / 3Але|1я|2знаходжу|4лише сім. / 3하지만|1저는|4일곱 개만|2찾아요.
+An der Wand|hängt|ein leerer Haken. / Na stěně|visí|prázdný háček. / Na stene|visí|prázdny háčik. / Na ścianie|wisi|pusty haczyk. / On the wall|2hangs|3an empty hook. / На стіні|висить|порожній гачок. / 벽에|3빈 고리가|2걸려 있어요.
+Ich|frage|die Sekretärin. / Já|se zeptám|sekretářky. / Ja|sa opýtam|sekretárky. / Ja|pytam|sekretarkę. / I|ask|the secretary. / Я|питаю|секретарку. / 저는|3비서에게|2물어봐요.
+Sie|zeigt|auf die Küchentür. / Ona|ukáže|na dveře kuchyně. / Ona|ukáže|na dvere kuchyne. / Ona|pokazuje|na drzwi kuchni. / She|points|at the kitchen door. / Вона|показує|на двері кухні. / 그녀가|3부엌문을|2가리켜요.
+Der Feuerlöscher|hält|die Tür|offen. / Hasicí přístroj|2drží|3dveře|4otevřené. / Hasiaci prístroj|2drží|3dvere|4otvorené. / Gaśnica|2trzyma|3drzwi|4otwarte. / The fire extinguisher|holds|the door|open. / Вогнегасник|2тримає|3двері|4відчиненими. / 소화기가|3문을|4열린 채로|2잡고 있어요.
+Ich|hänge|ihn|wieder|auf. / Já|3ho|4zase|2pověsím. / Ja|3ho|4zase|2zavesím. / Ja|4znowu|3ją|2wieszam. / I|2hang|3it|2up|4again. / Я|4знову|3його|2вішаю. / 저는|3그것을|4다시|2걸어요.
+Danach|schließe|ich|die Küchentür. / Potom|3já|2zavřu|4dveře kuchyně. / Potom|3ja|2zavriem|4dvere kuchyne. / Potem|3ja|2zamykam|4drzwi kuchni. / Then|3I|2close|4the kitchen door. / Потім|3я|2зачиняю|4двері кухні. / 그 후에|3저는|4부엌문을|2닫아요.
+Jetzt|hängen|alle acht|richtig. / Teď|3všech osm|2visí|4správně. / Teraz|3všetkých osem|2visí|4správne. / Teraz|3wszystkie osiem|2wisi|4prawidłowo. / Now|3all eight|2hang|4correctly. / Тепер|3усі вісім|2висять|4правильно. / 이제|3여덟 개 모두|4제대로|2걸려 있어요.

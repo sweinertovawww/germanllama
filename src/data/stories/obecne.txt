@@ -1,0 +1,72 @@
+## life-in-germany
+Leben und Arbeiten in Deutschland / Život a práce v Německu / Život a práca v Nemecku / Życie i praca w Niemczech / Life and Work in Germany / Життя і робота в Німеччині / 독일에서의 삶과 일
+Ich|lebe|in|Deutschland. / Já|žiju|v|Německu. / Ja|žijem|v|Nemecku. / Ja|mieszkam|w|Niemczech. / I|live|in|Germany. / Я|живу|в|Німеччині. / 저는|4독일|+에서|2살아요.
+Ich|arbeite|in|Berlin. / Já|pracuju|v|Berlíně. / Ja|pracujem|v|Berlíne. / Ja|pracuję|w|Berlinie. / I|work|in|Berlin. / Я|працюю|в|Берліні. / 저는|4베를린|+에서|2일해요.
+Ich|gehe|jeden Tag|zur Arbeit. / Já|chodím|každý den|do práce. / Ja|chodím|každý deň|do práce. / Ja|chodzę|codziennie|do pracy. / I|go|4to work|3every day. / Я|ходжу|щодня|на роботу. / 저는|3매일|4회사에|2가요.
+Ich|habe|eine schöne Wohnung. / Já|mám|pěkný byt. / Ja|mám|pekný byt. / Ja|mam|ładne mieszkanie. / I|have|a nice apartment. / Я|маю|гарну квартиру. / 저는|3좋은 집이|2있어요.
+Meine Wohnung|ist|klein. / Můj byt|je|malý. / Môj byt|je|malý. / Moje mieszkanie|jest|małe. / My apartment|is|small. / Моя квартира|є|маленька. / 제 집은|작아요.
+Ich|spreche|ein bisschen Deutsch. / Já|mluvím|trochu německy. / Ja|hovorím|trochu po nemecky. / Ja|mówię|trochę po niemiecku. / I|speak|a little German. / Я|розмовляю|трохи німецькою. / 저는|3독일어를 조금|2해요.
+Ich|lerne|jeden Tag|Deutsch. / Já|učím se|každý den|německy. / Ja|učím sa|každý deň|po nemecky. / Ja|uczę się|codziennie|niemieckiego. / I|learn|4German|3every day. / Я|вивчаю|щодня|німецьку. / 저는|3매일|4독일어를|2배워요.
+Meine Kollegen|sind|freundlich. / Moji kolegové|jsou|přátelští. / Moji kolegovia|sú|priateľskí. / Moi koledzy|są|mili. / My colleagues|are|friendly. / Мої колеги|є|дружні. / 제 동료들은|친절해요.
+Am Sonntag|habe|ich|frei. / V neděli|3já|2mám|volno. / V nedeľu|3ja|2mám|voľno. / W niedzielę|3ja|2mam|wolne. / On Sunday|3I|2have|free time. / У неділю|3я|2маю|вільний час. / 일요일에|3저는|4시간이|2있어요.
+Ich|mag|mein Leben in Deutschland. / Já|mám rád|svůj život v Německu. / Ja|mám rád|svoj život v Nemecku. / Ja|lubię|moje życie w Niemczech. / I|like|my life in Germany. / Я|люблю|моє життя в Німеччині. / 저는|3독일에서의 제 삶을|2좋아해요.
+## wohnung
+Die neue Wohnung / Nový byt / Nový byt / Nowe mieszkanie / The New Flat / Нова квартира / 새집
+Ich|suche|eine kleine Wohnung. / Já|hledám|malý byt. / Ja|hľadám|malý byt. / Ja|szukam|małego mieszkania. / I|am looking for|a small flat. / Я|шукаю|маленьку квартиру. / 저는|3작은 집을|2찾아요.
+Am Samstag|ist|die Besichtigung. / V sobotu|je|prohlídka. / V sobotu|je|obhliadka. / W sobotę|jest|oglądanie mieszkania. / On Saturday|3the viewing|2takes place. / У суботу|3огляд квартири. / 토요일에|3집을 보러|2가요.
+Vor dem Haus|warten|vierzig Leute. / Před domem|čeká|čtyřicet lidí. / Pred domom|čaká|štyridsať ľudí. / Przed domem|czeka|czterdzieści osób. / Outside the building|3forty people|2are waiting. / Перед будинком|чекає|сорок людей. / 집 앞에서|3마흔 명이|2기다려요.
+Die Vermieterin|hat|einen kleinen Hund. / Majitelka|má|malého psa. / Majiteľka|má|malého psa. / Właścicielka|ma|małego psa. / The landlady|has|a small dog. / Господиня|має|маленького собаку. / 집주인에게|3작은 개가|2있어요.
+Der Hund|bellt|alle Leute|an. / Pes|2štěká|3na všechny lidi. / Pes|2šteká|3na všetkých ľudí. / Pies|2szczeka|3na wszystkich ludzi. / The dog|barks|at everyone. / Собака|2гавкає|3на всіх людей. / 개가|3모든 사람에게|2짖어요.
+Bei mir|legt|er|sich|hin. / U mě|3on|4si|2lehne. / Pri mne|3on|4si|2ľahne. / Przy mnie|3on|4się|2kładzie. / Next to me|3he|2lies down. / Біля мене|3він|2лягає. / 제 옆에서|3개가|2누워요.
+In meiner Jacke|steckt|eine Wurst. / V mojí bundě|je|párek. / V mojej bunde|je|párok. / W mojej kurtce|jest|kiełbaska. / In my jacket|2there is|3a sausage. / У моїй куртці|є|сосиска. / 제 재킷 안에|3소시지가|2있어요.
+Die Vermieterin|lacht|und fragt mich. / Majitelka|se zasměje|a zeptá se mě. / Majiteľka|sa zasmeje|a opýta sa ma. / Właścicielka|śmieje się|i pyta mnie. / The landlady|laughs|and asks me. / Господиня|сміється|і питає мене. / 집주인이|2웃으며|3저에게 물어봐요.
+Wann|möchten|Sie|einziehen? / Kdy|3se|2chcete|4nastěhovat? / Kedy|3sa|2chcete|4nasťahovať? / Kiedy|2chcą|3Państwo|4się wprowadzić? / When|2would|3you|2like|4to move in? / Коли|3ви|2хочете|4заселитися? / 언제|4이사 오고|2싶으세요?
+Ich|kaufe|dem Hund|noch eine Wurst. / Já|2koupím|3psovi|4ještě jeden párek. / Ja|2kúpim|3psovi|4ešte jeden párok. / Ja|2kupuję|3psu|4jeszcze jedną kiełbaskę. / I|buy|the dog|another sausage. / Я|2купую|3собаці|4ще одну сосиску. / 저는|3개에게|4소시지를 하나 더|2사 줘요.
+## zug
+Im falschen Zug / Ve špatném vlaku / V nesprávnom vlaku / W złym pociągu / On the Wrong Train / Не в тому поїзді / 잘못 탄 기차
+Ich|will|nach Köln|fahren. / Já|2chci|4jet|3do Kolína. / Ja|2chcem|4ísť|3do Kolína. / Ja|2chcę|4jechać|3do Kolonii. / I|want|4to go|3to Cologne. / Я|2хочу|4поїхати|3до Кельна. / 저는|3쾰른에|4가고|2싶어요.
+Der Zug|steht|auf Gleis drei. / Vlak|stojí|na třetí koleji. / Vlak|stojí|na tretej koľaji. / Pociąg|stoi|na torze trzecim. / The train|is|on platform three. / Поїзд|стоїть|на третій колії. / 기차가|3삼 번 선로에|2서 있어요.
+Ich|finde|einen freien Platz. / Já|najdu|volné místo. / Ja|nájdem|voľné miesto. / Ja|znajduję|wolne miejsce. / I|find|a free seat. / Я|знаходжу|вільне місце. / 저는|3빈자리를|2찾아요.
+Neben mir|sitzt|eine alte Frau. / Vedle mě|sedí|stará paní. / Vedľa mňa|sedí|stará pani. / Obok mnie|siedzi|starsza pani. / Next to me|2sits|3an old woman. / Поруч зі мною|сидить|літня жінка. / 제 옆에|3할머니가|2앉아 있어요.
+Sie|gibt|mir|einen Keks. / Ona|3mi|2dá|4sušenku. / Ona|3mi|2dá|4keksík. / Ona|2daje|3mi|4ciastko. / She|gives|me|a biscuit. / Вона|2дає|3мені|4печиво. / 그녀가|3저에게|4과자를|2줘요.
+Der nächste Halt|ist|Hamburg! / Další zastávka|je|Hamburk! / Ďalšia zastávka|je|Hamburg! / Następny przystanek|to|Hamburg! / The next stop|is|Hamburg! / Наступна зупинка|–|Гамбург! / 다음 역은|3함부르크|2+예요!
+Köln|liegt|in der anderen Richtung. / Kolín|leží|opačným směrem. / Kolín|leží|opačným smerom. / Kolonia|leży|w innym kierunku. / Cologne|is|in the other direction. / Кельн|лежить|в іншому напрямку. / 쾰른은|3반대 방향에|2있어요.
+Die Frau|kennt|einen guten Zug. / Ta paní|zná|dobrý vlak. / Tá pani|pozná|dobrý vlak. / Ta pani|zna|dobry pociąg. / The woman|knows|a good train. / Жінка|знає|гарний поїзд. / 할머니는|3좋은 기차를|2알아요.
+Wir|warten|zusammen|am Bahnhof. / My|2čekáme|3spolu|4na nádraží. / My|2čakáme|3spolu|4na stanici. / My|2czekamy|3razem|4na dworcu. / We|wait|together|at the station. / Ми|2чекаємо|3разом|4на вокзалі. / 우리는|3함께|4역에서|2기다려요.
+Um Mitternacht|bin|ich|in Köln. / O půlnoci|3já|2jsem|4v Kolíně. / O polnoci|3ja|2som|4v Kolíne. / O północy|3ja|2jestem|4w Kolonii. / At midnight|3I|2am|4in Cologne. / Опівночі|3я|4в Кельні. / 자정에|3저는|4쾰른에|2있어요.
+## arzt
+Beim Arzt / U doktora / U lekára / U lekarza / At the Doctor's / У лікаря / 병원에서
+Mein Hals|tut|seit Tagen|weh. / 4Bolí|1mě v krku|3několik dní. / 4Bolí|1ma hrdlo|3niekoľko dní. / 4Boli|1mnie gardło|3od kilku dni. / My throat|2has|4hurt|3for days. / 1Горло|4болить|3вже кілька днів. / 목이|3며칠째|4아파요.
+Ich|gehe|zum Arzt. / Já|jdu|k doktorovi. / Ja|idem|k lekárovi. / Ja|idę|do lekarza. / I|go|to the doctor. / Я|йду|до лікаря. / 저는|3의사에게|2가요.
+Das Wartezimmer|ist|voll. / Čekárna|je|plná. / Čakáreň|je|plná. / Poczekalnia|jest|pełna. / The waiting room|is|full. / Приймальня|3повна. / 대기실이|3꽉|2찼어요.
+Nach zwei Stunden|bin|ich|dran. / Po dvou hodinách|3já|2jsem|4na řadě. / Po dvoch hodinách|3ja|2som|4na rade. / Po dwóch godzinach|2jest|3moja|4kolej. / After two hours|3it|2is|4my turn. / Через дві години|3моя|4черга. / 두 시간 후에|3제|4차례예요.
+Der Arzt|spricht|sehr schnell. / Doktor|mluví|moc rychle. / Lekár|hovorí|veľmi rýchlo. / Lekarz|mówi|bardzo szybko. / The doctor|speaks|very fast. / Лікар|говорить|дуже швидко. / 의사가|3아주 빨리|2말해요.
+Ich|sage:|Langsam, bitte! / Já|řeknu:|Pomalu, prosím! / Ja|poviem:|Pomaly, prosím! / Ja|mówię:|Wolniej, proszę! / I|say:|Slowly, please! / Я|кажу:|Повільніше, будь ласка! / 저는|3"천천히 해 주세요!"라고|2말해요.
+Er|malt|einen Hals|auf Papier. / On|nakreslí|krk|na papír. / On|nakreslí|krk|na papier. / On|rysuje|gardło|na papierze. / He|draws|a throat|on paper. / Він|малює|горло|на папері. / 그는|4종이에|3목을|2그려요.
+Daneben|malt|er|eine Tasse Tee. / Vedle|3on|2nakreslí|4hrnek čaje. / Vedľa|3on|2nakreslí|4šálku čaju. / Obok|3on|2rysuje|4filiżankę herbaty. / Next to it|3he|2draws|4a cup of tea. / Поруч|3він|2малює|4чашку чаю. / 그 옆에|3그는|4차 한 잔을|2그려요.
+Jetzt|verstehe|ich|alles. / Teď|3já|4všemu|2rozumím. / Teraz|3ja|4všetkému|2rozumiem. / Teraz|3ja|4wszystko|2rozumiem. / Now|3I|2understand|4everything. / Тепер|3я|4все|2розумію. / 이제|3저는|4모든 것을|2이해해요.
+Das Bild|hängt|heute|in meiner Küche. / Obrázek|3dnes|2visí|4v mojí kuchyni. / Obrázok|3dnes|2visí|4v mojej kuchyni. / Obrazek|3dzisiaj|2wisi|4w mojej kuchni. / The picture|3now|2hangs|4in my kitchen. / Малюнок|3сьогодні|2висить|4у моїй кухні. / 그 그림은|3오늘|4우리 부엌에|2걸려 있어요.
+## nachbar
+Der laute Nachbar / Hlučný soused / Hlučný sused / Głośny sąsiad / The Noisy Neighbour / Гучний сусід / 시끄러운 이웃
+Mein Nachbar|hört|nachts|Musik. / Můj soused|3v noci|2poslouchá|4hudbu. / Môj sused|3v noci|2počúva|4hudbu. / Mój sąsiad|3w nocy|2słucha|4muzyki. / My neighbour|2listens to|4music|3at night. / Мій сусід|3вночі|2слухає|4музику. / 제 이웃은|3밤에|4음악을|2들어요.
+Ich|kann|nicht|schlafen. / Já|3ne|2můžu|4spát. / Ja|3ne|2môžem|4spať. / Ja|3nie|2mogę|4spać. / I|2can|3not|4sleep. / Я|3не|2можу|4спати. / 저는|4잠을|3못|2자요.
+Ich|schreibe|ihm|einen Zettel. / Já|3mu|2napíšu|4lístek. / Ja|3mu|2napíšem|4lístok. / Ja|2piszę|3mu|4kartkę. / I|write|him|a note. / Я|2пишу|3йому|4записку. / 저는|3그에게|4쪽지를|2써요.
+Am nächsten Abend|klingelt|er|bei mir. / Další večer|3on|4u mě|2zvoní. / Ďalší večer|3on|4u mňa|2zvoní. / Następnego wieczoru|3on|2dzwoni|4do moich drzwi. / The next evening|3he|2rings|4my doorbell. / Наступного вечора|3він|2дзвонить|4у мої двері. / 다음 날 저녁에|3그가|4우리 집|2초인종을 눌러요.
+Er|hat|eine Gitarre|dabei. / On|2má s sebou|3kytaru. / On|2má so sebou|3gitaru. / On|2ma ze sobą|3gitarę. / He|2has|3a guitar|4with him. / Він|2має з собою|3гітару. / 그는|3기타를|2가지고 왔어요.
+Die Musik|kommt|von ihm! / Ta hudba|je|od něj! / Tá hudba|je|od neho! / Ta muzyka|jest|od niego! / The music|comes|from him! / Ця музика|–|від нього! / 그 음악은|3그가 연주한 것|2+이에요!
+Er|übt|für ein Konzert. / On|cvičí|na koncert. / On|cvičí|na koncert. / On|ćwiczy|przed koncertem. / He|is practising|for a concert. / Він|готується|до концерту. / 그는|3콘서트를 위해|2연습해요.
+Wir|trinken|zusammen|Tee. / My|3spolu|2pijeme|4čaj. / My|3spolu|2pijeme|4čaj. / My|3razem|2pijemy|4herbatę. / We|2drink|4tea|3together. / Ми|3разом|2п'ємо|4чай. / 우리는|3함께|4차를|2마셔요.
+Jetzt|spielt|er|am Nachmittag. / Teď|3on|2hraje|4odpoledne. / Teraz|3on|2hrá|4popoludní. / Teraz|3on|2gra|4po południu. / Now|3he|2plays|4in the afternoon. / Тепер|3він|2грає|4після обіду. / 이제|3그는|4오후에|2연주해요.
+Im Konzert|sitze|ich|vorne. / Na koncertě|3já|2sedím|4vpředu. / Na koncerte|3ja|2sedím|4vpredu. / Na koncercie|3ja|2siedzę|4z przodu. / At the concert|3I|2sit|4at the front. / На концерті|3я|2сиджу|4попереду. / 콘서트에서|3저는|4앞자리에|2앉아요.
+## brief
+Der Brief vom Amt / Dopis z úřadu / List z úradu / List z urzędu / The Letter from the Office / Лист з установи / 관청에서 온 편지
+Im Briefkasten|liegt|ein gelber Brief. / Ve schránce|leží|žlutý dopis. / V schránke|leží|žltý list. / W skrzynce|leży|żółty list. / In the letterbox|2lies|3a yellow letter. / У поштовій скриньці|лежить|жовтий лист. / 우편함에|3노란 편지가|2있어요.
+Er|kommt|vom Amt. / Ten|je|z úřadu. / Ten|je|z úradu. / On|jest|z urzędu. / It|comes|from the authorities. / Він|прийшов|з установи. / 그것은|3관청에서|2왔어요.
+Ich|verstehe|nur|meinen Namen. / Já|2rozumím|3jen|4svému jménu. / Ja|2rozumiem|3len|4svojmu menu. / Ja|2rozumiem|3tylko|4swoje nazwisko. / I|3only|2understand|4my name. / Я|2розумію|3лише|4своє ім'я. / 저는|4제 이름|3+만|2이해해요.
+Alle Wörter|sind|sehr lang. / Všechna slova|jsou|moc dlouhá. / Všetky slová|sú|veľmi dlhé. / Wszystkie słowa|są|bardzo długie. / All the words|are|very long. / Усі слова|3дуже довгі. / 모든 단어가|3아주|2길어요.
+Ich|habe|ein bisschen Angst. / Já|mám|trochu strach. / Ja|mám|trochu strach. / Ja|czuję|trochę strachu. / I|am|a little afraid. / Я|відчуваю|трохи страху. / 저는|3조금|2무서워요.
+Meine Kollegin|liest|den Brief. / Moje kolegyně|přečte|dopis. / Moja kolegyňa|prečíta|list. / Moja koleżanka|czyta|list. / My colleague|reads|the letter. / Моя колега|читає|лист. / 제 동료가|3편지를|2읽어요.
+Dann|lächelt|sie|mich|an. / Pak|3se ona|4na mě|2usměje. / Potom|3sa ona|4na mňa|2usmeje. / Potem|3ona|2uśmiecha się|4do mnie. / Then|3she|2smiles|4at me. / Потім|3вона|2усміхається|4мені. / 그러고는|3그녀가|4저에게|2미소 지어요.
+Ich|bekomme|Geld|zurück! / Já|2dostanu|4zpátky|3peníze! / Ja|2dostanem|4späť|3peniaze! / Ja|2dostaję|4z powrotem|3pieniądze! / I|get|money|back! / Я|2отримую|4назад|3гроші! / 저는|3돈을|4다시|2받아요!
+Es|sind|achtzig Euro. / Je|2to|3osmdesát eur. / Je|2to|3osemdesiat eur. / To|jest|osiemdziesiąt euro. / It|is|eighty euros. / Це|–|вісімдесят євро. / 3팔십 유로|2+예요.
+Heute|gehen|wir|Pizza|essen. / Dnes|3my|2jdeme|4na pizzu. / Dnes|3my|2ideme|4na pizzu. / Dzisiaj|3my|2idziemy|4na pizzę. / Today|3we|2are going|5out for|4pizza. / Сьогодні|3ми|2йдемо|5їсти|4піцу. / 오늘|3우리는|4피자를|5먹으러|2가요.

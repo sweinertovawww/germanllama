@@ -1,0 +1,72 @@
+## cooking
+Kochen / Vaření / Varenie / Gotowanie / Cooking / Кулінарія / 요리
+Ich|koche gern. / Já|rád vařím. / Ja|rád varím. / Ja|lubię gotować. / I|like cooking. / Я|люблю готувати. / 저는|요리하는 걸 좋아해요.
+Ich|mache|heute|Suppe. / Já|dělám|dnes|polévku. / Ja|robím|dnes|polievku. / Ja|robię|dziś|zupę. / I|make|4soup|3today. / Я|роблю|сьогодні|суп. / 저는|3오늘|4수프를|2만들어요.
+Ich|brauche|Zwiebeln und Karotten. / Já|potřebuju|cibuli a mrkev. / Ja|potrebujem|cibuľu a mrkvu. / Ja|potrzebuję|cebuli i marchewki. / I|need|onions and carrots. / Я|потребую|цибулю і моркву. / 저는|3양파랑 당근이|2필요해요.
+Das Essen|riecht|gut. / Jídlo|voní|dobře. / Jedlo|vonia|dobre. / Jedzenie|pachnie|dobrze. / The food|smells|good. / Їжа|пахне|добре. / 음식이|3좋은 냄새가|2나요.
+Ich|schneide|das Gemüse. / Já|krájím|zeleninu. / Ja|krájam|zeleninu. / Ja|kroję|warzywa. / I|cut|the vegetables. / Я|ріжу|овочі. / 저는|3채소를|2썰어요.
+Der Reis|kocht|zwanzig Minuten. / Rýže|se vaří|dvacet minut. / Ryža|sa varí|dvadsať minút. / Ryż|gotuje się|dwadzieścia minut. / The rice|cooks|for twenty minutes. / Рис|вариться|двадцять хвилин. / 밥은|3이십 분 동안|2끓여요.
+Ich|würze|das Essen|mit Salz. / Já|kořením|jídlo|solí. / Ja|korením|jedlo|soľou. / Ja|przyprawiam|jedzenie|solą. / I|season|the food|with salt. / Я|приправляю|їжу|сіллю. / 저는|3음식을|4소금으로|2간을 해요.
+Das Rezept|ist|einfach. / Recept|je|jednoduchý. / Recept|je|jednoduchý. / Przepis|jest|prosty. / The recipe|is|simple. / Рецепт|3простий. / 레시피는|간단해요.
+Am Abend|essen wir|zusammen. / Večer|jíme|spolu. / Večer|jeme|spolu. / Wieczorem|jemy|razem. / In the evening|we eat|together. / Ввечері|ми їмо|разом. / 저녁에|3우리는 함께|2먹어요.
+Das Essen|schmeckt|sehr gut. / Jídlo|chutná|velmi dobře. / Jedlo|chutí|veľmi dobre. / Jedzenie|smakuje|bardzo dobrze. / The food|tastes|very good. / Їжа|3дуже смачна. / 음식이|3아주|2맛있어요.
+## salz
+Salz oder Zucker? / Sůl, nebo cukr? / Soľ, alebo cukor? / Sól czy cukier? / Salt or Sugar? / Сіль чи цукор? / 소금일까 설탕일까?
+Unser Koch|heißt|Marco. / Náš kuchař|se jmenuje|Marco. / Náš kuchár|sa volá|Marco. / Nasz kucharz|ma na imię|Marco. / Our cook|is called|Marco. / Нашого кухаря|звати|Марко. / 우리 요리사의|2이름은|3마르코예요.
+Er|arbeitet|heute|sehr schnell. / On|3dnes|2pracuje|4velmi rychle. / On|3dnes|2pracuje|4veľmi rýchlo. / On|3dzisiaj|2pracuje|4bardzo szybko. / He|is working|4very fast|3today. / Він|3сьогодні|2працює|4дуже швидко. / 그는|3오늘|4아주 빨리|2일해요.
+Zwei weiße Dosen|stehen|im Regal. / Dvě bílé dózy|stojí|v regálu. / Dve biele dózy|stoja|v regáli. / Dwa białe pojemniki|stoją|na półce. / Two white tins|are|on the shelf. / Дві білі банки|стоять|на полиці. / 하얀 통 두 개가|3선반에|2있어요.
+Marco|nimmt|die linke Dose. / Marco|vezme|levou dózu. / Marco|vezme|ľavú dózu. / Marco|bierze|lewy pojemnik. / Marco|takes|the left tin. / Марко|бере|ліву банку. / 마르코가|3왼쪽 통을|2집어요.
+Die Suppe|geht|zu Tisch vier. / Polévka|jde|na stůl čtyři. / Polievka|ide|na stôl štyri. / Zupa|idzie|do stolika czwartego. / The soup|goes|to table four. / Суп|іде|на стіл чотири. / 수프가|3사 번 테이블로|2가요.
+Der Gast|macht|große Augen. / Host|2vykulí|3oči. / Hosť|2vypúli|3oči. / Gość|robi|wielkie oczy. / The guest's|3eyes|2go wide. / Гість|робить|великі очі. / 손님의|3눈이|2커져요.
+Die Suppe|ist|ganz süß! / Polévka|je|úplně sladká! / Polievka|je|úplne sladká! / Zupa|jest|całkiem słodka! / The soup|is|completely sweet! / Суп|3зовсім солодкий! / 수프가|3아주|2달아요!
+Ich|bringe|sofort|eine neue. / Já|3hned|2přinesu|4novou. / Ja|3hneď|2prinesiem|4novú. / Ja|3od razu|2przynoszę|4nową. / I|3immediately|2bring|4a new one. / Я|3одразу|2приношу|4новий. / 저는|3바로|4새 수프를|2가져다줘요.
+Der Gast|will|beide Suppen. / Host|chce|obě polévky. / Hosť|chce|obe polievky. / Gość|chce|obie zupy. / The guest|wants|both soups. / Гість|хоче|обидва супи. / 손님은|3수프 두 개를 다|2원해요.
+Die süße|isst er|zum Nachtisch. / Tu sladkou|sní|jako dezert. / Tú sladkú|zje|ako dezert. / Tę słodką|zjada|na deser. / 2He eats|1the sweet one|3for dessert. / Солодкий|він їсть|на десерт. / 단 수프는|3디저트로|2먹어요.
+## kritiker
+Der geheime Gast / Tajný host / Tajný hosť / Tajemniczy gość / The Secret Guest / Таємний гість / 비밀 손님
+Heute|kommt|ein Kritiker. / Dnes|přijde|kritik. / Dnes|príde|kritik. / Dzisiaj|przychodzi|krytyk. / Today|3a critic|2is coming. / Сьогодні|приходить|критик. / 오늘|3비평가가|2와요.
+Niemand|kennt|sein Gesicht. / Nikdo|nezná|jeho tvář. / Nikto|nepozná|jeho tvár. / Nikt|nie zna|jego twarzy. / Nobody|knows|his face. / Ніхто|не знає|його обличчя. / 아무도|3그의 얼굴을|2몰라요.
+Die Chefin|ist|total nervös. / Šéfová|je|úplně nervózní. / Šéfka|je|úplne nervózna. / Szefowa|jest|strasznie zdenerwowana. / The boss|is|totally nervous. / Начальниця|3страшенно хвилюється. / 사장님은|3아주 긴장|2+했어요.
+Ein Mann|im Anzug|bestellt|Fisch. / Muž|v obleku|si objedná|rybu. / Muž|v obleku|si objedná|rybu. / Mężczyzna|w garniturze|zamawia|rybę. / A man|in a suit|orders|fish. / Чоловік|у костюмі|замовляє|рибу. / 2정장을 입은|1남자가|4생선을|3주문해요.
+Wir|bringen|ihm|das beste Essen. / My|3mu|2přineseme|4nejlepší jídlo. / My|3mu|2prinesieme|4najlepšie jedlo. / My|2przynosimy|3mu|4najlepsze jedzenie. / We|bring|him|the best food. / Ми|2приносимо|3йому|4найкращу їжу. / 우리는|3그에게|4제일 좋은 음식을|2가져다줘요.
+In der Ecke|sitzt|eine junge Frau. / V rohu|sedí|mladá žena. / V rohu|sedí|mladá žena. / W rogu|siedzi|młoda kobieta. / In the corner|2sits|3a young woman. / У кутку|сидить|молода жінка. / 구석에|3젊은 여자가|2앉아 있어요.
+Sie|isst|nur|Pommes. / Ona|2jí|3jen|4hranolky. / Ona|2je|3len|4hranolčeky. / Ona|2je|3tylko|4frytki. / She|2is eating|3only|4chips. / Вона|2їсть|3лише|4картоплю фрі. / 그녀는|4감자튀김|3+만|2먹어요.
+Ich|schenke|ihr|einen Saft. / Já|3jí|2dám|4džus zdarma. / Ja|3jej|2dám|4džús zadarmo. / Ja|2daję|3jej|4sok gratis. / I|2give|3her|4a free juice. / Я|2дарую|3їй|4сік. / 저는|3그녀에게|4주스를|2서비스로 줘요.
+Sie|schreibt|etwas|ins Heft. / Ona|3něco|2píše|4do sešitu. / Ona|3niečo|2píše|4do zošita. / Ona|3coś|2pisze|4w zeszycie. / She|2writes|3something|4in a notebook. / Вона|3щось|2пише|4в зошит. / 그녀가|4공책에|3뭔가를|2써요.
+Am Montag|steht|in der Zeitung:|Super Pommes! / V pondělí|2stojí|3v novinách:|4Super hranolky! / V pondelok|2stojí|3v novinách:|4Super hranolčeky! / W poniedziałek|3w gazecie|2jest napisane:|4Super frytki! / On Monday|3the newspaper|2says:|4Great chips! / У понеділок|3в газеті|2написано:|4Супер картопля! / 월요일에|3신문에|4"감자튀김 최고!"라고|2나와요.
+## torte
+Die Torte ist zu groß / Dort je moc velký / Torta je príliš veľká / Tort jest za duży / The Cake Is Too Big / Торт завеликий / 너무 큰 케이크
+Ein Brautpaar|bestellt|eine Torte. / Snoubenci|si objednají|dort. / Snúbenci|si objednajú|tortu. / Para młoda|zamawia|tort. / A bridal couple|orders|a cake. / Наречені|замовляють|торт. / 신랑 신부가|3케이크를|2주문해요.
+Sie|hat|fünf Etagen. / Ten|má|pět pater. / Tá|má|päť poschodí. / On|ma|pięć pięter. / It|has|five tiers. / Він|має|п'ять ярусів. / 케이크는|3오 단|2+이에요.
+Wir|arbeiten|die ganze Nacht. / My|pracujeme|celou noc. / My|pracujeme|celú noc. / My|pracujemy|całą noc. / We|work|all night. / Ми|працюємо|всю ніч. / 우리는|3밤새|2일해요.
+Am Morgen|ist|sie|perfekt. / Ráno|3on|2je|4perfektní. / Ráno|3ona|2je|4perfektná. / Rano|3on|2jest|4idealny. / In the morning|3it|2is|4perfect. / Вранці|3він|4ідеальний. / 아침에|3케이크가|4완벽해요.
+Aber|sie|passt|nicht|durch die Tür! / Ale|2on|4ne|3projde|5dveřmi! / Ale|2ona|4ne|3prejde|5dverami! / Ale|2on|4nie|3mieści się|5w drzwiach! / But|2it|4does not|3fit|5through the door! / Але|2він|4не|3проходить|5у двері! / 하지만|2케이크가|5문을|4못|3지나가요!
+Der Chef|misst|das Fenster. / Šéf|změří|okno. / Šéf|zmeria|okno. / Szef|mierzy|okno. / The boss|measures|the window. / Шеф|міряє|вікно. / 사장님이|3창문을|2재요.
+Vier Kellner|tragen|die Torte. / Čtyři číšníci|nesou|dort. / Štyria čašníci|nesú|tortu. / Czterech kelnerów|niesie|tort. / Four waiters|carry|the cake. / Четверо офіціантів|несуть|торт. / 웨이터 네 명이|3케이크를|2날라요.
+Draußen|wartet|schon|das Brautpaar. / Venku|3už|2čekají|4snoubenci. / Vonku|3už|2čakajú|4snúbenci. / Na dworze|3już|2czeka|4para młoda. / Outside|4the couple|2is waiting|3already. / Надворі|3вже|2чекають|4наречені. / 밖에서|3벌써|4신랑 신부가|2기다려요.
+Alle|feiern|einfach|im Garten. / Všichni|3prostě|2slaví|4na zahradě. / Všetci|3jednoducho|2oslavujú|4v záhrade. / Wszyscy|3po prostu|2świętują|4w ogrodzie. / Everyone|3simply|2celebrates|4in the garden. / Усі|3просто|2святкують|4в саду. / 모두|3그냥|4정원에서|2축하해요.
+Das kleinste Stück|bekommt|der Chef. / Nejmenší kousek|dostane|šéf. / Najmenší kúsok|dostane|šéf. / Najmniejszy kawałek|dostaje|szef. / 3The boss|2gets|1the smallest piece. / Найменший шматок|отримує|шеф. / 가장 작은 조각은|3사장님이|2받아요.
+## bestellung
+Das Durcheinander / Zmatek v objednávkách / Zmätok v objednávkach / Zamieszanie z zamówieniami / The Mix-Up / Плутанина із замовленнями / 뒤섞인 주문
+Das Restaurant|ist|total voll. / Restaurace|je|úplně plná. / Reštaurácia|je|úplne plná. / Restauracja|jest|zupełnie pełna. / The restaurant|is|completely full. / Ресторан|3зовсім повний. / 식당이|3꽉|2찼어요.
+Mein Stift|schreibt|nicht mehr. / Moje propiska|3už|2nepíše. / Moje pero|3už|2nepíše. / Mój długopis|3już|2nie pisze. / My pen|3no longer|2writes. / Моя ручка|3більше|2не пише. / 제 펜이|3더 이상|2안 나와요.
+Ich|merke|mir|alles. / Já|3si|4všechno|2zapamatuju. / Ja|3si|4všetko|2zapamätám. / Ja|4wszystko|2zapamiętuję. / I|2memorise|4everything. / Я|4все|2запам'ятовую. / 저는|4모두|2기억해요.
+Tisch eins|bekommt|die Pizza. / Stůl jedna|dostane|pizzu. / Stôl jeden|dostane|pizzu. / Stolik pierwszy|dostaje|pizzę. / Table one|gets|the pizza. / Стіл один|отримує|піцу. / 일 번 테이블은|3피자를|2받아요.
+Leider|wollten|sie|Salat. / Bohužel|3oni|2chtěli|4salát. / Bohužiaľ|3oni|2chceli|4šalát. / Niestety|3oni|2chcieli|4sałatkę. / Unfortunately|3they|2wanted|4salad. / На жаль,|3вони|2хотіли|4салат. / 안타깝게도|3그들은|4샐러드를|2원했어요.
+Tisch zwei|wartet|auf die Pizza. / Stůl dva|čeká|na pizzu. / Stôl dva|čaká|na pizzu. / Stolik drugi|czeka|na pizzę. / Table two|is waiting|for the pizza. / Стіл два|чекає|на піцу. / 이 번 테이블은|3피자를|2기다려요.
+Die Gäste|tauschen|ihre Teller. / Hosté|si vymění|talíře. / Hostia|si vymenia|taniere. / Goście|wymieniają się|talerzami. / The guests|swap|their plates. / Гості|міняються|тарілками. / 손님들이|3접시를|2바꿔요.
+Bald|probiert|jeder|alles. / Brzy|3každý|4všechno|2ochutnává. / Čoskoro|3každý|4všetko|2ochutnáva. / Wkrótce|3każdy|4wszystkiego|2próbuje. / Soon|3everyone|2is trying|4everything. / Скоро|3кожен|4все|2куштує. / 곧|3모두|4모든 것을|2맛봐요.
+So viel Trinkgeld|gab|es|noch nie. / Tolik spropitného|3tu|4ještě nikdy|2nebylo. / Toľko prepitného|3tu|4ešte nikdy|2nebolo. / Tyle napiwków|4jeszcze nigdy|2nie było. / 4Never before|2has|3there been|1so much in tips. / Стільки чайових|4ще ніколи|2не було. / 이렇게 많은 팁은|4처음|2+이에요.
+Morgen|nehme|ich|zwei Stifte|mit. / Zítra|3si já|2vezmu|4dvě propisky. / Zajtra|3si ja|2vezmem|4dve perá. / Jutro|3ja|2wezmę|4dwa długopisy. / Tomorrow|3I|2will bring|4two pens. / Завтра|3я|2візьму|4дві ручки. / 내일|3저는|4펜 두 개를|2가져와요.
+## katze
+Eine Katze im Restaurant / Kočka v restauraci / Mačka v reštaurácii / Kot w restauracji / A Cat in the Restaurant / Кішка в ресторані / 식당에 온 고양이
+Die Terrasse|ist|heute|offen. / Terasa|2je|3dnes|4otevřená. / Terasa|2je|3dnes|4otvorená. / Taras|2jest|3dzisiaj|4otwarty. / The terrace|is|4open|3today. / Тераса|3сьогодні|4відкрита. / 테라스가|3오늘|4열려 있어요.
+Eine Katze|setzt|sich|auf einen Stuhl. / Kočka|3si|2sedne|4na židli. / Mačka|3si|2sadne|4na stoličku. / Kot|2siada|4na krześle. / A cat|2sits down|4on a chair. / Кішка|2сідає|4на стілець. / 고양이가|4의자에|2앉아요.
+Sie|schaut|in die Speisekarte. / Ona|se dívá|do jídelního lístku. / Ona|sa pozerá|do jedálneho lístka. / On|patrzy|w menu. / She|looks|at the menu. / Вона|дивиться|в меню. / 고양이가|3메뉴판을|2봐요.
+Die Gäste|machen|viele Fotos. / Hosté|dělají|hodně fotek. / Hostia|robia|veľa fotiek. / Goście|robią|dużo zdjęć. / The guests|take|many photos. / Гості|роблять|багато фото. / 손님들이|3사진을 많이|2찍어요.
+Ich|bringe|ihr|Wasser. / Já|3jí|2přinesu|4vodu. / Ja|3jej|2prinesiem|4vodu. / Ja|2przynoszę|3mu|4wodę. / I|bring|her|water. / Я|2приношу|3їй|4воду. / 저는|3고양이에게|4물을|2가져다줘요.
+Plötzlich|fehlt|ein Fisch|auf Tisch acht. / Najednou|2chybí|3ryba|4na stole osm. / Zrazu|2chýba|3ryba|4na stole osem. / Nagle|2brakuje|3ryby|4na stoliku ósmym. / Suddenly|3a fish|2is missing|4from table eight. / Раптом|2зникає|3риба|4зі столу вісім. / 갑자기|4팔 번 테이블에서|3생선이|2없어져요.
+Die Katze|ist|auch|weg. / Kočka|2je|3taky|4pryč. / Mačka|2je|3tiež|4preč. / Kot|3też|4zniknął. / The cat|2is|4gone|3too. / Кішка|3теж|4зникла. / 고양이|3+도|4사라졌어요.
+Der Gast|lacht|zum Glück. / Host|3se naštěstí|2směje. / Hosť|3sa našťastie|2smeje. / Gość|3na szczęście|2się śmieje. / 3Luckily,|1the guest|2laughs. / Гість,|3на щастя,|2сміється. / 3다행히|1손님이|2웃어요.
+Am nächsten Tag|kommt|sie|mit drei Freunden. / Další den|3ona|2přijde|4se třemi kamarády. / Na druhý deň|3ona|2príde|4s tromi kamarátmi. / Następnego dnia|3on|2przychodzi|4z trzema kolegami. / The next day|3she|2comes|4with three friends. / Наступного дня|3вона|2приходить|4з трьома друзями. / 다음 날|3고양이가|4친구 셋과 함께|2와요.
+Wir|brauchen|eine Karte|für Katzen. / My|potřebujeme|jídelní lístek|pro kočky. / My|potrebujeme|jedálny lístok|pre mačky. / My|potrzebujemy|menu|dla kotów. / We|need|a menu|for cats. / Нам|потрібне|меню|для котів. / 우리는|4고양이용|3메뉴판이|2필요해요.

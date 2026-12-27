@@ -1,25 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Check, Copy, Lightbulb, RotateCcw } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import {
-  STORIES, chunksToWords, getNativeChunks, getStory, getStoryTitle, pairColorClass, storyPath, type Story, type StoryWord,
+  chunksToWords, getNativeChunks, getStoryTitle, loadStories, pairColorClass, storyCanonical, storyPath, storyProfession, wordsToText,
+  type Story, type StoryWord,
 } from "@/data/beginnerStories";
+import type { Profession } from "@/game/vocabularyData";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { currentShareUrl } from "@/lib/utils";
 import { JOBS } from "@/redesign/data";
-import { CornerCheck } from "@/redesign/ui";
+import { loadProfessions } from "@/redesign/selection";
 
 /** Every sentence starts with three stars; each mistake and each hint takes one away. */
 const STARS_PER_SENTENCE = 3;
 const SHAKE_MS = 400;
-
-const jobImage = (id: string) => JOBS.find((j) => j.id === id)?.img;
-const STORY_IMAGES: Record<string, string | undefined> = {
-  "life-in-germany": jobImage("obecné"),
-  shopping: jobImage("pokladní"),
-  cooking: jobImage("gastro"),
-};
 
 const PANEL = "bg-white border-[3px] border-ink rounded-[4px] shadow-[5px_5px_0_#1D1B16] md:shadow-[6px_6px_0_#1D1B16]";
 const BUTTON =
@@ -62,31 +57,34 @@ function ColoredWords({ words }: { words: StoryWord[] }) {
     <>
       {words.map((w, i) => (
         <span key={i} className={pairColorClass(w.pair)}>
-          {w.text}{" "}
+          {i > 0 && !w.glued && " "}
+          {w.text}
         </span>
       ))}
     </>
   );
 }
 
-function StoryTabs({ current }: { current: string }) {
+/** The six stories of the profession: numbers on a phone, numbers with titles on a bigger screen. */
+function StoryTabs({ stories, current }: { stories: Story[]; current: string }) {
   const { t, lang } = useLanguage();
   return (
-    <nav aria-label={t("chooseTopicLabel")} className="grid grid-cols-3 gap-2.5 md:gap-4">
-      {STORIES.map((s) => {
+    <nav aria-label={t("chooseTopicLabel")} className="grid grid-cols-6 md:grid-cols-3 gap-2 md:gap-3">
+      {stories.map((s, i) => {
         const active = s.id === current;
+        const title = getStoryTitle(s, lang);
         return (
           <Link
             key={s.id}
             to={storyPath(s.id)}
             aria-current={active ? "page" : undefined}
-            className={`relative flex items-center gap-3 min-h-12 md:p-0 border-[3px] border-ink rounded-[4px] font-display font-black leading-tight text-[13px] md:text-lg text-ink ${
-              active ? "bg-sel-soft shadow-[5px_5px_0_#1D1B16]" : "bg-white shadow-[3px_3px_0_#1D1B16] hover:-translate-x-px hover:-translate-y-px"
+            aria-label={`${t("storyNumber", { n: i + 1 })}: ${title}`}
+            className={`flex items-center justify-center md:justify-start gap-3 min-h-12 md:px-3 md:py-2 border-[3px] border-ink rounded-[4px] font-display font-black leading-tight text-lg text-ink ${
+              active ? "bg-sel shadow-[4px_4px_0_#1D1B16]" : "bg-white shadow-[2px_2px_0_#1D1B16] hover:-translate-x-px hover:-translate-y-px"
             }`}
           >
-            <img src={STORY_IMAGES[s.id]} alt="" className="hidden md:block w-16 h-20 object-cover object-top border-r-[3px] border-ink bg-meadow" />
-            <span className="flex-1 min-w-0 px-2 py-2 md:pl-0 md:pr-10 text-center md:text-left break-words">{getStoryTitle(s, lang)}</span>
-            {active && <span className="hidden md:block"><CornerCheck size={34} /></span>}
+            <span className="md:flex-none md:w-8 md:h-8 md:flex md:items-center md:justify-center md:bg-num md:border-2 md:border-ink md:rounded-[3px]">{i + 1}</span>
+            <span className="hidden md:block min-w-0 text-base break-words">{title}</span>
           </Link>
         );
       })}
@@ -94,7 +92,7 @@ function StoryTabs({ current }: { current: string }) {
   );
 }
 
-function StoryGame({ story }: { story: Story }) {
+function StoryGame({ story, following, image }: { story: Story; following: Story; image?: string }) {
   const { t, lang } = useLanguage();
   const german = useMemo(() => story.sentences.map((s) => chunksToWords(s.german)), [story]);
   const native = useMemo(() => story.sentences.map((s) => chunksToWords(getNativeChunks(s, lang))), [story, lang]);
@@ -175,7 +173,6 @@ function StoryGame({ story }: { story: Story }) {
   };
 
   if (finished) {
-    const following = STORIES[(STORIES.findIndex((s) => s.id === story.id) + 1) % STORIES.length];
     return (
       <div className="flex flex-col gap-6">
         <div className={`${PANEL} flex flex-col items-center gap-4 px-4 py-6 md:py-8 text-center`}>
@@ -231,10 +228,10 @@ function StoryGame({ story }: { story: Story }) {
       </div>
 
       <div className={`${PANEL} overflow-hidden md:flex md:items-stretch`}>
-        <img src={STORY_IMAGES[story.id]} alt="" width={480} height={640} className="hidden md:block w-[210px] flex-none object-cover border-r-[3px] border-ink bg-meadow" />
+        <img src={image} alt="" width={480} height={640} className="hidden md:block w-[210px] flex-none object-cover border-r-[3px] border-ink bg-meadow" />
         <div className="flex-1 min-w-0 flex flex-col gap-4 md:gap-5 p-4 md:p-7">
           <p className="font-display font-black text-[25px] md:text-[34px] leading-[1.15] text-ink break-words">
-            {solved ? <ColoredWords words={native[index]} /> : native[index].map((w) => w.text).join(" ")}
+            {solved ? <ColoredWords words={native[index]} /> : wordsToText(native[index])}
           </p>
 
           <div
@@ -299,9 +296,26 @@ function StoryGame({ story }: { story: Story }) {
 const StoryExercise = () => {
   const { storyId } = useParams<{ storyId: string }>();
   const { t, lang } = useLanguage();
-  const story = storyId ? getStory(storyId) : STORIES[0];
+  const navigate = useNavigate();
+  const [chosen] = useState(loadProfessions);
+  const profession = storyId ? storyProfession(storyId) : chosen.find((p) => JOBS.some((j) => j.id === p)) ?? "obecné";
+  const [loaded, setLoaded] = useState<{ profession: Profession; stories: Story[] } | null>(null);
 
-  if (!story) {
+  useEffect(() => {
+    if (!profession) return;
+    let current = true;
+    loadStories(profession)
+      .catch((): Story[] => [])
+      .then((stories) => { if (current) setLoaded({ profession, stories }); });
+    return () => { current = false; };
+  }, [profession]);
+
+  const stories = loaded && loaded.profession === profession ? loaded.stories : null;
+  if (profession && !stories) return <div className="min-h-[80vh]" />;
+
+  const index = storyId ? stories?.findIndex((s) => s.id === storyId) ?? -1 : 0;
+  const story = stories?.[index];
+  if (!story || !stories || !profession) {
     return (
       <section className="max-w-[900px] mx-auto px-4 py-16 text-center">
         <p className="mb-4 font-body text-ink-soft">{t("storyNotFound")}</p>
@@ -311,16 +325,35 @@ const StoryExercise = () => {
   }
 
   const title = getStoryTitle(story, lang);
+  // With several (or no) professions chosen on the homepage, the player can switch between them here.
+  const jobs = JOBS.filter((j) => chosen.length === 0 || chosen.includes(j.id) || j.id === profession);
+  const openJob = (id: string) => {
+    const job = JOBS.find((j) => j.id === id);
+    if (job) loadStories(job.id).then(([first]) => navigate(storyPath(first.id)), () => undefined);
+  };
+
   return (
     <>
-      <SEOHead title={`${title} | ${t("beginnerName")} | GermanLlama`} description={t("storyInstructions")} canonical={storyPath(story.id)} />
+      <SEOHead title={`${title} | ${t("beginnerName")} | GermanLlama`} description={t("storyInstructions")} canonical={storyCanonical(story.id)} />
       <section className="max-w-[900px] mx-auto px-4 md:px-6 pt-4 md:pt-8 pb-10 md:pb-16 flex flex-col gap-4 md:gap-6">
-        <StoryTabs current={story.id} />
+        {jobs.length > 1 && (
+          <label className="flex items-center gap-3 font-display font-black text-base md:text-lg text-ink">
+            {t("storyJobLabel")}
+            <select
+              value={profession}
+              onChange={(e) => openJob(e.target.value)}
+              className="flex-1 md:flex-none md:min-w-[260px] min-w-0 min-h-12 px-3 bg-white border-[3px] border-ink rounded-[4px] font-body font-medium text-base text-ink"
+            >
+              {jobs.map((j) => <option key={j.id} value={j.id}>{t(j.labelKey)}</option>)}
+            </select>
+          </label>
+        )}
+        <StoryTabs stories={stories} current={story.id} />
         <div>
           <h1 className="font-display font-black text-[26px] md:text-[42px] leading-tight tracking-[-0.02em] text-ink">{title}</h1>
           <p className="mt-1 md:mt-2 font-body text-[15px] md:text-lg leading-snug text-ink-soft">{t("storyInstructions")}</p>
         </div>
-        <StoryGame key={story.id} story={story} />
+        <StoryGame key={story.id} story={story} following={stories[(index + 1) % stories.length]} image={JOBS.find((j) => j.id === profession)?.img} />
       </section>
     </>
   );

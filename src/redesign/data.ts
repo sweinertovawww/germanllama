@@ -70,6 +70,8 @@ export interface Game {
   style: GameStyle;
   /** Does the game use the profession + level choice? */
   usesChoice: boolean;
+  /** The game follows the chosen professions but not the level. */
+  jobsOnly?: boolean;
   /** Own words for all professions, but the level choice applies. */
   levelOnly?: boolean;
 }
@@ -83,7 +85,7 @@ export const GAMES: Game[] = [
   { key: "scrabble", path: "/scrabble", art: artScrabble, style: "white", usesChoice: true },
   { key: "labyrint", path: "/llama-labyrint", art: artLabyrint, style: "white", usesChoice: true },
   { key: "jump", path: "/llama-jump", art: artJump, style: "white", usesChoice: true },
-  { key: "pribehy", path: "/pribehy", art: artPribehy, style: "white", usesChoice: false },
+  { key: "pribehy", path: "/pribehy", art: artPribehy, style: "white", usesChoice: true, jobsOnly: true },
   { key: "challenge", path: "/challenge", art: artChallenge, style: "dark", usesChoice: true },
 ];
 

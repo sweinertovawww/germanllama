@@ -1,0 +1,72 @@
+## salat
+Wer isst den Salat? / Kdo jí salát? / Kto je šalát? / Kto zjada sałatę? / Who Is Eating the Lettuce? / Хто їсть салат? / 누가 상추를 먹을까요?
+Im Garten|wächst|viel Salat. / Na zahradě|roste|hodně salátu. / V záhrade|rastie|veľa šalátu. / W ogrodzie|rośnie|dużo sałaty. / In the garden|3a lot of lettuce|2grows. / На городі|росте|багато салату. / 정원에|3상추가 많이|2자라요.
+Jeden Morgen|fehlt|ein Salat. / Každé ráno|chybí|jeden salát. / Každé ráno|chýba|jeden šalát. / Każdego ranka|brakuje|jednej sałaty. / Every morning|3one lettuce|2is missing. / Щоранку|бракує|одного салату. / 매일 아침|3상추 하나가|2없어져요.
+Ich|sehe|keine Schnecken. / Já|nevidím|žádné slimáky. / Ja|nevidím|žiadne slimáky. / Ja|nie widzę|żadnych ślimaków. / I|see|no snails. / Я|не бачу|жодних слимаків. / 저는|3달팽이를|2못 봐요.
+Am Abend|warte|ich|im Garten. / Večer|3já|2čekám|4na zahradě. / Večer|3ja|2čakám|4v záhrade. / Wieczorem|3ja|2czekam|4w ogrodzie. / In the evening|3I|2wait|4in the garden. / Увечері|3я|2чекаю|4на городі. / 저녁에|3저는|4정원에서|2기다려요.
+Es|ist|dunkel|und kalt. / 2Je|tma|a zima. / 2Je|tma|a zima. / 2Jest|ciemno|i zimno. / It|is|dark|and cold. / 3Темно|і холодно. / 3어둡고|4추워요.
+Plötzlich|höre|ich|ein Geräusch. / Najednou|3já|2slyším|4nějaký zvuk. / Zrazu|3ja|2počujem|4nejaký zvuk. / Nagle|3ja|2słyszę|4jakiś dźwięk. / Suddenly|3I|2hear|4a noise. / Раптом|3я|2чую|4якийсь звук. / 갑자기|3저는|4소리를|2들어요.
+Ein Kaninchen|sitzt|im Beet. / Králík|2sedí|3na záhonu. / Králik|2sedí|3na záhone. / Królik|siedzi|na grządce. / A rabbit|is sitting|in the bed. / Кролик|сидить|на грядці. / 토끼가|3밭에|2앉아 있어요.
+Es|gehört|dem Nachbarn. / Ten|patří|sousedovi. / Ten|patrí|susedovi. / On|należy|do sąsiada. / It|belongs|to the neighbour. / Він|належить|сусідові. / 토끼는|3이웃의|2것이에요.
+Ich|baue|einen kleinen Zaun. / Já|postavím|malý plot. / Ja|postavím|malý plot. / Ja|buduję|mały płotek. / I|build|a small fence. / Я|будую|маленький паркан. / 저는|3작은 울타리를|2만들어요.
+Das Kaninchen|bekommt|trotzdem|Salat. / Králík|3i tak|2dostane|4salát. / Králik|3aj tak|2dostane|4šalát. / Królik|3i tak|2dostaje|4sałatę. / The rabbit|3still|2gets|4lettuce. / Кролик|3все одно|2отримує|4салат. / 토끼는|3그래도|4상추를|2받아요.
+## baum
+Der falsche Baum / Špatný strom / Nesprávny strom / Złe drzewo / The Wrong Tree / Не те дерево / 엉뚱한 나무
+Herr Busch|möchte|einen Apfelbaum. / Pan Busch|chce|jabloň. / Pán Busch|chce|jabloň. / Pan Busch|chce|jabłoń. / Mr. Busch|wants|an apple tree. / Пан Буш|хоче|яблуню. / 부슈 씨는|3사과나무를|2원해요.
+Wir|graben|ein tiefes Loch. / My|vykopeme|hlubokou díru. / My|vykopeme|hlbokú jamu. / My|kopiemy|głęboki dół. / We|dig|a deep hole. / Ми|копаємо|глибоку яму. / 우리는|3깊은 구멍을|2파요.
+Der Baum|bekommt|viel Wasser. / Strom|dostane|hodně vody. / Strom|dostane|veľa vody. / Drzewo|dostaje|dużo wody. / The tree|gets|a lot of water. / Дерево|отримує|багато води. / 나무에|3물을 많이|2줘요.
+Im Frühling|blüht|er|wunderschön. / Na jaře|3on|4nádherně|2kvete. / Na jar|3on|4nádherne|2kvitne. / Wiosną|3ono|4przepięknie|2kwitnie. / In spring|3it|2blooms|4beautifully. / Навесні|3воно|4чудово|2цвіте. / 봄에|3나무가|4아름답게|2꽃을 피워요.
+Herr Busch|wartet|auf die Äpfel. / Pan Busch|čeká|na jablka. / Pán Busch|čaká|na jablká. / Pan Busch|czeka|na jabłka. / Mr. Busch|waits|for the apples. / Пан Буш|чекає|на яблука. / 부슈 씨는|3사과를|2기다려요.
+Im Sommer|ruft|er|mich|an. / V létě|3on|4mi|2zavolá. / V lete|3on|4mi|2zavolá. / Latem|3on|2dzwoni|4do mnie. / In summer|3he|2calls|4me. / Улітку|3він|2телефонує|4мені. / 여름에|3그가|4저에게|2전화해요.
+Seine Äpfel|sind|rot und klein. / Jeho jablka|jsou|červená a malá. / Jeho jablká|sú|červené a malé. / Jego jabłka|są|czerwone i małe. / His apples|are|red and small. / Його яблука|3червоні й маленькі. / 그의 사과는|3빨갛고|2작아요.
+Es|sind|leider|Kirschen. / To|2jsou|3bohužel|4třešně. / To|2sú|3bohužiaľ|4čerešne. / To|2są|3niestety|4wiśnie. / They|2are|3unfortunately|4cherries. / Це,|3на жаль,|4вишні. / 그것은|3안타깝게도|4체리|2+예요.
+Seine Frau|backt|einen Kirschkuchen. / Jeho žena|upeče|třešňový koláč. / Jeho žena|upečie|čerešňový koláč. / Jego żona|piecze|ciasto z wiśniami. / His wife|bakes|a cherry cake. / Його дружина|пече|вишневий пиріг. / 그의 아내가|3체리 케이크를|2구워요.
+Jetzt|will|er|noch|einen Kirschbaum. / Teď|3on|2chce|4ještě jednu|5třešeň. / Teraz|3on|2chce|4ešte jednu|5čerešňu. / Teraz|3on|2chce|4jeszcze jedną|5wiśnię. / Now|3he|2wants|4another|5cherry tree. / Тепер|3він|2хоче|4ще одну|5вишню. / 이제|3그는|5체리나무를|4하나 더|2원해요.
+## rasen
+Der Rasenmäher und der Igel / Sekačka a ježek / Kosačka a ježko / Kosiarka i jeż / The Lawnmower and the Hedgehog / Газонокосарка і їжак / 잔디 깎는 기계와 고슴도치
+Das Gras|im Park|ist|sehr hoch. / Tráva|v parku|je|moc vysoká. / Tráva|v parku|je|veľmi vysoká. / Trawa|w parku|jest|bardzo wysoka. / The grass|in the park|is|very tall. / Трава|в парку|4дуже висока. / 2공원의|1풀이|4아주|3높아요.
+Ich|starte|den Rasenmäher. / Já|nastartuju|sekačku. / Ja|naštartujem|kosačku. / Ja|uruchamiam|kosiarkę. / I|start|the lawnmower. / Я|заводжу|газонокосарку. / 저는|3잔디 깎는 기계를|2켜요.
+Vor mir|bewegt|sich|etwas. / Přede mnou|3se|4něco|2pohne. / Predo mnou|3sa|4niečo|2pohne. / Przede mną|4coś|3się|2rusza. / In front of me|4something|2moves. / Переді мною|4щось|2рухається. / 제 앞에서|4뭔가가|2움직여요.
+Ich|halte|sofort|an. / Já|3hned|2zastavím. / Ja|3hneď|2zastavím. / Ja|3od razu|2się zatrzymuję. / I|2stop|3immediately. / Я|3одразу|2зупиняюся. / 저는|3바로|2멈춰요.
+Im Gras|schläft|ein kleiner Igel. / V trávě|spí|malý ježek. / V tráve|spí|malý ježko. / W trawie|śpi|mały jeż. / In the grass|3a little hedgehog|2is sleeping. / У траві|спить|маленький їжачок. / 풀 속에|3작은 고슴도치가|2자고 있어요.
+Ich|ziehe|dicke Handschuhe|an. / Já|2si vezmu|3tlusté rukavice. / Ja|2si vezmem|3hrubé rukavice. / Ja|2zakładam|3grube rękawice. / I|put on|thick gloves. / Я|2вдягаю|3товсті рукавиці. / 저는|3두꺼운 장갑을|2껴요.
+Dann|trage|ich|ihn|zum Busch. / Pak|3já|4ho|2odnesu|5ke keři. / Potom|3ja|4ho|2odnesiem|5ku kríku. / Potem|3ja|2zanoszę|4go|5do krzaka. / Then|3I|2carry|4it|5to the bush. / Потім|3я|2несу|4його|5до куща. / 그다음에|3저는|4고슴도치를|5덤불로|2옮겨요.
+Der Igel|gähnt|und schläft weiter. / Ježek|zívne|a spí dál. / Ježko|zívne|a spí ďalej. / Jeż|ziewa|i śpi dalej. / The hedgehog|yawns|and sleeps on. / Їжачок|позіхає|і спить далі. / 고슴도치는|2하품하고|3계속 자요.
+Ein Stück Gras|bleibt|jetzt|hoch. / Kousek trávy|3teď|2zůstane|4vysoký. / Kúsok trávy|3teraz|2zostane|4vysoký. / Kawałek trawy|3teraz|2zostaje|4wysoki. / A patch of grass|3now|2stays|4tall. / Клаптик трави|3тепер|2залишається|4високим. / 풀밭 한쪽은|3이제|4높게|2남아 있어요.
+Auf dem Schild|steht:|Igel schläft! / Na ceduli|stojí:|Ježek spí! / Na tabuľke|stojí:|Ježko spí! / Na tabliczce|jest napis:|Jeż śpi! / The sign|says:|Hedgehog sleeping! / На табличці|написано:|Їжачок спить! / 표지판에|3"고슴도치가 자요!"라고|2써 있어요.
+## gewaechshaus
+Regen im Gewächshaus / Déšť ve skleníku / Dážď v skleníku / Deszcz w szklarni / Rain in the Greenhouse / Дощ у теплиці / 온실에 내리는 비
+Im Gewächshaus|wachsen|Tomaten. / Ve skleníku|rostou|rajčata. / V skleníku|rastú|paradajky. / W szklarni|rosną|pomidory. / In the greenhouse|3tomatoes|2grow. / У теплиці|ростуть|помідори. / 온실에|3토마토가|2자라요.
+Heute|scheint|die Sonne. / Dnes|svítí|slunce. / Dnes|svieti|slnko. / Dzisiaj|świeci|słońce. / Today|3the sun|2is shining. / Сьогодні|світить|сонце. / 오늘은|3해가|2비쳐요.
+Meine Kollegin|kommt|ganz nass|heraus. / Moje kolegyně|2vyjde|3celá mokrá|4ven. / Moja kolegyňa|2vyjde|3celá mokrá|4von. / Moja koleżanka|2wychodzi|3cała mokra. / My colleague|comes|4out|3completely wet. / Моя колега|2виходить|3вся мокра. / 제 동료가|3흠뻑 젖어서|2나와요.
+Im Gewächshaus|regnet|es! / Ve skleníku|2prší! / V skleníku|2prší! / W szklarni|2pada! / 3It|2is raining|1in the greenhouse! / У теплиці|2йде дощ! / 온실에|3비가|2와요!
+Ein Rohr|unter dem Dach|ist|offen. / Trubka|pod střechou|je|otevřená. / Rúrka|pod strechou|je|otvorená. / Rura|pod dachem|jest|otwarta. / A pipe|under the roof|is|open. / Труба|під дахом|4відкрита. / 2지붕 밑의|1관이|4열려 있어요.
+Ich|hole|die lange Leiter. / Já|přinesu|dlouhý žebřík. / Ja|prinesiem|dlhý rebrík. / Ja|przynoszę|długą drabinę. / I|get|the long ladder. / Я|приношу|довгу драбину. / 저는|3긴 사다리를|2가져와요.
+Das Wasser|läuft|in meine Schuhe. / Voda|teče|do mých bot. / Voda|tečie|do mojich topánok. / Woda|leci|do moich butów. / The water|runs|into my shoes. / Вода|тече|в мої черевики. / 물이|3제 신발로|2흘러들어요.
+Endlich|ist|das Rohr|dicht. / Konečně|3trubka|4těsní. / Konečne|3rúrka|4tesní. / Wreszcie|3rura|2jest|4szczelna. / Finally|3the pipe|2is|4sealed. / Нарешті|3труба|4не протікає. / 드디어|3관이|4막혔어요.
+Wir|sitzen|nass|in der Sonne. / My|2sedíme|3mokří|4na slunci. / My|2sedíme|3mokrí|4na slnku. / My|2siedzimy|3mokrzy|4na słońcu. / We|sit|wet|in the sun. / Ми|2сидимо|3мокрі|4на сонці. / 우리는|3젖은 채|4햇볕에|2앉아 있어요.
+Die Tomaten|sind|sehr zufrieden. / Rajčata|jsou|moc spokojená. / Paradajky|sú|veľmi spokojné. / Pomidory|są|bardzo zadowolone. / The tomatoes|are|very pleased. / Помідори|3дуже задоволені. / 토마토들은|3아주|2만족해요.
+## kuerbis
+Der riesige Kürbis / Obří dýně / Obria tekvica / Olbrzymia dynia / The Giant Pumpkin / Величезний гарбуз / 거대한 호박
+Mein Kürbis|wächst|jeden Tag. / Moje dýně|roste|každý den. / Moja tekvica|rastie|každý deň. / Moja dynia|rośnie|każdego dnia. / My pumpkin|grows|every day. / Мій гарбуз|росте|щодня. / 제 호박은|3매일|2자라요.
+Er|trinkt|zwanzig Liter Wasser. / Ta|vypije|dvacet litrů vody. / Tá|vypije|dvadsať litrov vody. / Ona|wypija|dwadzieścia litrów wody. / It|drinks|twenty litres of water. / Він|п'є|двадцять літрів води. / 호박은|3물 이십 리터를|2마셔요.
+Im Dorf|gibt|es|einen Wettbewerb. / Ve vesnici|2je|4soutěž. / V dedine|2je|4súťaž. / We wsi|2jest|4konkurs. / In the village|3there|2is|4a competition. / У селі|2є|4конкурс. / 마을에|4대회가|2있어요.
+Der schwerste Kürbis|gewinnt. / Nejtěžší dýně|vyhraje. / Najťažšia tekvica|vyhrá. / Najcięższa dynia|wygrywa. / The heaviest pumpkin|wins. / Найважчий гарбуз|перемагає. / 가장 무거운 호박이|이겨요.
+Vier Männer|heben|ihn|auf den Wagen. / Čtyři muži|3ji|2zvednou|4na vůz. / Štyria muži|3ju|2zdvihnú|4na voz. / Czterech mężczyzn|2podnosi|3ją|4na wóz. / Four men|lift|it|onto the cart. / Четверо чоловіків|2піднімають|3його|4на віз. / 남자 네 명이|3호박을|4수레에|2올려요.
+Der Wagen|bricht|in der Mitte. / Vůz|se zlomí|uprostřed. / Voz|sa zlomí|v strede. / Wóz|łamie się|w środku. / The cart|breaks|in the middle. / Віз|ламається|посередині. / 수레가|3가운데서|2부러져요.
+Der Kürbis|rollt|den Berg|hinunter. / Dýně|2se kutálí|3z kopce|4dolů. / Tekvica|2sa kotúľa|3z kopca|4dolu. / Dynia|2toczy się|4w dół|3zbocza. / The pumpkin|rolls|4down|3the hill. / Гарбуз|2котиться|3з гори|4вниз. / 호박이|3언덕|4아래로|2굴러가요.
+Er|stoppt|direkt|vor der Waage. / Ta|2se zastaví|3přímo|4před váhou. / Tá|2sa zastaví|3priamo|4pred váhou. / Ona|2zatrzymuje się|3tuż|4przed wagą. / It|stops|right|in front of the scales. / Він|2зупиняється|3просто|4перед вагами. / 호박은|4저울|3바로 앞에|2멈춰요.
+Wir|gewinnen|den ersten Preis! / My|vyhrajeme|první cenu! / My|vyhráme|prvú cenu! / My|wygrywamy|pierwszą nagrodę! / We|win|first prize! / Ми|виграємо|перший приз! / 우리는|3일등상을|2받아요!
+Danach|essen|alle|Kürbissuppe. / Potom|3všichni|2jedí|4dýňovou polévku. / Potom|3všetci|2jedia|4tekvicovú polievku. / Potem|3wszyscy|2jedzą|4zupę z dyni. / Afterwards|3everyone|2eats|4pumpkin soup. / Потім|3всі|2їдять|4гарбузовий суп. / 그 후에|3모두|4호박 수프를|2먹어요.
+## rosen
+Rosen für Frau Engel / Růže pro paní Engelovou / Ruže pre pani Engelovú / Róże dla pani Engel / Roses for Ms. Engel / Троянди для пані Енгель / 엥겔 씨를 위한 장미
+Frau Engel|liebt|rote Rosen. / Paní Engelová|miluje|červené růže. / Pani Engelová|miluje|červené ruže. / Pani Engel|kocha|czerwone róże. / Ms. Engel|loves|red roses. / Пані Енгель|любить|червоні троянди. / 엥겔 씨는|3빨간 장미를|2사랑해요.
+Ihr Garten|ist|aber|leer. / Její zahrada|2je|3ale|4prázdná. / Jej záhrada|2je|3ale|4prázdna. / Jej ogród|3jednak|2jest|4pusty. / 3But|1her garden|2is|4empty. / 3Але|1її сад|4порожній. / 3하지만|1그녀의 정원은|4비어 있어요.
+Ein Mann|bestellt|zehn Rosen. / Jeden muž|objedná|deset růží. / Jeden muž|objedná|desať ruží. / Pewien mężczyzna|zamawia|dziesięć róż. / A man|orders|ten roses. / Один чоловік|замовляє|десять троянд. / 한 남자가|3장미 열 그루를|2주문해요.
+Er|sagt|seinen Namen|nicht. / On|4ne|2řekne|3svoje jméno. / On|4ne|2povie|3svoje meno. / On|4nie|2podaje|3swojego nazwiska. / He|4does not|2say|3his name. / Він|4не|2називає|3свого імені. / 그는|3이름을|4안|2말해요.
+Ich|pflanze|die Rosen|am Montag. / Já|zasadím|růže|v pondělí. / Ja|zasadím|ruže|v pondelok. / Ja|sadzę|róże|w poniedziałek. / I|plant|the roses|on Monday. / Я|саджу|троянди|в понеділок. / 저는|4월요일에|3장미를|2심어요.
+Frau Engel|fragt|mich|jeden Tag. / Paní Engelová|3se mě|2ptá|4každý den. / Pani Engelová|3sa ma|2pýta|4každý deň. / Pani Engel|2pyta|3mnie|4codziennie. / Ms. Engel|asks|me|every day. / Пані Енгель|2питає|3мене|4щодня. / 엥겔 씨가|3저에게|4매일|2물어봐요.
+Ich|darf|nichts|sagen. / Já|3nic|2nesmím|4říct. / Ja|3nič|2nesmiem|4povedať. / Ja|3nic|2nie mogę|4powiedzieć. / I|2may|4say|3nothing. / Мені|3нічого|2не можна|4казати. / 저는|3아무것도|4말하면|2안 돼요.
+Der Nachbar|wird|rot|am Zaun. / Soused|4u plotu|2zčervená. / Sused|4pri plote|2sčervenie. / Sąsiad|4przy płocie|2robi się|3czerwony. / The neighbour|turns|red|at the fence. / Сусід|4біля паркану|2червоніє. / 이웃이|4울타리에서|3얼굴이 빨개|2+져요.
+Frau Engel|lädt|ihn|zum Kaffee|ein. / Paní Engelová|3ho|2pozve|4na kávu. / Pani Engelová|3ho|2pozve|4na kávu. / Pani Engel|2zaprasza|3go|4na kawę. / Ms. Engel|invites|him|for coffee. / Пані Енгель|2запрошує|3його|4на каву. / 엥겔 씨가|3그를|4커피에|2초대해요.
+Im Sommer|heiraten|die beiden. / V létě|3se ti dva|2vezmou. / V lete|3sa tí dvaja|2zosobášia. / Latem|3oboje|2biorą ślub. / In summer|3the two of them|2get married. / Улітку|3вони обоє|2одружуються. / 여름에|3두 사람은|2결혼해요.
