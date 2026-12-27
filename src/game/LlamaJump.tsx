@@ -5,20 +5,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { drawStar, drawSombrero, type Star, type Sombrero } from "@/game/collectibles";
 import {
-  QUESTIONS,
-  FILL_QUESTIONS,
-  filterByLevel,
   isTranslationCorrect,
   getGermanWordFromText,
   getTranslation,
   type Question,
   type FillQuestion,
 } from "@/game/vocabularyData";
+import { articlePool, createDeck, fillPool } from "@/game/jumpVocabulary";
 
-// A1-only pools — collecting a star quizzes the article (der/die/das) for a
-// word, collecting a sombrero quizzes filling in a short A1 phrase/sentence.
-const ARTICLE_POOL = filterByLevel(QUESTIONS, "A1");
-const FILL_POOL = filterByLevel(FILL_QUESTIONS, "A1");
+// Collecting a star quizzes the article (der/die/das) for a word, collecting a
+// sombrero quizzes filling in a sentence. Both follow the homepage choice.
 
 const ARTICLE_POINTS = 3;
 const FILL_POINTS = 4;
@@ -308,6 +304,8 @@ const SPARKLE_POSITIONS = [
 
 const LlamaJump = () => {
   const { t, lang } = useLanguage();
+  const [drawArticle] = useState(() => createDeck(articlePool()));
+  const [drawFill] = useState(() => createDeck(fillPool()));
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -375,20 +373,20 @@ const LlamaJump = () => {
   // while gameState === "playing") and opens a quiz overlay instead of
   // awarding points directly — points only come from answering correctly.
   const triggerArticleQuiz = useCallback(() => {
-    setCurrentQuestion(ARTICLE_POOL[Math.floor(Math.random() * ARTICLE_POOL.length)]);
+    setCurrentQuestion(drawArticle());
     setArticleResult(null);
     setQuizType("article");
     setGameState("quiz");
-  }, []);
+  }, [drawArticle]);
 
   const triggerFillQuiz = useCallback(() => {
-    setCurrentFillQuestion(FILL_POOL[Math.floor(Math.random() * FILL_POOL.length)]);
+    setCurrentFillQuestion(drawFill());
     setFillInput("");
     setFillResult(null);
     setQuizType("fill");
     setGameState("quiz");
     setTimeout(() => fillInputRef.current?.focus(), 100);
-  }, []);
+  }, [drawFill]);
 
   const resumeGame = useCallback(() => {
     setQuizType(null);
