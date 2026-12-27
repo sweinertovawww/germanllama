@@ -18,6 +18,11 @@ const CANVAS_SIZE = COLS * CELL;
 
 const GAME_SECONDS = 90;
 const GAME_FRAMES = GAME_SECONDS * 60;
+// The game advances in fixed 1/60 s steps of real time, so 90 seconds last 90 seconds
+// on every display (requestAnimationFrame fires twice as often on a 120 Hz screen).
+const STEP_MS = 1000 / 60;
+/** Longest gap caught up at once — after switching away from the tab the game just continues. */
+const MAX_CATCH_UP_MS = 100;
 const STAR_POINTS = 5;
 const WRONG_PENALTY = 3;
 const STARS_ACTIVE = 3;
@@ -41,6 +46,16 @@ const WOLF_START_MAX_DIST = 20;
 // this much farther than the nearest star, so reaching that star — and opening the first
 // escape route — never depends on luck.
 const WOLF_SAFETY_MARGIN = 3;
+// Once per game a clock shows up at a random moment of the countdown. Picking it up stops
+// the wolf; left alone, it disappears for good. All times are game time (paused in questions).
+const CLOCK_EARLIEST_FRAMES = 10 * 60;
+const CLOCK_LATEST_FRAMES = 60 * 60;
+const CLOCK_VISIBLE_FRAMES = 10 * 60;
+const CLOCK_BLINK_FRAMES = 3 * 60;
+const WOLF_FREEZE_FRAMES = 5 * 60;
+/** Path steps from the llama — not handed over for free, but reachable within its 10 seconds. */
+const CLOCK_MIN_DIST = 4;
+const CLOCK_MAX_DIST = 12;
 
 type Dir = "N" | "S" | "E" | "W";
 const DIR_DELTA: Record<Dir, [number, number]> = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
@@ -250,6 +265,80 @@ function pickStarCell(maze: Cell[][], from: { col: number; row: number }, avoid:
   return shuffle(pool)[0] ?? { col: from.col, row: from.row };
 }
 
+/** A free cell for the clock, preferably one the llama can get to before the wolf. */
+function pickClockCell(state: GameState): { col: number; row: number } {
+  const fromLlama = bfsDistances(state.maze, state.pos);
+  const fromWolf = bfsDistances(state.maze, state.wolf);
+  const free: { col: number; row: number; d: number; safe: boolean }[] = [];
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const d = fromLlama[row][col];
+      if (d < 1 || fromWolf[row][col] < 1) continue;
+      if (row === 0 && col >= COLS - 3) continue; // hidden under the exit button
+      if (state.stars.some((s) => s.col === col && s.row === row)) continue;
+      free.push({ col, row, d, safe: d < fromWolf[row][col] });
+    }
+  }
+  const inRange = free.filter((c) => c.d >= CLOCK_MIN_DIST && c.d <= CLOCK_MAX_DIST);
+  const safe = inRange.filter((c) => c.safe);
+  const pool = safe.length > 0 ? safe : inRange.length > 0 ? inRange : free;
+  const { col, row } = shuffle(pool)[0];
+  return { col, row };
+}
+
+/** Alarm clock in the maze; blinks during its last seconds. */
+function drawClock(ctx: CanvasRenderingContext2D, cx: number, cy: number, frame: number, framesLeft: number) {
+  if (framesLeft < CLOCK_BLINK_FRAMES && Math.floor(framesLeft / 12) % 2 === 0) return;
+  const pulse = 1 + Math.sin(frame * 0.12) * 0.08;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(pulse, pulse);
+  ctx.strokeStyle = "#1D1B16";
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.fillStyle = "#15846E";
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    ctx.arc(side * 8, -10, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(side * 7, 9);
+    ctx.lineTo(side * 10, 14);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, 12, 0, Math.PI * 2);
+  ctx.fillStyle = "#1DAF92";
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(0, -6);
+  ctx.lineTo(0, 0);
+  ctx.lineTo(4, 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Icy ring around the stopped wolf, shrinking as the pause runs out. */
+function drawWolfFreeze(ctx: CanvasRenderingContext2D, cx: number, cy: number, framesLeft: number) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, CELL / 2 - 4, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(29, 175, 146, 0.25)";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, CELL / 2 - 4, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * framesLeft) / WOLF_FREEZE_FRAMES);
+  ctx.strokeStyle = "#15846E";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+}
+
 const FACING_ANGLE: Record<Dir, number> = { E: 0, S: Math.PI / 2, W: Math.PI, N: -Math.PI / 2 };
 
 // The llama's bounding box in LlamaJump's own drawLlama (x+4..x+38, y-28..y+40) — used
@@ -442,6 +531,11 @@ interface GameState {
   wolf: { col: number; row: number };
   wolfFacing: Dir;
   wolfMoveFrames: number;
+  /** While above 0 the wolf stands still (the llama picked up the clock). */
+  wolfFreezeFrames: number;
+  /** The countdown value at which this game's only clock appears; null once it has. */
+  clockAtFrames: number | null;
+  clock: { col: number; row: number; framesLeft: number } | null;
   newPathFlash: { col: number; row: number; dir: Dir; framesLeft: number; kind: "correct" | "wrong" } | null;
   scorePopup: { col: number; row: number; text: string; kind: "correct" | "wrong"; framesLeft: number } | null;
   // The wolf doesn't move at all until the first star is reached — a hard guarantee (not just a
@@ -475,6 +569,10 @@ function makeInitialGameState(): GameState {
     wolf: start,
     wolfFacing: "W",
     wolfMoveFrames: WOLF_STEP_FRAMES,
+    wolfFreezeFrames: 0,
+    clockAtFrames:
+      GAME_FRAMES - CLOCK_EARLIEST_FRAMES - Math.floor(Math.random() * (CLOCK_LATEST_FRAMES - CLOCK_EARLIEST_FRAMES + 1)),
+    clock: null,
   };
 }
 
@@ -506,7 +604,7 @@ const LlamaLabyrinth = () => {
   const [scale, setScale] = useState(1);
 
   const [gameState, setGameState] = useState<"idle" | "playing" | "quiz" | "over">("idle");
-  const [outcome, setOutcome] = useState<"timeup" | "caught" | null>(null);
+  const [outcome, setOutcome] = useState<"won" | "caught" | null>(null);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_SECONDS);
   const [highScore, setHighScore] = useState(() => parseInt(localStorage.getItem("llama-labyrinth-highscore") || "0"));
@@ -517,13 +615,14 @@ const LlamaLabyrinth = () => {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
   const [pathOpened, setPathOpened] = useState(false);
+  const [freezeLeft, setFreezeLeft] = useState(0); // seconds the wolf still stands still
   const [scoreFlash, setScoreFlash] = useState<"up" | "down" | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const g = useRef<GameState>(makeInitialGameState());
 
   const spawnStar = useCallback((state: GameState) => {
-    const cell = pickStarCell(state.maze, state.pos, state.stars);
+    const cell = pickStarCell(state.maze, state.pos, state.clock ? [...state.stars, state.clock] : state.stars);
     state.stars.push({ col: cell.col, row: cell.row });
   }, []);
 
@@ -534,6 +633,7 @@ const LlamaLabyrinth = () => {
     g.current = state;
     setScore(0);
     setTimeLeft(GAME_SECONDS);
+    setFreezeLeft(0);
     setResult(null);
     setPathOpened(false);
     setScoreFlash(null);
@@ -541,7 +641,7 @@ const LlamaLabyrinth = () => {
     setGameState("playing");
   }, [spawnStar]);
 
-  const endGame = useCallback((reason: "timeup" | "caught") => {
+  const endGame = useCallback((reason: "won" | "caught") => {
     const finalScore = g.current.score;
     if (finalScore > parseInt(localStorage.getItem("llama-labyrinth-highscore") || "0")) {
       localStorage.setItem("llama-labyrinth-highscore", String(finalScore));
@@ -635,14 +735,21 @@ const LlamaLabyrinth = () => {
     [lang]
   );
 
-  const onArrive = useCallback(() => {
+  /** Returns true when arriving here stops the roaming (caught, or a star's question opens). */
+  const onArrive = useCallback((): boolean => {
     const state = g.current;
     if (state.wolf.col === state.pos.col && state.wolf.row === state.pos.row) {
       caughtByWolf();
-      return;
+      return true;
+    }
+    if (state.clock && state.clock.col === state.pos.col && state.clock.row === state.pos.row) {
+      state.clock = null;
+      state.wolfFreezeFrames = WOLF_FREEZE_FRAMES;
+      setFreezeLeft(WOLF_FREEZE_FRAMES / 60);
     }
     const star = state.stars.find((s) => s.col === state.pos.col && s.row === state.pos.row);
     if (star) triggerQuiz(star);
+    return star !== undefined;
   }, [triggerQuiz, caughtByWolf]);
 
   const tryMove = useCallback(
@@ -717,30 +824,44 @@ const LlamaLabyrinth = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animId: number;
-    const loop = () => {
-      const state = g.current;
+    /** One 1/60 s step of the game. Returns false once the roaming has stopped. */
+    const step = (state: GameState): boolean => {
       state.frameCount++;
-      state.remainingFrames -= 1;
 
-      if (state.remainingFrames <= 0) {
-        endGame("timeup");
-        return;
+      // The countdown starts together with the wolf, at the first star — otherwise standing
+      // still from the start would be enough to survive.
+      if (!state.firstStarPending) {
+        state.remainingFrames -= 1;
+        if (state.remainingFrames <= 0) {
+          endGame("won");
+          return false;
+        }
+        if (state.remainingFrames % 15 === 0) setTimeLeft(Math.ceil(state.remainingFrames / 60));
+
+        if (state.clock) {
+          state.clock.framesLeft -= 1;
+          if (state.clock.framesLeft <= 0) state.clock = null;
+        } else if (state.clockAtFrames !== null && state.remainingFrames <= state.clockAtFrames) {
+          state.clockAtFrames = null;
+          state.clock = { ...pickClockCell(state), framesLeft: CLOCK_VISIBLE_FRAMES };
+        }
       }
-      if (state.frameCount % 15 === 0) setTimeLeft(Math.max(0, Math.ceil(state.remainingFrames / 60)));
 
       if (state.tweening) {
         state.tweenProgress += 1 / MOVE_FRAMES;
         if (state.tweenProgress >= 1) {
           state.tweenProgress = 1;
           state.tweening = false;
-          onArrive();
+          if (onArrive()) return false;
         }
       }
 
       // The wolf creeps one cell closer, on its own slower cadence, always re-pathing toward
       // wherever the llama currently is — but not at all until the first star is reached.
-      if (!state.firstStarPending) {
+      if (state.wolfFreezeFrames > 0) {
+        state.wolfFreezeFrames -= 1;
+        if (state.wolfFreezeFrames % 60 === 0) setFreezeLeft(state.wolfFreezeFrames / 60);
+      } else if (!state.firstStarPending) {
         state.wolfMoveFrames -= 1;
         if (state.wolfMoveFrames <= 0) {
           state.wolfMoveFrames = WOLF_STEP_FRAMES;
@@ -752,7 +873,7 @@ const LlamaLabyrinth = () => {
           }
           if (state.wolf.col === state.pos.col && state.wolf.row === state.pos.row) {
             caughtByWolf();
-            return;
+            return false;
           }
         }
       }
@@ -765,10 +886,31 @@ const LlamaLabyrinth = () => {
         state.scorePopup.framesLeft -= 1;
         if (state.scorePopup.framesLeft <= 0) state.scorePopup = null;
       }
+      return true;
+    };
+
+    let animId: number;
+    let lastTime: number | null = null;
+    let pendingMs = 0;
+    const loop = (now: number) => {
+      const state = g.current;
+      if (lastTime !== null) pendingMs += Math.min(now - lastTime, MAX_CATCH_UP_MS);
+      lastTime = now;
+      let running = true;
+      while (running && pendingMs >= STEP_MS) {
+        pendingMs -= STEP_MS;
+        running = step(state);
+      }
 
       drawMaze(ctx, state.maze);
       if (state.newPathFlash) drawNewPathGlow(ctx, state.newPathFlash);
       for (const star of state.stars) drawStar(ctx, star.col * CELL + CELL / 2, star.row * CELL + CELL / 2, state.frameCount);
+      if (state.clock) {
+        drawClock(ctx, state.clock.col * CELL + CELL / 2, state.clock.row * CELL + CELL / 2, state.frameCount, state.clock.framesLeft);
+      }
+      if (state.wolfFreezeFrames > 0) {
+        drawWolfFreeze(ctx, state.wolf.col * CELL + CELL / 2, state.wolf.row * CELL + CELL / 2, state.wolfFreezeFrames);
+      }
       drawWolfSprite(ctx, state.wolf.col * CELL + CELL / 2, state.wolf.row * CELL + CELL / 2, state.wolfFacing, state.frameCount);
 
       const fx = state.animFrom.col + (state.pos.col - state.animFrom.col) * state.tweenProgress;
@@ -776,7 +918,7 @@ const LlamaLabyrinth = () => {
       drawLlamaSprite(ctx, fx * CELL + CELL / 2, fy * CELL + CELL / 2, state.facing, state.frameCount);
       if (state.scorePopup) drawScorePopup(ctx, state.scorePopup);
 
-      animId = requestAnimationFrame(loop);
+      if (running) animId = requestAnimationFrame(loop);
     };
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
@@ -795,6 +937,9 @@ const LlamaLabyrinth = () => {
               {score}
             </span>
           </span>
+          {freezeLeft > 0 && (
+            <span className="font-game text-[10px] sm:text-xs text-primary">{t("labyrinthWolfStopped", { s: freezeLeft })}</span>
+          )}
           <span className="font-game text-[10px] sm:text-xs text-muted-foreground">{t("challengeTimeLeft", { s: timeLeft })}</span>
         </div>
       )}
@@ -816,6 +961,7 @@ const LlamaLabyrinth = () => {
           <div className="absolute inset-0 flex items-center justify-center bg-foreground/40 backdrop-blur-[2px]">
             <div className="bg-card/95 rounded-2xl p-6 shadow-2xl border-2 border-primary flex flex-col items-center gap-4 max-w-[85%]">
               <p className="font-game text-sm text-foreground text-center">🦙 {r.games.labyrint.name}</p>
+              <p className="font-body text-xs sm:text-sm text-foreground text-center">{t("labyrinthGoal")}</p>
               {highScore > 0 && (
                 <p className="font-body text-[10px] text-muted-foreground">
                   {t("bestLabel")}: {highScore}
@@ -900,12 +1046,12 @@ const LlamaLabyrinth = () => {
               {outcome === "caught" ? (
                 <>
                   <p className="font-game text-sm sm:text-lg text-destructive">{t("labyrinthCaughtTitle")}</p>
-                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthCaughtText")}</p>
+                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthCaughtText", { s: timeLeft })}</p>
                 </>
               ) : (
                 <>
-                  <p className="font-game text-sm sm:text-lg text-primary">{t("labyrinthTimeUpTitle")}</p>
-                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthTimeUpText", { score })}</p>
+                  <p className="font-game text-sm sm:text-lg text-leaf">{t("labyrinthWonTitle")}</p>
+                  <p className="font-body text-xs sm:text-sm text-foreground">{t("labyrinthWonText", { score })}</p>
                 </>
               )}
               <p className="font-game text-xs text-muted-foreground">
@@ -920,7 +1066,7 @@ const LlamaLabyrinth = () => {
                   boxShadow: "0 4px 20px hsla(168, 72%, 40%, 0.4), 0 0 30px hsla(168, 72%, 40%, 0.2)",
                 }}
               >
-                {t("tryAgainBtn")}
+                {outcome === "won" ? `🦙 ${t("playAgain")}` : t("tryAgainBtn")}
               </button>
             </div>
           </div>

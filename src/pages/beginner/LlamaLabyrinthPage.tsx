@@ -1,7 +1,7 @@
 import { useRedesignStrings } from "@/redesign/strings";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Move, Star, Timer, SkullIcon } from "lucide-react";
+import { AlarmClock, ArrowLeft, Move, Star, Timer, SkullIcon } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LlamaLabyrinth from "@/game/LlamaLabyrinth";
@@ -63,6 +63,11 @@ const LlamaLabyrinthPage = () => {
                 icon={<SkullIcon className="w-5 h-5 sm:w-6 sm:h-6 text-destructive" />}
                 title={t("ruleLabyrinthWolfTitle")}
                 text={t("ruleLabyrinthWolfText")}
+              />
+              <RuleItem
+                icon={<AlarmClock className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />}
+                title={t("ruleLabyrinthClockTitle")}
+                text={t("ruleLabyrinthClockText")}
               />
             </div>
           </div>
