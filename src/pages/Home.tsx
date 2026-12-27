@@ -312,9 +312,10 @@ const Home = () => {
               <span className={chip(!!game)}><strong>2.</strong> {game ? r.games[game].name : r.noGame}</span>
               <span className={chip(levelNames.length > 0)}><strong>3.</strong> {levelNames.length ? levelNames.join(" + ") : r.noLevel}</span>
             </span>
-            <span className="text-sm text-ink-soft">{ready ? r.ready : fill(r.stillPick, { list: missing.join(", ") })}</span>
+            {!isMobile && <span className="text-sm text-ink-soft">{ready ? r.ready : fill(r.stillPick, { list: missing.join(", ") })}</span>}
           </div>
-          {playButton(true)}
+          {/* On a phone the button is in the bar at the bottom of the screen */}
+          {!isMobile && playButton(true)}
         </div>
       </section>
 
