@@ -4,6 +4,10 @@
     { "source": "/start-from-beginning/sentence-structure/(.*)/llama-jump", "destination": "/llama-jump", "permanent": true },
     { "source": "/start-from-beginning/sentence-structure/life-in-germany", "destination": "/pribehy", "permanent": true },
     { "source": "/start-from-beginning/sentence-structure", "destination": "/pribehy", "permanent": true },
+    { "source": "/pribehy/shopping", "destination": "/pribehy/pokladni-zettel", "permanent": true },
+    { "source": "/start-from-beginning/sentence-structure/shopping", "destination": "/pribehy/pokladni-zettel", "permanent": true },
+    { "source": "/pribehy/cooking", "destination": "/pribehy/gastro-zwiebeln", "permanent": true },
+    { "source": "/start-from-beginning/sentence-structure/cooking", "destination": "/pribehy/gastro-zwiebeln", "permanent": true },
     { "source": "/start-from-beginning/sentence-structure/:storyId", "destination": "/pribehy/:storyId", "permanent": true },
     { "source": "/start-from-beginning", "destination": "/", "permanent": true }
   ],

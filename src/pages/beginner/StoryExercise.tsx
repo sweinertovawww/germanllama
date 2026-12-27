@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Check, Copy, Lightbulb, RotateCcw } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import {
-  chunksToWords, getNativeChunks, getStoryTitle, loadStories, pairColorClass, storyCanonical, storyPath, storyProfession, wordsToText,
+  MOVED_STORIES, chunksToWords, getNativeChunks, getStoryTitle, loadStories, pairColorClass, storyCanonical, storyPath, storyProfession, wordsToText,
   type Story, type StoryWord,
 } from "@/data/beginnerStories";
 import type { Profession } from "@/game/vocabularyData";
@@ -297,6 +297,7 @@ const StoryExercise = () => {
   const { storyId } = useParams<{ storyId: string }>();
   const { t, lang } = useLanguage();
   const navigate = useNavigate();
+  const { search } = useLocation();
   const [chosen] = useState(loadProfessions);
   const profession = storyId ? storyProfession(storyId) : chosen.find((p) => JOBS.some((j) => j.id === p)) ?? "obecné";
   const [loaded, setLoaded] = useState<{ profession: Profession; stories: Story[] } | null>(null);
@@ -309,6 +310,9 @@ const StoryExercise = () => {
       .then((stories) => { if (current) setLoaded({ profession, stories }); });
     return () => { current = false; };
   }, [profession]);
+
+  const moved = storyId ? MOVED_STORIES[storyId] : undefined;
+  if (moved) return <Navigate to={storyPath(moved) + search} replace />;
 
   const stories = loaded && loaded.profession === profession ? loaded.stories : null;
   if (profession && !stories) return <div className="min-h-[80vh]" />;

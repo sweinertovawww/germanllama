@@ -1,15 +1,15 @@
-## cooking
-Kochen / Vaření / Varenie / Gotowanie / Cooking / Кулінарія / 요리
-Ich|koche gern. / Já|rád vařím. / Ja|rád varím. / Ja|lubię gotować. / I|like cooking. / Я|люблю готувати. / 저는|요리하는 걸 좋아해요.
-Ich|mache|heute|Suppe. / Já|dělám|dnes|polévku. / Ja|robím|dnes|polievku. / Ja|robię|dziś|zupę. / I|make|4soup|3today. / Я|роблю|сьогодні|суп. / 저는|3오늘|4수프를|2만들어요.
-Ich|brauche|Zwiebeln und Karotten. / Já|potřebuju|cibuli a mrkev. / Ja|potrebujem|cibuľu a mrkvu. / Ja|potrzebuję|cebuli i marchewki. / I|need|onions and carrots. / Я|потребую|цибулю і моркву. / 저는|3양파랑 당근이|2필요해요.
-Das Essen|riecht|gut. / Jídlo|voní|dobře. / Jedlo|vonia|dobre. / Jedzenie|pachnie|dobrze. / The food|smells|good. / Їжа|пахне|добре. / 음식이|3좋은 냄새가|2나요.
-Ich|schneide|das Gemüse. / Já|krájím|zeleninu. / Ja|krájam|zeleninu. / Ja|kroję|warzywa. / I|cut|the vegetables. / Я|ріжу|овочі. / 저는|3채소를|2썰어요.
-Der Reis|kocht|zwanzig Minuten. / Rýže|se vaří|dvacet minut. / Ryža|sa varí|dvadsať minút. / Ryż|gotuje się|dwadzieścia minut. / The rice|cooks|for twenty minutes. / Рис|вариться|двадцять хвилин. / 밥은|3이십 분 동안|2끓여요.
-Ich|würze|das Essen|mit Salz. / Já|kořením|jídlo|solí. / Ja|korením|jedlo|soľou. / Ja|przyprawiam|jedzenie|solą. / I|season|the food|with salt. / Я|приправляю|їжу|сіллю. / 저는|3음식을|4소금으로|2간을 해요.
-Das Rezept|ist|einfach. / Recept|je|jednoduchý. / Recept|je|jednoduchý. / Przepis|jest|prosty. / The recipe|is|simple. / Рецепт|3простий. / 레시피는|간단해요.
-Am Abend|essen wir|zusammen. / Večer|jíme|spolu. / Večer|jeme|spolu. / Wieczorem|jemy|razem. / In the evening|we eat|together. / Ввечері|ми їмо|разом. / 저녁에|3우리는 함께|2먹어요.
-Das Essen|schmeckt|sehr gut. / Jídlo|chutná|velmi dobře. / Jedlo|chutí|veľmi dobre. / Jedzenie|smakuje|bardzo dobrze. / The food|tastes|very good. / Їжа|3дуже смачна. / 음식이|3아주|2맛있어요.
+## zwiebeln
+Zwiebeln und Tränen / Cibule a slzy / Cibuľa a slzy / Cebula i łzy / Onions and Tears / Цибуля і сльози / 양파와 눈물
+Ich|arbeite|neu|in der Küche. / Já|3nově|2pracuju|4v kuchyni. / Ja|3po novom|2pracujem|4v kuchyni. / Ja|3od niedawna|2pracuję|4w kuchni. / I|2have|3just started|2working|4in the kitchen. / Я|3віднедавна|2працюю|4на кухні. / 저는|4주방에서|3새로|2일해요.
+Der Koch|gibt|mir|ein Messer. / Kuchař|3mi|2dá|4nůž. / Kuchár|3mi|2dá|4nôž. / Kucharz|2daje|3mi|4nóż. / The cook|gives|me|a knife. / Кухар|2дає|3мені|4ніж. / 요리사가|3저에게|4칼을|2줘요.
+Ich|schäle|fünfzig Kartoffeln. / Já|oloupu|padesát brambor. / Ja|ošúpem|päťdesiat zemiakov. / Ja|obieram|pięćdziesiąt ziemniaków. / I|peel|fifty potatoes. / Я|чищу|п'ятдесят картоплин. / 저는|3감자 쉰 개를|2깎아요.
+Danach|schneide|ich|zehn Zwiebeln. / Potom|3já|2krájím|4deset cibulí. / Potom|3ja|2krájam|4desať cibúľ. / Potem|3ja|2kroję|4dziesięć cebul. / Then|3I|2chop|4ten onions. / Потім|3я|2ріжу|4десять цибулин. / 그 후에|3저는|4양파 열 개를|2썰어요.
+Meine Augen|tränen|sehr stark. / Moje oči|3hrozně|2slzí. / Moje oči|3veľmi|2slzia. / Moje oczy|3bardzo mocno|2łzawią. / My eyes|are watering|badly. / Мої очі|3дуже сильно|2сльозяться. / 제 눈에서|3눈물이 많이|2나요.
+Eine Kellnerin|kommt|in die Küche. / Servírka|přijde|do kuchyně. / Čašníčka|príde|do kuchyne. / Kelnerka|przychodzi|do kuchni. / A waitress|comes|into the kitchen. / Офіціантка|заходить|на кухню. / 웨이트리스가|3주방으로|2와요.
+Sie|denkt,|ich|bin|traurig. / Ona|2si myslí,|4že je mi|5smutno. / Ona|2si myslí,|4že mi je|5smutno. / Ona|2myśli,|4że jest mi|5smutno. / She|thinks|I|am|sad. / Вона|2думає,|4що мені|5сумно. / 그녀는|3제가|5슬프다고|2생각해요.
+Sie|bringt|mir|ein Stück Kuchen. / Ona|3mi|2přinese|4kousek dortu. / Ona|3mi|2prinesie|4kúsok koláča. / Ona|2przynosi|3mi|4kawałek ciasta. / She|brings|me|a piece of cake. / Вона|2приносить|3мені|4шматок торта. / 그녀가|3저에게|4케이크 한 조각을|2가져다줘요.
+Der Koch|lacht|sehr laut. / Kuchař|3se moc nahlas|2směje. / Kuchár|3sa veľmi nahlas|2smeje. / Kucharz|3bardzo głośno|2się śmieje. / The cook|laughs|very loudly. / Кухар|3дуже голосно|2сміється. / 요리사가|3아주 크게|2웃어요.
+Morgen|schneide|ich|wieder|Zwiebeln! / Zítra|3já|4zase|2krájím|5cibuli! / Zajtra|3ja|4zase|2krájam|5cibuľu! / Jutro|3ja|4znowu|2kroję|5cebulę! / Tomorrow|3I|2am chopping|5onions|4again! / Завтра|3я|4знову|2ріжу|5цибулю! / 내일|3저는|4또|5양파를|2썰어요!
 ## salz
 Salz oder Zucker? / Sůl, nebo cukr? / Soľ, alebo cukor? / Sól czy cukier? / Salt or Sugar? / Сіль чи цукор? / 소금일까 설탕일까?
 Unser Koch|heißt|Marco. / Náš kuchař|se jmenuje|Marco. / Náš kuchár|sa volá|Marco. / Nasz kucharz|ma na imię|Marco. / Our cook|is called|Marco. / Нашого кухаря|звати|Марко. / 우리 요리사의|2이름은|3마르코예요.
