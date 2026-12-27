@@ -73,7 +73,6 @@ function pickClockCell(state: GameState): { col: number; row: number } {
     for (let col = 0; col < COLS; col++) {
       const d = fromLlama[row][col];
       if (d < 1 || fromWolf[row][col] < 1) continue;
-      if (row === 0 && col >= COLS - 3) continue; // hidden under the exit button
       if (state.stars.some((s) => s.col === col && s.row === row)) continue;
       free.push({ col, row, d, safe: d < fromWolf[row][col] });
     }
@@ -794,15 +793,6 @@ const LlamaLabyrinth = () => {
           </div>
         )}
 
-        {(gameState === "playing" || gameState === "quiz") && (
-          <button
-            onClick={exitGame}
-            className="absolute top-2 right-2 font-game text-xs px-3 py-1 rounded bg-destructive/80 text-destructive-foreground hover:bg-destructive transition-colors z-20"
-          >
-            {t("exitBtn")}
-          </button>
-        )}
-
         {gameState === "quiz" && (
           <div className="absolute inset-0 bg-foreground/70 flex items-center justify-center">
             <div className="bg-card rounded-xl p-3 sm:p-6 shadow-2xl text-center max-w-[95%] sm:max-w-md mx-2 sm:mx-4 border-2 border-accent">
@@ -922,6 +912,16 @@ const LlamaLabyrinth = () => {
           </button>
           <div />
         </div>
+      )}
+
+      {/* Outside the maze on purpose: on top of it, the button hid stars in the corner. */}
+      {(gameState === "playing" || gameState === "quiz") && (
+        <button
+          onClick={exitGame}
+          className="font-game text-xs px-4 py-2 rounded bg-destructive/80 text-destructive-foreground hover:bg-destructive transition-colors"
+        >
+          {t("exitBtn")}
+        </button>
       )}
 
       <p className="text-muted-foreground text-xs hidden sm:block">{t("labyrinthControlsHint")}</p>
