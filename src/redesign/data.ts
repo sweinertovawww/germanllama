@@ -82,7 +82,7 @@ export const GAMES: Game[] = [
   { key: "pary", path: "/wortpaare", art: artPary, style: "white", usesChoice: false, levelOnly: true },
   { key: "scrabble", path: "/scrabble", art: artScrabble, style: "white", usesChoice: true },
   { key: "labyrint", path: "/llama-labyrint", art: artLabyrint, style: "white", usesChoice: true },
-  { key: "jump", path: "/llama-jump", art: artJump, style: "white", usesChoice: false },
+  { key: "jump", path: "/llama-jump", art: artJump, style: "white", usesChoice: true },
   { key: "pribehy", path: "/pribehy", art: artPribehy, style: "white", usesChoice: false },
   { key: "challenge", path: "/challenge", art: artChallenge, style: "dark", usesChoice: true },
 ];
