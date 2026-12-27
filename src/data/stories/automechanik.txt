@@ -1,0 +1,72 @@
+## geraeusch
+Das komische Geräusch / Podivný zvuk / Čudný zvuk / Dziwny dźwięk / The Strange Noise / Дивний звук / 이상한 소리
+Eine Kundin|kommt|in die Werkstatt. / Zákaznice|přijde|do dílny. / Zákazníčka|príde|do dielne. / Klientka|przychodzi|do warsztatu. / A customer|comes|to the workshop. / Клієнтка|приходить|у майстерню. / 손님이|3정비소에|2와요.
+Ihr Auto|macht|komische Geräusche. / Její auto|vydává|divné zvuky. / Jej auto|vydáva|čudné zvuky. / Jej samochód|wydaje|dziwne dźwięki. / Her car|makes|strange noises. / Її машина|видає|дивні звуки. / 그녀의 차에서|3이상한 소리가|2나요.
+Ich|öffne|die Motorhaube. / Já|otevřu|kapotu. / Ja|otvorím|kapotu. / Ja|otwieram|maskę. / I|open|the bonnet. / Я|відкриваю|капот. / 저는|3보닛을|2열어요.
+Der Motor|ist|in Ordnung. / Motor|je|v pořádku. / Motor|je|v poriadku. / Silnik|jest|w porządku. / The engine|is|okay. / Двигун|3у порядку. / 엔진은|3괜찮아요.
+Dann|prüfe|ich|die Bremsen. / Pak|3já|2zkontroluju|4brzdy. / Potom|3ja|2skontrolujem|4brzdy. / Potem|3ja|2sprawdzam|4hamulce. / Then|3I|2check|4the brakes. / Потім|3я|2перевіряю|4гальма. / 그다음에|3저는|4브레이크를|2확인해요.
+Auch dort|finde|ich|nichts. / Ani tam|3já|4nic|2nenajdu. / Ani tam|3ja|4nič|2nenájdem. / Tam też|3ja|4nic|2nie znajduję. / There too|3I|2find|4nothing. / Там теж|3я|4нічого|2не знаходжу. / 거기서도|3저는|4아무것도|2못 찾아요.
+Wir|machen|eine Probefahrt. / My|uděláme|zkušební jízdu. / My|urobíme|skúšobnú jazdu. / My|robimy|jazdę próbną. / We|do|a test drive. / Ми|робимо|пробну поїздку. / 우리는|3시운전을|2해요.
+Das Geräusch|kommt|aus dem Kofferraum. / Zvuk|vychází|z kufru. / Zvuk|vychádza|z kufra. / Dźwięk|dochodzi|z bagażnika. / The noise|comes|from the boot. / Звук|іде|з багажника. / 소리는|3트렁크에서|2나요.
+Dort|rollt|eine Flasche|herum. / Tam|2se válí|3láhev. / Tam|2sa gúľa|3fľaša. / Tam|2toczy się|3butelka. / There|3a bottle|2is rolling|4around. / Там|2котиться|3пляшка. / 거기에|3병이|2굴러다녀요.
+Die Reparatur|kostet|heute|nichts. / Oprava|3dnes|4nic|2nestojí. / Oprava|3dnes|4nič|2nestojí. / Naprawa|3dzisiaj|4nic|2nie kosztuje. / The repair|2costs|4nothing|3today. / Ремонт|3сьогодні|4нічого|2не коштує. / 수리는|3오늘|4공짜예요.
+## kleinwagen
+Das Auto ist zu klein / Auto je moc malé / Auto je príliš malé / Samochód jest za mały / The Car Is Too Small / Машина замала / 차가 너무 작아요
+Herr Riese|ist|zwei Meter groß. / Pan Riese|měří|dva metry. / Pán Riese|meria|dva metre. / Pan Riese|ma|dwa metry wzrostu. / Mr. Riese|is|two metres tall. / Пан Різе|має|два метри зросту. / 리제 씨는|3키가 이 미터|2+예요.
+Er|fährt|ein sehr kleines Auto. / On|řídí|velmi malé auto. / On|jazdí na|veľmi malom aute. / On|jeździ|bardzo małym samochodem. / He|drives|a very small car. / Він|їздить|на дуже маленькій машині. / 그는|3아주 작은 차를|2운전해요.
+Sein Kopf|berührt|das Dach. / Jeho hlava|se dotýká|střechy. / Jeho hlava|sa dotýka|strechy. / Jego głowa|dotyka|dachu. / His head|touches|the roof. / Його голова|торкається|даху. / 그의 머리가|3지붕에|2닿아요.
+Jetzt|klemmt|auch noch|der Sitz. / Teď|3se ještě|2zasekla|4sedačka. / Teraz|3sa ešte|2zasekla|4sedačka. / Teraz|3jeszcze|2zaciął się|4fotel. / Now|4the seat|2is stuck|3too. / Тепер|3ще й|2застрягло|4сидіння. / 이제|4좌석|3+까지|2걸렸어요.
+Er|kommt|nicht|aus dem Auto. / On|3se nemůže|2dostat|4z auta. / On|3sa nemôže|2dostať|4z auta. / On|3nie może|2wyjść|4z samochodu. / He|3cannot|2get|4out of the car. / Він|3не може|2вийти|4з машини. / 그는|4차에서|3못|2나와요.
+Ich|ziehe|an seinem Arm. / Já|táhnu|za jeho ruku. / Ja|ťahám|za jeho ruku. / Ja|ciągnę|za jego ramię. / I|pull|on his arm. / Я|тягну|за його руку. / 저는|3그의 팔을|2당겨요.
+Mein Kollege|schiebt|von der anderen Seite. / Můj kolega|tlačí|z druhé strany. / Môj kolega|tlačí|z druhej strany. / Mój kolega|pcha|z drugiej strony. / My colleague|pushes|from the other side. / Мій колега|штовхає|з іншого боку. / 제 동료는|3반대쪽에서|2밀어요.
+Endlich|ist|er|frei! / Konečně|3on|2je|4venku! / Konečne|3on|2je|4vonku! / Wreszcie|3on|2jest|4wolny! / Finally|3he|2is|4free! / Нарешті|3він|4вільний! / 드디어|3그가|4빠져나|2+왔어요!
+Unter dem Sitz|liegt|ein alter Apfel. / Pod sedačkou|leží|staré jablko. / Pod sedačkou|leží|staré jablko. / Pod fotelem|leży|stare jabłko. / Under the seat|2lies|3an old apple. / Під сидінням|лежить|старе яблуко. / 좌석 밑에|3오래된 사과가|2있어요.
+Herr Riese|kauft|einen großen Bus. / Pan Riese|koupí|velkou dodávku. / Pán Riese|kúpi|veľkú dodávku. / Pan Riese|kupuje|dużego busa. / Mr. Riese|buys|a big van. / Пан Різе|купує|великий бус. / 리제 씨는|3큰 승합차를|2사요.
+## marder
+Der Besucher im Motor / Návštěvník v motoru / Návštevník v motore / Gość w silniku / The Visitor in the Engine / Гість у двигуні / 엔진 속의 손님
+Das Auto|von Frau Jung|startet|nicht. / Auto|paní Jungové|4ne|3startuje. / Auto|pani Jungovej|4ne|3štartuje. / Samochód|pani Jung|4nie|3rusza. / 2Ms. Jung's|1car|4does not|3start. / Машина|пані Юнг|4не|3заводиться. / 2융 씨의|1차가|3시동이|4안 걸려요.
+Die Batterie|ist|voll. / Baterie|je|nabitá. / Batéria|je|nabitá. / Akumulator|jest|naładowany. / The battery|is|full. / Акумулятор|3заряджений. / 배터리는|3충분|2+해요.
+Der Tank|ist|auch|voll. / Nádrž|2je|3taky|4plná. / Nádrž|2je|3tiež|4plná. / Bak|2jest|3też|4pełny. / The tank|is|also|full. / Бак|3теж|4повний. / 연료 탱크|3+도|4가득 찼어요.
+Ein Schlauch|hat|viele Löcher. / Jedna hadice|má|hodně děr. / Jedna hadica|má|veľa dier. / Jeden wąż|ma|dużo dziur. / One hose|has|many holes. / Один шланг|має|багато дірок. / 호스 하나에|3구멍이 많이|2있어요.
+Ich|sehe|kleine Zähne. / Já|vidím|malé zuby. / Ja|vidím|malé zuby. / Ja|widzę|małe zęby. / I|see|little teeth. / Я|бачу|маленькі зуби. / 저는|3작은 이빨을|2봐요.
+Ein Marder|wohnt|im Motor! / Kuna|2bydlí|3v motoru! / Kuna|2býva|3v motore! / Kuna|mieszka|w silniku! / A marten|lives|in the engine! / Куниця|живе|у двигуні! / 담비가|3엔진 안에|2살아요!
+Er|springt|schnell|hinaus. / Ona|3rychle|2vyskočí|4ven. / Ona|3rýchlo|2vyskočí|4von. / Ona|3szybko|2wyskakuje|4na zewnątrz. / It|3quickly|2jumps|4out. / Вона|3швидко|2вистрибує|4назовні. / 담비가|3빨리|4밖으로|2뛰어나가요.
+Ich|wechsle|den Schlauch. / Já|vyměním|hadici. / Ja|vymením|hadicu. / Ja|wymieniam|wąż. / I|replace|the hose. / Я|міняю|шланг. / 저는|3호스를|2바꿔요.
+Nachts|steht|das Auto|in der Garage. / V noci|3auto|2stojí|4v garáži. / V noci|3auto|2stojí|4v garáži. / W nocy|3samochód|2stoi|4w garażu. / At night|3the car|2is|4in the garage. / Вночі|3машина|2стоїть|4в гаражі. / 밤에는|3차가|4차고에|2있어요.
+Der Marder|wohnt|jetzt|beim Nachbarn. / Kuna|3teď|2bydlí|4u souseda. / Kuna|3teraz|2býva|4u suseda. / Kuna|3teraz|2mieszka|4u sąsiada. / The marten|3now|2lives|4at the neighbour's. / Куниця|3тепер|2живе|4у сусіда. / 담비는|3이제|4이웃집에|2살아요.
+## reifen
+Reifen im Schnee / Pneumatiky a sníh / Pneumatiky a sneh / Opony i śnieg / Tyres and Snow / Шини і сніг / 타이어와 눈
+Im Oktober|wechseln|kluge Leute|die Reifen. / V říjnu|3chytří lidé|2mění|4pneumatiky. / V októbri|3múdri ľudia|2menia|4pneumatiky. / W październiku|3mądrzy ludzie|2zmieniają|4opony. / In October|3smart people|2change|4their tyres. / У жовтні|3розумні люди|2міняють|4шини. / 시월에|3현명한 사람들은|4타이어를|2바꿔요.
+Herr Vogt|wartet|bis Dezember. / Pan Vogt|čeká|do prosince. / Pán Vogt|čaká|do decembra. / Pan Vogt|czeka|do grudnia. / Mr. Vogt|waits|until December. / Пан Фогт|чекає|до грудня. / 포크트 씨는|3십이월까지|2기다려요.
+In der Nacht|fällt|viel Schnee. / V noci|napadne|hodně sněhu. / V noci|napadne|veľa snehu. / W nocy|spada|dużo śniegu. / During the night|3a lot of snow|2falls. / Вночі|випадає|багато снігу. / 밤에|3눈이 많이|2와요.
+Jetzt|wollen|alle|neue Reifen. / Teď|3všichni|2chtějí|4nové pneumatiky. / Teraz|3všetci|2chcú|4nové pneumatiky. / Teraz|3wszyscy|2chcą|4nowe opony. / Now|3everyone|2wants|4new tyres. / Тепер|3усі|2хочуть|4нові шини. / 이제|3모두|4새 타이어를|2원해요.
+Vor der Werkstatt|stehen|dreißig Autos. / Před dílnou|stojí|třicet aut. / Pred dielňou|stojí|tridsať áut. / Przed warsztatem|stoi|trzydzieści samochodów. / Outside the workshop|2are|3thirty cars. / Перед майстернею|стоїть|тридцять машин. / 정비소 앞에|3차 서른 대가|2서 있어요.
+Herr Vogt|ist|die Nummer dreißig. / Pan Vogt|je|číslo třicet. / Pán Vogt|je|číslo tridsať. / Pan Vogt|ma|numer trzydzieści. / Mr. Vogt|is|number thirty. / Пан Фогт|–|номер тридцять. / 포크트 씨는|3서른 번째|2+예요.
+Er|kocht|Kaffee|für alle. / On|uvaří|kávu|pro všechny. / On|uvarí|kávu|pre všetkých. / On|robi|kawę|dla wszystkich. / He|makes|coffee|for everyone. / Він|варить|каву|для всіх. / 그는|4모두를 위해|3커피를|2끓여요.
+Die Leute|werden|Freunde. / Z lidí|2se stanou|3přátelé. / Z ľudí|2sa stanú|3priatelia. / Ludzie|zostają|przyjaciółmi. / The people|become|friends. / Люди|стають|друзями. / 사람들은|3친구가|2돼요.
+Am Abend|sind|alle Reifen|gewechselt. / Večer|2jsou|3všechny pneumatiky|4vyměněné. / Večer|2sú|3všetky pneumatiky|4vymenené. / Wieczorem|3wszystkie opony|2są|4wymienione. / In the evening|3all the tyres|2are|4changed. / Увечері|3всі шини|4замінені. / 저녁에|3모든 타이어가|4교체돼요.
+Nächstes Jahr|kommt|er|schon im September. / Příští rok|3on|2přijde|4už v září. / Budúci rok|3on|2príde|4už v septembri. / W przyszłym roku|3on|2przyjdzie|4już we wrześniu. / Next year|3he|2is coming|4in September already. / Наступного року|3він|2прийде|4вже у вересні. / 내년에는|3그가|4벌써 구월에|2와요.
+## hochzeit
+Rettung für die Hochzeit / Záchrana svatby / Záchrana svadby / Uratowany ślub / Saving the Wedding / Порятунок весілля / 결혼식 구하기
+Ein altes Auto|hält|vor der Werkstatt. / Staré auto|zastaví|před dílnou. / Staré auto|zastaví|pred dielňou. / Stary samochód|zatrzymuje się|przed warsztatem. / An old car|stops|outside the workshop. / Стара машина|зупиняється|перед майстернею. / 오래된 차가|3정비소 앞에|2멈춰요.
+Es|raucht|und zischt. / To auto|kouří|a syčí. / To auto|dymí|a syčí. / On|dymi|i syczy. / It|smokes|and hisses. / Вона|димить|і шипить. / 차에서|2연기가 나고|3쉭쉭거려요.
+Eine Braut|steigt|aus. / Nevěsta|2vystoupí. / Nevesta|2vystúpi. / Panna młoda|2wysiada. / A bride|gets|out. / Наречена|2виходить. / 신부가|2내려요.
+Die Hochzeit|beginnt|in einer Stunde! / Svatba|začíná|za hodinu! / Svadba|sa začína|o hodinu! / Ślub|zaczyna się|za godzinę! / The wedding|starts|in an hour! / Весілля|починається|за годину! / 결혼식이|3한 시간 후에|2시작해요!
+Der Motor|ist|viel zu heiß. / Motor|je|až moc horký. / Motor|je|až príliš horúci. / Silnik|jest|o wiele za gorący. / The engine|is|much too hot. / Двигун|3занадто гарячий. / 엔진이|3너무|2뜨거워요.
+Eine Reparatur|dauert|zu lange. / Oprava|trvá|moc dlouho. / Oprava|trvá|príliš dlho. / Naprawa|trwa|za długo. / A repair|takes|too long. / Ремонт|триває|надто довго. / 수리는|3너무 오래|2걸려요.
+Ich|hole|unseren Abschleppwagen. / Já|přivezu|naši odtahovku. / Ja|privediem|naše odťahové auto. / Ja|przyprowadzam|naszą lawetę. / I|get|our tow truck. / Я|беру|наш евакуатор. / 저는|3우리 견인차를|2가져와요.
+Die Braut|sitzt|vorne|neben mir. / Nevěsta|2sedí|3vepředu|4vedle mě. / Nevesta|2sedí|3vpredu|4vedľa mňa. / Panna młoda|2siedzi|3z przodu|4obok mnie. / The bride|sits|in front|next to me. / Наречена|2сидить|3попереду|4поруч зі мною. / 신부는|3앞자리|4제 옆에|2앉아요.
+Alle Gäste|klatschen|vor der Kirche. / Všichni hosté|tleskají|před kostelem. / Všetci hostia|tlieskajú|pred kostolom. / Wszyscy goście|klaszczą|przed kościołem. / All the guests|clap|outside the church. / Усі гості|плескають|перед церквою. / 모든 손님이|3교회 앞에서|2박수를 쳐요.
+Danach|tanze|ich|mit der Oma. / Potom|3já|2tančím|4s babičkou. / Potom|3ja|2tancujem|4s babkou. / Potem|3ja|2tańczę|4z babcią. / Afterwards|3I|2dance|4with the grandma. / Потім|3я|2танцюю|4з бабусею. / 그 후에|3저는|4할머니와|2춤춰요.
+## schluessel
+Der Autoschlüssel / Klíče od auta / Kľúče od auta / Kluczyk do auta / The Car Key / Ключ від машини / 자동차 열쇠
+Mein Chef|verliert|oft|etwas. / Můj šéf|3často|4něco|2ztratí. / Môj šéf|3často|4niečo|2stratí. / Mój szef|3często|4coś|2gubi. / My boss|3often|2loses|4something. / Мій шеф|3часто|4щось|2губить. / 우리 사장님은|3자주|4뭔가를|2잃어버려요.
+Heute|fehlt|ein Autoschlüssel. / Dnes|chybí|klíč od auta. / Dnes|chýba|kľúč od auta. / Dzisiaj|brakuje|kluczyka do auta. / Today|3a car key|2is missing. / Сьогодні|бракує|ключа від машини. / 오늘|3자동차 열쇠가|2없어요.
+Der Kunde|wartet|schon. / Zákazník|3už|2čeká. / Zákazník|3už|2čaká. / Klient|3już|2czeka. / The customer|2is waiting|3already. / Клієнт|3вже|2чекає. / 손님이|3벌써|2기다려요.
+Wir|suchen|in allen Autos. / My|hledáme|ve všech autech. / My|hľadáme|vo všetkých autách. / My|szukamy|we wszystkich autach. / We|search|in all the cars. / Ми|шукаємо|в усіх машинах. / 우리는|3모든 차에서|2찾아요.
+Ich|krieche|unter die Werkbank. / Já|lezu|pod pracovní stůl. / Ja|leziem|pod pracovný stôl. / Ja|wchodzę|pod stół roboczy. / I|crawl|under the workbench. / Я|лізу|під верстак. / 저는|3작업대 밑으로|2기어가요.
+Dort|finde|ich|zehn alte Schrauben. / Tam|3já|2najdu|4deset starých šroubů. / Tam|3ja|2nájdem|4desať starých skrutiek. / Tam|3ja|2znajduję|4dziesięć starych śrub. / There|3I|2find|4ten old screws. / Там|3я|2знаходжу|4десять старих гвинтів. / 거기서|3저는|4낡은 나사 열 개를|2찾아요.
+Der Chef|öffnet|den Kühlschrank. / Šéf|otevře|lednici. / Šéf|otvorí|chladničku. / Szef|otwiera|lodówkę. / The boss|opens|the fridge. / Шеф|відкриває|холодильник. / 사장님이|3냉장고를|2열어요.
+Der Schlüssel|liegt|neben der Butter. / Klíč|leží|vedle másla. / Kľúč|leží|vedľa masla. / Kluczyk|leży|obok masła. / The key|is|next to the butter. / Ключ|лежить|біля масла. / 열쇠가|3버터 옆에|2있어요.
+Der Kunde|bekommt|einen kalten Schlüssel. / Zákazník|dostane|studený klíč. / Zákazník|dostane|studený kľúč. / Klient|dostaje|zimny kluczyk. / The customer|gets|a cold key. / Клієнт|отримує|холодний ключ. / 손님은|3차가운 열쇠를|2받아요.
+Wo|ist|jetzt|die Butter? / Kde|2je|3teď|4máslo? / Kde|2je|3teraz|4maslo? / Gdzie|3teraz|2jest|4masło? / Where|2is|4the butter|3now? / Де|3тепер|4масло? / 이제|4버터는|1어디에|2있을까요?

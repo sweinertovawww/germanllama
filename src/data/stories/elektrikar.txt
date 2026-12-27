@@ -1,0 +1,72 @@
+## buero
+Dunkel im Büro / Tma v kanceláři / Tma v kancelárii / Ciemno w biurze / Dark in the Office / Темрява в офісі / 어두운 사무실
+Im Büro|geht|das Licht|nicht. / V kanceláři|4ne|2svítí|3světlo. / V kancelárii|4ne|2svieti|3svetlo. / W biurze|4nie|2działa|3światło. / In the office|3the light|4does not|2work. / В офісі|4не|2працює|3світло. / 사무실에|3불이|4안|2켜져요.
+Alle|sitzen|im Dunkeln. / Všichni|sedí|potmě. / Všetci|sedia|potme. / Wszyscy|siedzą|po ciemku. / Everyone|sits|in the dark. / Усі|сидять|у темряві. / 모두|3어둠 속에|2앉아 있어요.
+Zuerst|schalte|ich|den Strom|aus. / Nejdřív|3já|2vypnu|4proud. / Najprv|3ja|2vypnem|4prúd. / Najpierw|3ja|2wyłączam|4prąd. / First|3I|2switch off|4the power. / Спочатку|3я|2вимикаю|4струм. / 먼저|3저는|4전기를|2꺼요.
+Dann|prüfe|ich|die Sicherung. / Pak|3já|2zkontroluju|4pojistku. / Potom|3ja|2skontrolujem|4poistku. / Potem|3ja|2sprawdzam|4bezpiecznik. / Then|3I|2check|4the fuse. / Потім|3я|2перевіряю|4запобіжник. / 그다음에|3저는|4퓨즈를|2확인해요.
+Die Sicherung|ist|in Ordnung. / Pojistka|je|v pořádku. / Poistka|je|v poriadku. / Bezpiecznik|jest|w porządku. / The fuse|is|okay. / Запобіжник|3у порядку. / 퓨즈는|3괜찮아요.
+Ich|kontrolliere|auch|das Kabel. / Já|2zkontroluju|3i|4kabel. / Ja|2skontrolujem|3aj|4kábel. / Ja|2sprawdzam|3też|4kabel. / I|3also|2check|4the cable. / Я|2перевіряю|3також|4кабель. / 저는|4전선|3+도|2확인해요.
+Ich|finde|den Fehler|nicht. / Já|4nemůžu|2najít|3závadu. / Ja|4nemôžem|2nájsť|3chybu. / Ja|4nie mogę|2znaleźć|3usterki. / I|4cannot|2find|3the fault. / Я|4не можу|2знайти|3несправність. / 저는|3고장을|4못|2찾아요.
+Dann|sehe|ich|die Lampe|an. / Pak|3se já|2podívám|4na lampu. / Potom|3sa ja|2pozriem|4na lampu. / Potem|3ja|2oglądam|4lampę. / Then|3I|2look at|4the lamp. / Потім|3я|2дивлюся|4на лампу. / 그다음에|3저는|4전등을|2봐요.
+Die Glühbirne|ist|kaputt! / Žárovka|je|prasklá! / Žiarovka|je|prasknutá! / Żarówka|jest|przepalona! / The light bulb|is|broken! / Лампочка|3перегоріла! / 전구가|3나갔어요!
+Fünf Minuten später|lachen|alle. / O pět minut později|3se všichni|2smějí. / O päť minút neskôr|3sa všetci|2smejú. / Pięć minut później|3wszyscy|2się śmieją. / Five minutes later|3everyone|2laughs. / Через п'ять хвилин|3усі|2сміються. / 오 분 후에|3모두|2웃어요.
+## klingel
+Die Klingel singt / Zvonek zpívá / Zvonček spieva / Dzwonek śpiewa / The Singing Doorbell / Дзвінок співає / 노래하는 초인종
+Frau Beck|bekommt|eine neue Klingel. / Paní Becková|dostane|nový zvonek. / Pani Becková|dostane|nový zvonček. / Pani Beck|dostaje|nowy dzwonek. / Ms. Beck|gets|a new doorbell. / Пані Бек|отримує|новий дзвінок. / 벡 씨는|3새 초인종을|2받아요.
+Sie|hört|sehr schlecht. / Ona|slyší|velmi špatně. / Ona|počuje|veľmi zle. / Ona|słyszy|bardzo słabo. / She|hears|very badly. / Вона|чує|дуже погано. / 그녀는|3아주 잘 못|2들어요.
+Ich|montiere|die Klingel|im Flur. / Já|namontuju|zvonek|na chodbě. / Ja|namontujem|zvonček|na chodbe. / Ja|montuję|dzwonek|w korytarzu. / I|install|the doorbell|in the hall. / Я|встановлюю|дзвінок|у коридорі. / 저는|4복도에|3초인종을|2달아요.
+Sie|spielt|zwanzig Melodien. / On|hraje|dvacet melodií. / On|hrá|dvadsať melódií. / On|gra|dwadzieścia melodii. / It|plays|twenty melodies. / Він|грає|двадцять мелодій. / 초인종은|3스무 가지 멜로디를|2연주해요.
+Frau Beck|wählt|die lauteste. / Paní Becková|vybere|nejhlasitější. / Pani Becková|vyberie|najhlasnejšiu. / Pani Beck|wybiera|najgłośniejszą. / Ms. Beck|chooses|the loudest one. / Пані Бек|вибирає|найгучнішу. / 벡 씨는|3가장 시끄러운 것을|2골라요.
+Am Abend|kommt|der Postbote. / Večer|přijde|pošťák. / Večer|príde|poštár. / Wieczorem|przychodzi|listonosz. / In the evening|3the postman|2comes. / Увечері|приходить|листоноша. / 저녁에|3우체부가|2와요.
+Er|drückt|auf den Knopf. / On|zmáčkne|tlačítko. / On|stlačí|tlačidlo. / On|naciska|przycisk. / He|presses|the button. / Він|натискає|на кнопку. / 그가|3버튼을|2눌러요.
+Das ganze Haus|hört|Musik. / Celý dům|slyší|hudbu. / Celý dom|počuje|hudbu. / Cały dom|słyszy|muzykę. / The whole house|hears|music. / Увесь будинок|чує|музику. / 온 집이|3음악을|2들어요.
+Der Postbote|tanzt|vor der Tür. / Pošťák|tančí|přede dveřmi. / Poštár|tancuje|pred dverami. / Listonosz|tańczy|przed drzwiami. / The postman|dances|at the door. / Листоноша|танцює|перед дверима. / 우체부가|3문 앞에서|2춤춰요.
+Jetzt|bringt|er|die Post|sehr gern. / Teď|3on|2nosí|4poštu|5s radostí. / Teraz|3on|2nosí|4poštu|5s radosťou. / Teraz|3on|5bardzo chętnie|2przynosi|4pocztę. / Now|3he|5gladly|2brings|4the post. / Тепер|3він|5дуже охоче|2приносить|4пошту. / 이제|3그는|5아주 기꺼이|4우편물을|2가져와요.
+## weihnachten
+Lichter zu Weihnachten / Vánoční světla / Vianočné svetlá / Świąteczne światła / Christmas Lights / Різдвяні вогники / 크리스마스 불빛
+Herr Lange|liebt|Weihnachten. / Pan Lange|miluje|Vánoce. / Pán Lange|miluje|Vianoce. / Pan Lange|kocha|Boże Narodzenie. / Mr. Lange|loves|Christmas. / Пан Ланге|любить|Різдво. / 랑게 씨는|3크리스마스를|2사랑해요.
+Er|kauft|tausend Lichter. / On|koupí|tisíc světýlek. / On|kúpi|tisíc svetielok. / On|kupuje|tysiąc światełek. / He|buys|a thousand lights. / Він|купує|тисячу вогників. / 그는|3전구 천 개를|2사요.
+Die Lichter|hängen|am ganzen Haus. / Světýlka|visí|na celém domě. / Svetielka|visia|na celom dome. / Światełka|wiszą|na całym domu. / The lights|hang|all over the house. / Вогники|висять|на всьому будинку. / 전구가|3온 집에|2걸려 있어요.
+Um sechs Uhr|drückt|er|den Schalter. / V šest hodin|3on|2zmáčkne|4vypínač. / O šiestej|3on|2stlačí|4vypínač. / O szóstej|3on|2naciska|4włącznik. / At six o'clock|3he|2presses|4the switch. / О шостій|3він|2натискає|4вимикач. / 여섯 시에|3그가|4스위치를|2눌러요.
+Die ganze Straße|wird|dunkel. / Celá ulice|2se ponoří|3do tmy. / Celá ulica|2sa ponorí|3do tmy. / Cała ulica|robi się|ciemna. / The whole street|goes|dark. / Уся вулиця|стає|темною. / 온 거리가|3어두워|2+져요.
+Er|ruft|mich|sofort|an. / On|3mi|4hned|2zavolá. / On|3mi|4hneď|2zavolá. / On|4od razu|2dzwoni|3do mnie. / He|2calls|3me|4immediately. / Він|4одразу|2телефонує|3мені. / 그는|4바로|3저에게|2전화해요.
+Das alte Kabel|ist|zu schwach. / Starý kabel|je|moc slabý. / Starý kábel|je|príliš slabý. / Stary kabel|jest|za słaby. / The old cable|is|too weak. / Старий кабель|3заслабкий. / 오래된 전선이|3너무|2약해요.
+Ich|nehme|sparsame Lampen. / Já|použiju|úsporná světla. / Ja|použijem|úsporné svetlá. / Ja|biorę|oszczędne lampki. / I|use|low-energy lights. / Я|беру|економні лампочки. / 저는|3절전 전구를|2써요.
+Jetzt|leuchtet|das Haus|wieder. / Teď|3dům|4zase|2svítí. / Teraz|3dom|4zase|2svieti. / Teraz|3dom|4znowu|2świeci. / Now|3the house|2shines|4again. / Тепер|3будинок|4знову|2сяє. / 이제|3집이|4다시|2빛나요.
+Die Nachbarn|kommen|mit Tee|und Keksen. / Sousedé|přijdou|s čajem|a sušenkami. / Susedia|prídu|s čajom|a keksíkmi. / Sąsiedzi|przychodzą|z herbatą|i ciastkami. / The neighbours|come|with tea|and biscuits. / Сусіди|приходять|з чаєм|і печивом. / 이웃들이|3차|4+와 과자를 가지고|2와요.
+## hund
+Wer frisst das Kabel? / Kdo žere kabel? / Kto žerie kábel? / Kto gryzie kabel? / Who Is Eating the Cable? / Хто гризе кабель? / 누가 전선을 물어뜯을까요?
+Der Fernseher|ist|plötzlich|aus. / Televize|2je|3najednou|4vypnutá. / Televízor|2je|3zrazu|4vypnutý. / Telewizor|3nagle|2jest|4wyłączony. / The TV|2is|3suddenly|4off. / Телевізор|3раптом|4вимкнувся. / 텔레비전이|3갑자기|4꺼졌어요.
+Die Familie|will|Fußball|sehen. / Rodina|se chce|4dívat|3na fotbal. / Rodina|chce|4pozerať|3futbal. / Rodzina|chce|4oglądać|3piłkę nożną. / The family|wants|4to watch|3football. / Родина|хоче|4дивитися|3футбол. / 가족은|3축구를|4보고|2싶어 해요.
+Das Spiel|beginnt|in einer Stunde. / Zápas|začíná|za hodinu. / Zápas|sa začína|o hodinu. / Mecz|zaczyna się|za godzinę. / The match|starts|in an hour. / Матч|починається|за годину. / 경기가|3한 시간 후에|2시작해요.
+Ich|prüfe|die Steckdose. / Já|zkontroluju|zásuvku. / Ja|skontrolujem|zásuvku. / Ja|sprawdzam|gniazdko. / I|check|the socket. / Я|перевіряю|розетку. / 저는|3콘센트를|2확인해요.
+Sie|hat|genug Strom. / Ta|má|dost proudu. / Tá|má|dosť prúdu. / Ono|ma|dość prądu. / It|has|enough power. / Вона|має|достатньо струму. / 콘센트에는|3전기가 충분히|2있어요.
+Hinter dem Sofa|liegt|das Kabel. / Za pohovkou|leží|kabel. / Za pohovkou|leží|kábel. / Za kanapą|leży|kabel. / Behind the sofa|2lies|3the cable. / За диваном|лежить|кабель. / 소파 뒤에|3전선이|2있어요.
+Es|hat|viele kleine Löcher. / On|má|hodně malých dírek. / On|má|veľa malých dierok. / On|ma|dużo małych dziurek. / It|has|many small holes. / Він|має|багато маленьких дірок. / 전선에|3작은 구멍이 많이|2있어요.
+Der Hund|schaut|zur Seite. / Pes|se dívá|stranou. / Pes|sa pozerá|nabok. / Pies|patrzy|w bok. / The dog|looks|away. / Пес|дивиться|вбік. / 개가|3옆을|2봐요.
+Ich|wechsle|das Kabel|schnell. / Já|4rychle|2vyměním|3kabel. / Ja|4rýchlo|2vymením|3kábel. / Ja|4szybko|2wymieniam|3kabel. / I|4quickly|2replace|3the cable. / Я|4швидко|2міняю|3кабель. / 저는|4빨리|3전선을|2바꿔요.
+Der Hund|bekommt|einen Knochen. / Pes|dostane|kost. / Pes|dostane|kosť. / Pies|dostaje|kość. / The dog|gets|a bone. / Пес|отримує|кістку. / 개는|3뼈다귀를|2받아요.
+## aufzug
+Im Aufzug / Ve výtahu / Vo výťahu / W windzie / In the Lift / У ліфті / 엘리베이터 안에서
+Der Aufzug|steht|im vierten Stock. / Výtah|stojí|ve čtvrtém patře. / Výťah|stojí|na štvrtom poschodí. / Winda|stoi|na czwartym piętrze. / The lift|is stuck|on the fourth floor. / Ліфт|стоїть|на четвертому поверсі. / 엘리베이터가|3사 층에|2서 있어요.
+Zwei Nachbarn|sind|noch|drin. / Dva sousedi|2jsou|3ještě|4uvnitř. / Dvaja susedia|2sú|3ešte|4vnútri. / Dwoje sąsiadów|2jest|3jeszcze|4w środku. / Two neighbours|are|still|inside. / Двоє сусідів|3ще|4всередині. / 이웃 두 명이|3아직|4안에|2있어요.
+Sie|sprechen|seit Jahren|nicht. / Ti spolu|3léta|4ne|2mluví. / Tí spolu|3roky|4ne|2hovoria. / Oni|3od lat|4nie|2rozmawiają ze sobą. / They|4have not|2spoken|3for years. / Вони|3роками|4не|2розмовляють. / 그들은|3몇 년째|2말을|4안 해요.
+Ich|rufe|durch die Tür. / Já|zavolám|přes dveře. / Ja|zavolám|cez dvere. / Ja|wołam|przez drzwi. / I|call|through the door. / Я|кричу|крізь двері. / 저는|3문 너머로|2불러요.
+Keine Angst,|ich|bin|hier! / Nebojte se,|já|jsem|tady! / Nebojte sa,|ja|som|tu! / Spokojnie,|ja|jestem|tutaj! / Don't worry,|I|am|here! / Не бійтеся,|я|4тут! / 걱정 마세요,|2제가|4여기|3있어요!
+Ein Relais|ist|defekt. / Jedno relé|je|vadné. / Jedno relé|je|chybné. / Jeden przekaźnik|jest|uszkodzony. / A relay|is|faulty. / Одне реле|3несправне. / 릴레이 하나가|3고장 났어요.
+Die Reparatur|dauert|eine Stunde. / Oprava|trvá|hodinu. / Oprava|trvá|hodinu. / Naprawa|trwa|godzinę. / The repair|takes|an hour. / Ремонт|триває|годину. / 수리는|3한 시간이|2걸려요.
+Endlich|öffnet|sich|die Tür. / Konečně|3se|2otevřou|4dveře. / Konečne|3sa|2otvoria|4dvere. / Wreszcie|2otwierają|3się|4drzwi. / Finally|4the door|2opens. / Нарешті|2відчиняються|4двері. / 드디어|4문이|2열려요.
+Die Nachbarn|spielen|Karten. / Sousedé|hrají|karty. / Susedia|hrajú|karty. / Sąsiedzi|grają|w karty. / The neighbours|are playing|cards. / Сусіди|грають|у карти. / 이웃들이|3카드놀이를|2하고 있어요.
+Sie|wollen|noch|bleiben. / Ti|3ještě|2chtějí|4zůstat. / Tí|3ešte|2chcú|4zostať. / Oni|2chcą|3jeszcze|4zostać. / They|want|4to stay|3longer. / Вони|2хочуть|3ще|4залишитися. / 그들은|3더|4있고|2싶어 해요.
+## bohren
+Ein Loch zu viel / O díru víc / O dieru viac / O jedną dziurę za dużo / One Hole Too Many / Зайва дірка / 하나 더 뚫린 구멍
+Familie Arslan|braucht|eine neue Lampe. / Rodina Arslanových|potřebuje|nové světlo. / Rodina Arslanovcov|potrebuje|nové svetlo. / Rodzina Arslan|potrzebuje|nowej lampy. / The Arslan family|needs|a new lamp. / Родина Арслан|потребує|нової лампи. / 아르슬란 가족은|3새 전등이|2필요해요.
+Ich|suche|zuerst|das Kabel. / Já|3nejdřív|2hledám|4kabel. / Ja|3najprv|2hľadám|4kábel. / Ja|3najpierw|2szukam|4kabla. / I|3first|2look for|4the cable. / Я|3спочатку|2шукаю|4кабель. / 저는|3먼저|4전선을|2찾아요.
+Es|liegt|links|in der Decke. / Ten|2vede|3vlevo|4ve stropě. / Ten|2vedie|3vľavo|4v strope. / On|2biegnie|3po lewej|4w suficie. / It|2runs|3on the left|4in the ceiling. / Він|2проходить|3ліворуч|4у стелі. / 전선은|4천장|3왼쪽에|2있어요.
+Mein Kollege|will|schnell|bohren. / Můj kolega|2chce|3rychle|4vrtat. / Môj kolega|2chce|3rýchlo|4vŕtať. / Mój kolega|2chce|3szybko|4wiercić. / My colleague|wants|4to drill|3quickly. / Мій колега|2хоче|3швидко|4свердлити. / 제 동료는|3빨리|4뚫고|2싶어 해요.
+Er|bohrt|auf der falschen Seite. / On|vrtá|na špatné straně. / On|vŕta|na nesprávnej strane. / On|wierci|po złej stronie. / He|drills|on the wrong side. / Він|свердлить|не з того боку. / 그는|3잘못된 쪽을|2뚫어요.
+Jetzt|haben|wir|zwei Löcher. / Teď|3my|2máme|4dvě díry. / Teraz|3my|2máme|4dve diery. / Teraz|3my|2mamy|4dwie dziury. / Now|3we|2have|4two holes. / Тепер|3ми|2маємо|4дві дірки. / 이제|3우리는|4구멍 두 개가|2있어요.
+Frau Arslan|denkt|kurz|nach. / Paní Arslanová|3chvilku|2přemýšlí. / Pani Arslanová|3chvíľu|2rozmýšľa. / Pani Arslan|3chwilę|2się zastanawia. / Ms. Arslan|thinks|for a moment. / Пані Арслан|3хвилинку|2думає. / 아르슬란 씨가|3잠깐|2생각해요.
+Sie|holt|eine grüne Pflanze. / Ona|přinese|zelenou květinu. / Ona|prinesie|zelený kvet. / Ona|przynosi|zieloną roślinę. / She|fetches|a green plant. / Вона|приносить|зелену рослину. / 그녀는|3초록 식물을|2가져와요.
+Die Pflanze|hängt|jetzt|am zweiten Loch. / Květina|3teď|2visí|4u druhé díry. / Kvet|3teraz|2visí|4pri druhej diere. / Roślina|3teraz|2wisi|4przy drugiej dziurze. / The plant|3now|2hangs|4at the second hole. / Рослина|3тепер|2висить|4біля другої дірки. / 식물은|3이제|4두 번째 구멍에|2걸려 있어요.
+Alle|finden|die Idee|toll. / Všem|2se|3nápad|4moc líbí. / Všetkým|2sa|3nápad|4veľmi páči. / Wszystkim|3pomysł|4bardzo się podoba. / Everyone|finds|the idea|great. / Усім|3ідея|4дуже подобається. / 모두|3그 생각이|4멋지다고|2해요.

@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { STORIES, chunksToWords } from "@/data/beginnerStories";
+import { chunksToWords, loadStories } from "@/data/beginnerStories";
 import StoryExercise from "@/pages/beginner/StoryExercise";
 
 const store = new Map<string, string>();
@@ -15,12 +15,12 @@ Object.defineProperty(window, "localStorage", {
   },
 });
 
-const sentences = STORIES[0].sentences.map((s) => chunksToWords(s.german).map((w) => w.text));
+const sentences = (await loadStories("obecné"))[0].sentences.map((s) => chunksToWords(s.german).map((w) => w.text));
 const button = (name: string | RegExp) => screen.getAllByRole("button", { name })[0];
 const wordButtons = () => screen.getAllByRole("button").filter((b) => sentences.flat().includes(b.textContent ?? ""));
 
 describe("Stories", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     localStorage.setItem("gl_lang", "cs");
     render(
       <LanguageProvider>
@@ -29,6 +29,7 @@ describe("Stories", () => {
         </MemoryRouter>
       </LanguageProvider>
     );
+    await screen.findByText("Věta 1 z 10");
   });
 
   it("can be played to the end with all stars", () => {

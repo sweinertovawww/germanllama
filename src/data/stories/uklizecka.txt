@@ -1,0 +1,72 @@
+## ring
+Der verlorene Ring / Ztracený prsten / Stratený prsteň / Zgubiony pierścionek / The Lost Ring / Загублена каблучка / 잃어버린 반지
+Ich|arbeite|in einem Hotel. / Já|pracuju|v hotelu. / Ja|pracujem|v hoteli. / Ja|pracuję|w hotelu. / I|work|in a hotel. / Я|працюю|в готелі. / 저는|3호텔에서|2일해요.
+Zimmer zwölf|ist|sehr schmutzig. / Pokoj dvanáct|je|moc špinavý. / Izba dvanásť|je|veľmi špinavá. / Pokój dwanaście|jest|bardzo brudny. / Room twelve|is|very dirty. / Кімната дванадцять|3дуже брудна. / 십이 호실은|3아주|2더러워요.
+Ich|mache|zuerst|das Bett. / Já|3nejdřív|2ustelu|4postel. / Ja|3najprv|2ustelem|4posteľ. / Ja|3najpierw|2ścielę|4łóżko. / I|3first|2make|4the bed. / Я|3спочатку|2застеляю|4ліжко. / 저는|3먼저|4침대를|2정리해요.
+Danach|sauge|ich|den Teppich. / Potom|3já|2vysávám|4koberec. / Potom|3ja|2vysávam|4koberec. / Potem|3ja|2odkurzam|4dywan. / Then|3I|2vacuum|4the carpet. / Потім|3я|2пилососю|4килим. / 그다음에|3저는|4카펫을|2청소기로 밀어요.
+Unter dem Bett|liegt|ein Ring. / Pod postelí|leží|prsten. / Pod posteľou|leží|prsteň. / Pod łóżkiem|leży|pierścionek. / Under the bed|2lies|3a ring. / Під ліжком|лежить|каблучка. / 침대 밑에|3반지가|2있어요.
+Ich|bringe|ihn|zur Rezeption. / Já|3ho|2odnesu|4na recepci. / Ja|3ho|2odnesiem|4na recepciu. / Ja|2zanoszę|3go|4do recepcji. / I|take|it|to reception. / Я|2несу|3її|4на рецепцію. / 저는|3그것을|4프런트로|2가져가요.
+Eine Frau|sucht|dort|ihren Ring. / Jedna paní|3tam|2hledá|4svůj prsten. / Jedna pani|3tam|2hľadá|4svoj prsteň. / Jedna pani|2szuka|3tam|4swojego pierścionka. / A woman|2is looking for|4her ring|3there. / Одна жінка|2шукає|3там|4свою каблучку. / 한 여자가|3거기서|4자기 반지를|2찾아요.
+Sie|weint|vor Freude. / Ona|pláče|radostí. / Ona|plače|od radosti. / Ona|płacze|z radości. / She|cries|with joy. / Вона|плаче|від радості. / 그녀는|3기뻐서|2울어요.
+Mein Chef|lobt|mich. / Můj šéf|3mě|2pochválí. / Môj šéf|3ma|2pochváli. / Mój szef|2chwali|3mnie. / My boss|praises|me. / Мій шеф|2хвалить|3мене. / 사장님이|3저를|2칭찬해요.
+Morgen|habe|ich|einen Tag frei. / Zítra|3já|2mám|4den volna. / Zajtra|3ja|2mám|4deň voľna. / Jutro|3ja|2mam|4dzień wolny. / Tomorrow|3I|2have|4a day off. / Завтра|3я|2маю|4вихідний. / 내일|3저는|4하루|2쉬어요.
+## staubsauger
+Der kaputte Staubsauger / Nefunkční vysavač / Pokazený vysávač / Zepsuty odkurzacz / The Broken Vacuum Cleaner / Зламаний пилосос / 고장 난 청소기
+Heute|putze|ich|das ganze Büro. / Dnes|3já|2uklízím|4celou kancelář. / Dnes|3ja|2upratujem|4celú kanceláriu. / Dzisiaj|3ja|2sprzątam|4całe biuro. / Today|3I|2clean|4the whole office. / Сьогодні|3я|2прибираю|4весь офіс. / 오늘|3저는|4사무실 전체를|2청소해요.
+Der Staubsauger|macht|keinen Ton. / Vysavač|2nevydá|3ani hlásku. / Vysávač|2nevydá|3ani hlások. / Odkurzacz|2nie wydaje|3żadnego dźwięku. / The vacuum cleaner|makes|no sound. / Пилосос|2не видає|3жодного звуку. / 청소기에서|3아무 소리도|2안 나요.
+Der Stecker|ist|in der Steckdose. / Zástrčka|je|v zásuvce. / Zástrčka|je|v zásuvke. / Wtyczka|jest|w gniazdku. / The plug|is|in the socket. / Вилка|3в розетці. / 플러그는|3콘센트에|2꽂혀 있어요.
+Ich|öffne|den Deckel. / Já|otevřu|víko. / Ja|otvorím|veko. / Ja|otwieram|pokrywę. / I|open|the lid. / Я|відкриваю|кришку. / 저는|3뚜껑을|2열어요.
+Der Beutel|ist|ganz voll. / Sáček|je|úplně plný. / Vrecko|je|úplne plné. / Worek|jest|całkiem pełny. / The bag|is|completely full. / Мішок|3зовсім повний. / 먼지 봉투가|3꽉|2찼어요.
+Darin|steckt|eine Socke. / V něm|vězí|ponožka. / V ňom|väzí|ponožka. / W nim|tkwi|skarpetka. / In it|there is|a sock. / У ньому|застрягла|шкарпетка. / 그 안에|3양말이|2들어 있어요.
+Die Socke|hat|rote Punkte. / Ponožka|má|červené puntíky. / Ponožka|má|červené bodky. / Skarpetka|ma|czerwone kropki. / The sock|has|red dots. / Шкарпетка|має|червоні цятки. / 양말에|3빨간 점이|2있어요.
+Ich|lege|sie|auf den Tisch. / Já|3ji|2položím|4na stůl. / Ja|3ju|2položím|4na stôl. / Ja|2kładę|3ją|4na stole. / I|put|it|on the table. / Я|2кладу|3її|4на стіл. / 저는|3그것을|4책상 위에|2놓아요.
+Der Chef|kommt|ohne Schuhe. / Šéf|přijde|bez bot. / Šéf|príde|bez topánok. / Szef|przychodzi|bez butów. / The boss|comes|without shoes. / Шеф|приходить|без взуття. / 사장님이|3신발 없이|2와요.
+Er|trägt|nur|eine Socke. / On|2má|3jen|4jednu ponožku. / On|2má|3len|4jednu ponožku. / On|2ma na sobie|3tylko|4jedną skarpetkę. / He|2is wearing|3only|4one sock. / На ньому|3лише|4одна шкарпетка. / 그는|4양말 한 짝|3+만|2신었어요.
+## fenster
+Zu sauber! / Moc čisté okno / Príliš čisté okno / Za czysta szyba / Too Clean! / Занадто чисте вікно / 너무 깨끗한 창문
+Das Café|hat|ein großes Fenster. / Kavárna|má|velké okno. / Kaviareň|má|veľké okno. / Kawiarnia|ma|duże okno. / The café|has|a big window. / Кафе|має|велике вікно. / 카페에는|3큰 창문이|2있어요.
+Ich|nehme|warmes Wasser. / Já|vezmu|teplou vodu. / Ja|vezmem|teplú vodu. / Ja|biorę|ciepłą wodę. / I|take|warm water. / Я|беру|теплу воду. / 저는|3따뜻한 물을|2써요.
+Dann|wische|ich|das Glas. / Pak|3já|2umyju|4sklo. / Potom|3ja|2umyjem|4sklo. / Potem|3ja|2myję|4szybę. / Then|3I|2wipe|4the glass. / Потім|3я|2мию|4скло. / 그다음에|3저는|4유리를|2닦아요.
+Man|sieht|keinen Fleck. / Není|vidět|žádná skvrna. / Nie je|vidno|žiadnu škvrnu. / Nie|widać|żadnej plamy. / You|see|no spot. / Не|видно|жодної плями. / 얼룩이|3하나도|2안 보여요.
+Ein Mann|telefoniert|draußen. / Jeden muž|3venku|2telefonuje. / Jeden muž|3vonku|2telefonuje. / Jakiś mężczyzna|2rozmawia przez telefon|3na dworze. / A man|is on the phone|outside. / Один чоловік|2говорить по телефону|3надворі. / 한 남자가|3밖에서|2전화해요.
+Er|will|ins Café|gehen. / On|2chce|4jít|3do kavárny. / On|2chce|4ísť|3do kaviarne. / On|2chce|4wejść|3do kawiarni. / He|wants|4to go|3into the café. / Він|2хоче|4зайти|3в кафе. / 그는|3카페에|4들어가고|2싶어 해요.
+Er|läuft|gegen das Glas. / On|narazí|do skla. / On|narazí|do skla. / On|wpada|na szybę. / He|walks|into the glass. / Він|врізається|у скло. / 그는|3유리에|2부딪혀요.
+Zum Glück|ist|er|gesund. / Naštěstí|3on|2je|4v pořádku. / Našťastie|3on|2je|4v poriadku. / Na szczęście|3on|2jest|4cały. / Luckily|3he|2is|4fine. / На щастя,|3він|4цілий. / 다행히|3그는|4괜찮아요.
+Ich|klebe|einen Vogel|ans Fenster. / Já|nalepím|ptáčka|na okno. / Ja|nalepím|vtáčika|na okno. / Ja|przyklejam|ptaszka|na okno. / I|stick|a bird|on the window. / Я|клею|пташку|на вікно. / 저는|4창문에|3새 스티커를|2붙여요.
+Jetzt|sieht|jeder|das Glas. / Teď|3každý|2vidí|4sklo. / Teraz|3každý|2vidí|4sklo. / Teraz|3każdy|2widzi|4szybę. / Now|3everyone|2sees|4the glass. / Тепер|3кожен|2бачить|4скло. / 이제|3모두|4유리를|2봐요.
+## schluessel
+Der Schlüssel ist drin / Klíč zůstal uvnitř / Kľúč zostal vnútri / Klucz został w środku / The Key Is Inside / Ключ залишився всередині / 안에 있는 열쇠
+Ich|putze|die Treppe|im dritten Stock. / Já|uklízím|schody|ve třetím patře. / Ja|upratujem|schody|na treťom poschodí. / Ja|sprzątam|schody|na trzecim piętrze. / I|clean|the stairs|on the third floor. / Я|мию|сходи|на третьому поверсі. / 저는|4삼 층|3계단을|2청소해요.
+Eine Tür|fällt|laut|zu. / Jedny dveře|3se hlasitě|2zabouchnou. / Jedny dvere|3sa hlasno|2zabuchnú. / Jedne drzwi|3głośno|2się zatrzaskują. / A door|3loudly|2slams shut. / Одні двері|3голосно|2зачиняються. / 문 하나가|3크게|2닫혀요.
+Herr Schulz|steht|im Pyjama|da. / Pan Schulz|4tu|2stojí|3v pyžamu. / Pán Schulz|4tu|2stojí|3v pyžame. / Pan Schulz|2stoi|4tu|3w piżamie. / Mr. Schulz|stands|4there|3in his pyjamas. / Пан Шульц|2стоїть|4тут|3в піжамі. / 슐츠 씨가|3잠옷을 입고|4거기|2서 있어요.
+Sein Schlüssel|liegt|in der Wohnung. / Jeho klíč|leží|v bytě. / Jeho kľúč|leží|v byte. / Jego klucz|leży|w mieszkaniu. / His key|is|in the flat. / Його ключ|лежить|у квартирі. / 그의 열쇠는|3집 안에|2있어요.
+Auf dem Herd|kocht|die Suppe. / Na sporáku|se vaří|polévka. / Na sporáku|sa varí|polievka. / Na kuchence|gotuje się|zupa. / On the stove|3the soup|2is cooking. / На плиті|вариться|суп. / 가스레인지에서|3수프가|2끓어요.
+Ich|rufe|den Hausmeister|an. / Já|2zavolám|3správci. / Ja|2zavolám|3správcovi. / Ja|2dzwonię|3do dozorcy. / I|call|the caretaker. / Я|2телефоную|3завгоспу. / 저는|3관리인에게|2전화해요.
+Er|öffnet|uns|die Tür. / On|3nám|2otevře|4dveře. / On|3nám|2otvorí|4dvere. / On|2otwiera|3nam|4drzwi. / He|2opens|4the door|3for us. / Він|2відчиняє|3нам|4двері. / 그가|3우리에게|4문을|2열어 줘요.
+Die Suppe|ist|noch|gut. / Polévka|2je|3ještě|4dobrá. / Polievka|2je|3ešte|4dobrá. / Zupa|2jest|3jeszcze|4dobra. / The soup|is|still|good. / Суп|3ще|4добрий. / 수프는|3아직|4괜찮아요.
+Wir|essen|alle|zusammen. / My|3všichni|2jíme|4společně. / My|3všetci|2jeme|4spolu. / My|3wszyscy|2jemy|4razem. / We|3all|2eat|4together. / Ми|3всі|2їмо|4разом. / 우리는|3모두|4함께|2먹어요.
+Der Pyjama|hat|kleine Bären. / Pyžamo|má|malé medvídky. / Pyžamo|má|malých medvedíkov. / Piżama|ma|małe misie. / The pyjamas|have|little bears. / На піжамі|є|маленькі ведмедики. / 잠옷에|3작은 곰들이|2있어요.
+## pflanze
+Die Pflanze im Büro / Květina v kanceláři / Kvet v kancelárii / Roślina w biurze / The Office Plant / Рослина в офісі / 사무실의 식물
+Jeden Abend|putze|ich|das Büro. / Každý večer|3já|2uklízím|4kancelář. / Každý večer|3ja|2upratujem|4kanceláriu. / Każdego wieczoru|3ja|2sprzątam|4biuro. / Every evening|3I|2clean|4the office. / Щовечора|3я|2прибираю|4офіс. / 매일 저녁|3저는|4사무실을|2청소해요.
+Am Fenster|steht|eine grüne Pflanze. / U okna|stojí|zelená květina. / Pri okne|stojí|zelený kvet. / Przy oknie|stoi|zielona roślina. / By the window|2stands|3a green plant. / Біля вікна|стоїть|зелена рослина. / 창가에|3초록 식물이|2있어요.
+Niemand|gibt|ihr|Wasser. / Nikdo|3jí|2nedá|4vodu. / Nikto|3mu|2nedá|4vodu. / Nikt|2nie daje|3jej|4wody. / Nobody|gives|it|water. / Ніхто|2не дає|3їй|4води. / 아무도|3식물에게|4물을|2안 줘요.
+Ich|gieße|sie|jede Woche. / Já|3ji|2zalévám|4každý týden. / Ja|3ho|2polievam|4každý týždeň. / Ja|2podlewam|3ją|4co tydzień. / I|water|it|every week. / Я|2поливаю|3її|4щотижня. / 저는|3식물에|4매주|2물을 줘요.
+Sie|bleibt|immer|gleich groß. / Ta|3pořád|2zůstává|4stejně velká. / Ten|3stále|2zostáva|4rovnako veľký. / Ona|3zawsze|2pozostaje|4tak samo duża. / It|3always|2stays|4the same size. / Вона|3завжди|2залишається|4такою ж. / 식물은|3항상|4같은 크기|2+예요.
+Heute|kommt|die Chefin|früher. / Dnes|3šéfová|2přijde|4dřív. / Dnes|3šéfka|2príde|4skôr. / Dzisiaj|3szefowa|2przychodzi|4wcześniej. / Today|3the boss|2comes|4earlier. / Сьогодні|3начальниця|2приходить|4раніше. / 오늘|3사장님이|4더 일찍|2와요.
+Sie|sieht|mich|mit der Gießkanne. / Ona|3mě|2vidí|4s konví. / Ona|3ma|2vidí|4s krhlou. / Ona|2widzi|3mnie|4z konewką. / She|sees|me|with the watering can. / Вона|2бачить|3мене|4з лійкою. / 그녀가|4물뿌리개를 든|3저를|2봐요.
+Dann|lacht|sie|sehr lange. / Pak|3se ona|4moc dlouho|2směje. / Potom|3sa ona|4veľmi dlho|2smeje. / Potem|3ona|4bardzo długo|2się śmieje. / Then|3she|2laughs|4for a long time. / Потім|3вона|4дуже довго|2сміється. / 그러자|3그녀는|4아주 오래|2웃어요.
+Die Pflanze|ist|aus Plastik! / Květina|je|z plastu! / Kvet|je|z plastu! / Roślina|jest|z plastiku! / The plant|is|made of plastic! / Рослина|3з пластику! / 식물은|3플라스틱|2+이에요!
+Morgen|kauft|sie|eine echte. / Zítra|3ona|2koupí|4opravdovou. / Zajtra|3ona|2kúpi|4skutočný. / Jutro|3ona|2kupuje|4prawdziwą. / Tomorrow|3she|2buys|4a real one. / Завтра|3вона|2купує|4справжню. / 내일|3그녀는|4진짜 식물을|2사요.
+## maus
+Eine Maus in der Schule / Myš ve škole / Myš v škole / Mysz w szkole / A Mouse at School / Миша в школі / 학교에 나타난 쥐
+Am Freitag|putzen|wir|die Schule. / V pátek|3my|2uklízíme|4školu. / V piatok|3my|2upratujeme|4školu. / W piątek|3my|2sprzątamy|4szkołę. / On Friday|3we|2clean|4the school. / У п'ятницю|3ми|2прибираємо|4школу. / 금요일에|3우리는|4학교를|2청소해요.
+Meine Kollegin|heißt|Maria. / Moje kolegyně|se jmenuje|Maria. / Moja kolegyňa|sa volá|Maria. / Moja koleżanka|ma na imię|Maria. / My colleague|is called|Maria. / Мою колегу|звати|Марія. / 제 동료의|2이름은|3마리아예요.
+Plötzlich|schreit|Maria|laut. / Najednou|3Maria|4hlasitě|2vykřikne. / Zrazu|3Maria|4nahlas|2vykríkne. / Nagle|3Maria|4głośno|2krzyczy. / Suddenly|3Maria|2screams|4loudly. / Раптом|3Марія|4голосно|2кричить. / 갑자기|3마리아가|4크게|2소리쳐요.
+Unter dem Schrank|sitzt|eine graue Maus. / Pod skříní|sedí|šedá myš. / Pod skriňou|sedí|sivá myš. / Pod szafą|siedzi|szara mysz. / Under the cupboard|2sits|3a grey mouse. / Під шафою|сидить|сіра миша. / 장 밑에|3회색 쥐가|2앉아 있어요.
+Maria|steigt|auf den Tisch. / Maria|vyleze|na stůl. / Maria|vylezie|na stôl. / Maria|wchodzi|na stół. / Maria|climbs|onto the table. / Марія|залазить|на стіл. / 마리아가|3책상 위로|2올라가요.
+Ich|nehme|den Besen. / Já|vezmu|koště. / Ja|vezmem|metlu. / Ja|biorę|miotłę. / I|take|the broom. / Я|беру|мітлу. / 저는|3빗자루를|2들어요.
+Die Maus|bewegt|sich|nicht. / Myš|3se|4ne|2hýbe. / Myš|3sa|4ne|2hýbe. / Mysz|4nie|2rusza|3się. / The mouse|4does not|2move. / Миша|4не|2рухається. / 쥐가|4안|2움직여요.
+Ich|sehe|sie|genau|an. / Já|3si ji|4pořádně|2prohlédnu. / Ja|3si ju|4poriadne|2pozriem. / Ja|4dokładnie|3ją|2oglądam. / I|look at|it|closely. / Я|4уважно|3її|2розглядаю. / 저는|3쥐를|4자세히|2봐요.
+Sie|hat|einen Schlüssel|im Rücken. / Ta|má|klíček|v zádech. / Tá|má|kľúčik|v chrbte. / Ona|ma|kluczyk|w plecach. / It|has|a key|in its back. / Вона|має|ключик|на спині. / 쥐는|4등에|3태엽 열쇠가|2있어요.
+Die Kinder|lieben|solche Spielzeuge. / Děti|milují|takové hračky. / Deti|milujú|také hračky. / Dzieci|kochają|takie zabawki. / Children|love|toys like that. / Діти|люблять|такі іграшки. / 아이들은|3그런 장난감을|2좋아해요.

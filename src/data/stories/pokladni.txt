@@ -1,0 +1,72 @@
+## shopping
+Einkaufen / Nakupování / Nakupovanie / Zakupy / Shopping / Покупки / 쇼핑
+Ich|gehe|einkaufen. / Já|jdu|nakupovat. / Ja|idem|nakupovať. / Ja|idę|na zakupy. / I|go|shopping. / Я|йду|за покупками. / 저는|3쇼핑하러|2가요.
+Ich|brauche|Milch und Brot. / Já|potřebuju|mléko a chléb. / Ja|potrebujem|mlieko a chlieb. / Ja|potrzebuję|mleka i chleba. / I|need|milk and bread. / Я|потребую|молоко і хліб. / 저는|3우유랑 빵이|2필요해요.
+Der Supermarkt|ist|um die Ecke. / Supermarket|je|za rohem. / Supermarket|je|za rohom. / Supermarket|jest|za rogiem. / The supermarket|is|around the corner. / Супермаркет|є|за рогом. / 슈퍼마켓은|3모퉁이에|2있어요.
+Ich|kaufe|frisches Obst. / Já|kupuju|čerstvé ovoce. / Ja|kupujem|čerstvé ovocie. / Ja|kupuję|świeże owoce. / I|buy|fresh fruit. / Я|купую|свіжі фрукти. / 저는|3신선한 과일을|2사요.
+Das|kostet|drei Euro. / To|stojí|tři eura. / To|stojí|tri eurá. / To|kosztuje|trzy euro. / That|costs|three euros. / Це|коштує|три євро. / 그것은|3삼 유로|2+예요.
+Ich|bezahle|mit Karte. / Já|platím|kartou. / Ja|platím|kartou. / Ja|płacę|kartą. / I|pay|by card. / Я|плачу|карткою. / 저는|3카드로|2계산해요.
+Die Verkäuferin|ist|sehr freundlich. / Prodavačka|je|velmi milá. / Predavačka|je|veľmi milá. / Sprzedawczyni|jest|bardzo miła. / The saleswoman|is|very friendly. / Продавчиня|3дуже привітна. / 판매원은|3아주|2친절해요.
+Ich|habe|eine Einkaufsliste. / Já|mám|nákupní seznam. / Ja|mám|nákupný zoznam. / Ja|mam|listę zakupów. / I|have|a shopping list. / Я|маю|список покупок. / 저는|3쇼핑 목록이|2있어요.
+Der Laden|schließt|um acht Uhr. / Obchod|zavírá|v osm hodin. / Obchod|zatvára|o ôsmej. / Sklep|zamyka się|o ósmej. / The store|closes|at eight o'clock. / Магазин|закривається|о восьмій годині. / 가게는|3여덟 시에|2문을 닫아요.
+Ich|packe|die Sachen|in die Tasche. / Já|balím|věci|do tašky. / Ja|balím|veci|do tašky. / Ja|pakuję|rzeczy|do torby. / I|pack|the things|into the bag. / Я|складаю|речі|в сумку. / 저는|3물건을|4가방에|2넣어요.
+## geldbeutel
+Der volle Geldbeutel / Plná peněženka / Plná peňaženka / Pełny portfel / The Full Wallet / Повний гаманець / 두툼한 지갑
+Ich|sitze|an Kasse zwei. / Já|sedím|u pokladny dvě. / Ja|sedím|pri pokladni dva. / Ja|siedzę|przy kasie drugiej. / I|sit|at checkout two. / Я|сиджу|на касі два. / 저는|3이 번 계산대에|2앉아 있어요.
+Auf dem Band|liegt|ein Geldbeutel. / Na pásu|leží|peněženka. / Na páse|leží|peňaženka. / Na taśmie|leży|portfel. / On the belt|2lies|3a wallet. / На стрічці|лежить|гаманець. / 계산대 벨트에|3지갑이|2있어요.
+Darin|sind|achthundert Euro. / V ní|je|osm set eur. / V nej|je|osemsto eur. / W nim|jest|osiemset euro. / In it|2there are|3eight hundred euros. / У ньому|є|вісімсот євро. / 그 안에|3팔백 유로가|2있어요.
+Ich|rufe|meinen Chef. / Já|zavolám|svého šéfa. / Ja|zavolám|svojho šéfa. / Ja|wołam|swojego szefa. / I|call|my boss. / Я|кличу|свого шефа. / 저는|3사장님을|2불러요.
+Wir|finden|einen alten Ausweis. / My|najdeme|starý průkaz. / My|nájdeme|starý preukaz. / My|znajdujemy|stary dowód. / We|find|an old ID card. / Ми|знаходимо|старе посвідчення. / 우리는|3오래된 신분증을|2찾아요.
+Kurz danach|kommt|ein alter Mann. / Chvíli potom|přijde|starý pán. / Chvíľu potom|príde|starý pán. / Chwilę później|przychodzi|starszy pan. / Shortly afterwards|3an old man|2comes. / Невдовзі|приходить|літній чоловік. / 잠시 후에|3할아버지가|2와요.
+Er|ist|ganz blass. / On|je|úplně bledý. / On|je|úplne bledý. / On|jest|bardzo blady. / He|is|very pale. / Він|3зовсім блідий. / 그는|3아주|2창백해요.
+Ich|gebe|ihm|sein Geld. / Já|3mu|2dám|4jeho peníze. / Ja|3mu|2dám|4jeho peniaze. / Ja|2daję|3mu|4jego pieniądze. / I|give|him|his money. / Я|2віддаю|3йому|4його гроші. / 저는|3그에게|4그의 돈을|2줘요.
+Er|kauft|mir|Schokolade. / On|3mi|2koupí|4čokoládu. / On|3mi|2kúpi|4čokoládu. / On|2kupuje|3mi|4czekoladę. / He|buys|me|chocolate. / Він|2купує|3мені|4шоколад. / 그가|3저에게|4초콜릿을|2사 줘요.
+Wir|essen|sie|zusammen. / My|3ji|4společně|2sníme. / My|3ju|4spolu|2zjeme. / My|2jemy|3ją|4razem. / We|eat|it|together. / Ми|2їмо|3його|4разом. / 우리는|3그것을|4함께|2먹어요.
+## schlange
+Die lange Schlange / Dlouhá fronta / Dlhý rad / Długa kolejka / The Long Queue / Довга черга / 긴 줄
+Am Samstag|ist|der Markt|voll. / V sobotu|2je|3obchod|4plný. / V sobotu|2je|3obchod|4plný. / W sobotę|3sklep|2jest|4pełny. / On Saturday|3the store|2is|4full. / У суботу|3магазин|4повний. / 토요일에|3마트가|4꽉 차요.
+Nur|eine Kasse|ist|offen. / Jen|2jedna pokladna|3je|4otevřená. / Len|2jedna pokladňa|3je|4otvorená. / Tylko|2jedna kasa|3jest|4otwarta. / Only|2one checkout|3is|4open. / Лише|2одна каса|4відкрита. / 2계산대 하나|1+만|4열려 있어요.
+Zwanzig Kunden|warten|im Gang. / Dvacet zákazníků|čeká|v uličce. / Dvadsať zákazníkov|čaká|v uličke. / Dwudziestu klientów|czeka|w alejce. / Twenty customers|are waiting|in the aisle. / Двадцять клієнтів|чекає|у проході. / 손님 스무 명이|3통로에서|2기다려요.
+Eine Frau|zahlt|mit kleinen Münzen. / Jedna paní|platí|drobnými mincemi. / Jedna pani|platí|drobnými mincami. / Pewna pani|płaci|drobnymi monetami. / A woman|pays|with small coins. / Одна жінка|платить|дрібними монетами. / 한 여자가|3잔돈으로|2계산해요.
+Sie|zählt|sehr langsam. / Ona|počítá|velmi pomalu. / Ona|počíta|veľmi pomaly. / Ona|liczy|bardzo powoli. / She|counts|very slowly. / Вона|рахує|дуже повільно. / 그녀는|3아주 천천히|2세요.
+Ein Kind|hilft|ihr|beim Zählen. / Jedno dítě|3jí|2pomáhá|4s počítáním. / Jedno dieťa|3jej|2pomáha|4s počítaním. / Jakieś dziecko|2pomaga|3jej|4w liczeniu. / A child|helps|her|count. / Одна дитина|2допомагає|3їй|4рахувати. / 한 아이가|3그녀가|4세는 것을|2도와줘요.
+Bald|zählt|die ganze Schlange|mit. / Brzy|2počítá|3celá fronta. / Čoskoro|2počíta|3celý rad. / Wkrótce|2liczy|3cała kolejka. / Soon|3the whole queue|2counts|4along. / Скоро|2рахує|3вся черга. / 곧|3줄 전체가|4함께|2세요.
+Neun Euro|und neunzig Cent! / Devět eur|a devadesát centů! / Deväť eur|a deväťdesiat centov! / Dziewięć euro|i dziewięćdziesiąt centów! / Nine euros|and ninety cents! / Дев'ять євро|і дев'яносто центів! / 구 유로|구십 센트예요!
+Alle Leute|klatschen|laut. / Všichni lidé|3hlasitě|2tleskají. / Všetci ľudia|3nahlas|2tlieskajú. / Wszyscy ludzie|3głośno|2klaszczą. / Everyone|claps|loudly. / Усі люди|3голосно|2плескають. / 모든 사람이|3크게|2박수를 쳐요.
+Der nächste Kunde|zahlt|mit Karte. / Další zákazník|platí|kartou. / Ďalší zákazník|platí|kartou. / Następny klient|płaci|kartą. / The next customer|pays|by card. / Наступний клієнт|платить|карткою. / 다음 손님은|3카드로|2계산해요.
+## banane
+Die Banane ohne Preis / Banán bez ceny / Banán bez ceny / Banan bez ceny / The Banana Without a Price / Банан без ціни / 가격 없는 바나나
+Heute|ist|mein zweiter Tag. / Dnes|je|můj druhý den. / Dnes|je|môj druhý deň. / Dzisiaj|jest|mój drugi dzień. / Today|is|my second day. / Сьогодні|3мій другий день. / 오늘은|3제 둘째 날|2+이에요.
+Ein Mann|kauft|eine einzige Banane. / Jeden pán|kupuje|jediný banán. / Jeden pán|kupuje|jediný banán. / Pewien pan|kupuje|jednego banana. / A man|is buying|a single banana. / Один чоловік|купує|один-єдиний банан. / 한 남자가|3바나나 딱 하나를|2사요.
+Die Waage|zeigt|keinen Preis. / Váha|neukáže|cenu. / Váha|neukáže|cenu. / Waga|nie pokazuje|ceny. / The scales|show|no price. / Ваги|не показують|ціни. / 저울에|3가격이|2안 나와요.
+Ich|vergesse|die Nummer. / Já|zapomenu|číslo. / Ja|zabudnem|číslo. / Ja|zapominam|numeru. / I|forget|the number. / Я|забуваю|номер. / 저는|3번호를|2잊어버려요.
+Meine Kollegin|macht|gerade|Pause. / Moje kolegyně|3zrovna|2má|4přestávku. / Moja kolegyňa|3práve|2má|4prestávku. / Moja koleżanka|3akurat|2ma|4przerwę. / My colleague|is|3currently|4on a break. / Моя колега|3саме|2має|4перерву. / 제 동료는|3지금|4쉬는 시간|2+이에요.
+Die Leute|werden|langsam|ungeduldig. / Lidé|2jsou|3pomalu|4netrpěliví. / Ľudia|2sú|3pomaly|4netrpezliví. / Ludzie|2stają się|3powoli|4niecierpliwi. / People|2are|3slowly|2getting|4impatient. / Люди|2стають|3потроху|4нетерплячими. / 사람들이|3점점|4조급해|2+져요.
+Ein kleines Mädchen|ruft|die Nummer. / Malá holčička|zavolá|číslo. / Malé dievčatko|zakričí|číslo. / Mała dziewczynka|woła|numer. / A little girl|calls out|the number. / Маленька дівчинка|вигукує|номер. / 어린 여자아이가|3번호를|2외쳐요.
+Sie|spielt|zu Hause|Kasse. / Ona|3si doma|2hraje|4na pokladnu. / Ona|3sa doma|2hrá|4na pokladňu. / Ona|3w domu|2bawi się|4w kasę. / She|plays|4shop|3at home. / Вона|3вдома|2грається|4в касу. / 그녀는|3집에서|4계산대 놀이를|2해요.
+Die Banane|kostet|dreißig Cent. / Banán|stojí|třicet centů. / Banán|stojí|tridsať centov. / Banan|kosztuje|trzydzieści centów. / The banana|costs|thirty cents. / Банан|коштує|тридцять центів. / 바나나는|3삼십 센트|2+예요.
+Der Mann|schenkt|sie|dem Mädchen. / Ten pán|3ho|2daruje|4holčičce. / Ten pán|3ho|2daruje|4dievčatku. / Ten pan|2daje|3go|4dziewczynce. / The man|gives|it|to the girl. / Чоловік|2дарує|3його|4дівчинці. / 남자가|3그것을|4여자아이에게|2줘요.
+## pfand
+Der Pfandautomat / Automat na lahve / Automat na fľaše / Automat na butelki / The Bottle Return Machine / Автомат для пляшок / 빈 병 회수기
+Neben dem Eingang|steht|der Pfandautomat. / Vedle vchodu|stojí|automat na lahve. / Vedľa vchodu|stojí|automat na fľaše. / Obok wejścia|stoi|automat na butelki. / Next to the entrance|2is|3the bottle machine. / Біля входу|стоїть|автомат для пляшок. / 입구 옆에|3빈 병 회수기가|2있어요.
+Ein Student|bringt|hundert Flaschen. / Jeden student|přinese|sto lahví. / Jeden študent|prinesie|sto fliaš. / Pewien student|przynosi|sto butelek. / A student|brings|a hundred bottles. / Один студент|приносить|сто пляшок. / 한 대학생이|3병 백 개를|2가져와요.
+Nach zehn Flaschen|ist|der Automat|voll. / Po deseti lahvích|2je|3automat|4plný. / Po desiatich fľašiach|2je|3automat|4plný. / Po dziesięciu butelkach|3automat|2jest|4pełny. / After ten bottles|3the machine|2is|4full. / Після десяти пляшок|3автомат|4повний. / 병 열 개 후에|3기계가|4꽉 차요.
+Er|blinkt|rot|und piept. / Ten|2bliká|3červeně|4a pípá. / Ten|2bliká|3načerveno|4a pípa. / On|2miga|3na czerwono|4i piszczy. / It|flashes|red|and beeps. / Він|2блимає|3червоним|4і пищить. / 기계가|3빨갛게|2깜박이고|4삐삐거려요.
+Ich|öffne|die Tür|hinten. / Já|2otevřu|4zadní|3dveře. / Ja|2otvorím|4zadné|3dvere. / Ja|2otwieram|4tylne|3drzwi. / I|open|the door|at the back. / Я|2відкриваю|4задні|3двері. / 저는|4뒤쪽|3문을|2열어요.
+Viele Flaschen|rollen|mir|entgegen. / Hodně lahví|3se na mě|2valí. / Veľa fliaš|3sa na mňa|2valí. / Dużo butelek|2toczy się|3w moją stronę. / Many bottles|roll|towards me. / Багато пляшок|2котиться|3на мене. / 많은 병이|3저에게|2굴러와요.
+Der Student|hilft|mir|beim Aufräumen. / Student|3mi|2pomůže|4s úklidem. / Študent|3mi|2pomôže|4s upratovaním. / Student|2pomaga|3mi|4w sprzątaniu. / The student|helps|me|tidy up. / Студент|2допомагає|3мені|4прибирати. / 대학생이|3저를|4치우는 것을|2도와줘요.
+Er|bekommt|fünfundzwanzig Euro. / On|dostane|dvacet pět eur. / On|dostane|dvadsaťpäť eur. / On|dostaje|dwadzieścia pięć euro. / He|gets|twenty-five euros. / Він|отримує|двадцять п'ять євро. / 그는|3이십오 유로를|2받아요.
+Damit|kauft|er|Kuchen. / Za ně|3on|2koupí|4koláč. / Za ne|3on|2kúpi|4koláč. / Za to|3on|2kupuje|4ciasto. / With it|3he|2buys|4cake. / За них|3він|2купує|4пиріг. / 그 돈으로|3그는|4케이크를|2사요.
+Ein Stück|ist|für mich. / Jeden kousek|je|pro mě. / Jeden kúsok|je|pre mňa. / Jeden kawałek|jest|dla mnie. / One piece|is|for me. / Один шматок|3для мене. / 한 조각은|3저를 위한 것|2+이에요.
+## feierabend
+Fünf Minuten vor Ladenschluss / Pět minut před zavřením / Päť minút pred zatvorením / Pięć minut przed zamknięciem / Five Minutes to Closing / П'ять хвилин до закриття / 문 닫기 오 분 전
+Der Laden|schließt|in fünf Minuten. / Obchod|zavírá|za pět minut. / Obchod|zatvára|o päť minút. / Sklep|zamyka się|za pięć minut. / The shop|closes|in five minutes. / Магазин|зачиняється|за п'ять хвилин. / 가게가|3오 분 후에|2닫아요.
+Alle Kunden|sind|schon|weg. / Všichni zákazníci|2jsou|3už|4pryč. / Všetci zákazníci|2sú|3už|4preč. / Wszyscy klienci|3już|4wyszli. / All the customers|are|already|gone. / Усі клієнти|3вже|4пішли. / 모든 손님이|3벌써|4갔어요.
+Ich|zähle|das Geld|in der Kasse. / Já|počítám|peníze|v pokladně. / Ja|počítam|peniaze|v pokladni. / Ja|liczę|pieniądze|w kasie. / I|count|the money|in the till. / Я|рахую|гроші|в касі. / 저는|4계산대의|3돈을|2세요.
+Da|rennt|ein Mann|herein. / Vtom|2vběhne dovnitř|3nějaký muž. / Vtom|2vbehne dnu|3nejaký muž. / Wtem|2wbiega|3jakiś mężczyzna. / Then|3a man|2runs|4in. / Раптом|2забігає|3якийсь чоловік. / 그때|3한 남자가|2뛰어 들어와요.
+Er|braucht|dringend|Windeln. / On|3nutně|2potřebuje|4plenky. / On|3nutne|2potrebuje|4plienky. / On|3pilnie|2potrzebuje|4pieluch. / He|3urgently|2needs|4nappies. / Йому|3терміново|2потрібні|4підгузки. / 그는|3급하게|4기저귀가|2필요해요.
+Die Kasse|ist|leider|schon aus. / Pokladna|2je|3bohužel|4už vypnutá. / Pokladňa|2je|3bohužiaľ|4už vypnutá. / Kasa|2jest|3niestety|4już wyłączona. / The till|2is|3unfortunately|4already off. / Каса,|3на жаль,|4вже вимкнена. / 계산대가|3안타깝게도|4벌써 꺼졌어요.
+Sein Baby|weint|im Auto. / Jeho miminko|pláče|v autě. / Jeho bábätko|plače|v aute. / Jego dziecko|płacze|w samochodzie. / His baby|is crying|in the car. / Його немовля|плаче|в машині. / 그의 아기가|3차에서|2울어요.
+Ich|schalte|alles|wieder|an. / Já|4zase|3všechno|2zapnu. / Ja|4zase|3všetko|2zapnem. / Ja|4znowu|3wszystko|2włączam. / I|2switch|3everything|2on|4again. / Я|4знову|3все|2вмикаю. / 저는|4다시|3모두|2켜요.
+Am nächsten Tag|bringt|er|Blumen. / Druhý den|3on|2přinese|4květiny. / Na druhý deň|3on|2prinesie|4kvety. / Następnego dnia|3on|2przynosi|4kwiaty. / The next day|3he|2brings|4flowers. / Наступного дня|3він|2приносить|4квіти. / 다음 날|3그가|4꽃을|2가져와요.
+Das Baby|lacht|mich|an. / Miminko|3se na mě|2směje. / Bábätko|3sa na mňa|2smeje. / Dziecko|2śmieje się|3do mnie. / The baby|smiles|at me. / Немовля|2усміхається|3мені. / 아기가|3저를 보고|2웃어요.

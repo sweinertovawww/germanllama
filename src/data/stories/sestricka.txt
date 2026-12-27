@@ -1,0 +1,72 @@
+## nachtschicht
+Die Nachtschicht / Noční služba / Nočná služba / Nocna zmiana / The Night Shift / Нічна зміна / 야간 근무
+Ich|habe|heute|Nachtschicht. / Já|3dnes|2mám|4noční. / Ja|3dnes|2mám|4nočnú. / Ja|3dzisiaj|2mam|4nocną zmianę. / I|have|4the night shift|3today. / Я|3сьогодні|2маю|4нічну зміну. / 저는|3오늘|4야간 근무가|2있어요.
+Auf der Station|ist|es|ruhig. / Na oddělení|2je|4klid. / Na oddelení|2je|4pokoj. / Na oddziale|2jest|4spokojnie. / On the ward|3it|2is|4quiet. / У відділенні|4спокійно. / 병동은|4조용해요.
+Um zwei Uhr|klingelt|Herr Bauer. / Ve dvě hodiny|zvoní|pan Bauer. / O druhej|zvoní|pán Bauer. / O drugiej|dzwoni|pan Bauer. / At two o'clock|3Mr. Bauer|2rings. / О другій|дзвонить|пан Бауер. / 두 시에|3바우어 씨가|2벨을 눌러요.
+Er|kann|nicht|schlafen. / On|3ne|2může|4spát. / On|3ne|2môže|4spať. / On|3nie|2może|4spać. / He|2can|3not|4sleep. / Він|3не|2може|4спати. / 그는|4잠을|3못|4자요.
+Ich|messe|seinen Blutdruck. / Já|změřím|jeho tlak. / Ja|zmeriam|jeho tlak. / Ja|mierzę|jego ciśnienie. / I|measure|his blood pressure. / Я|вимірюю|його тиск. / 저는|3그의 혈압을|2재요.
+Der Blutdruck|ist|normal. / Tlak|je|normální. / Tlak|je|normálny. / Ciśnienie|jest|w normie. / The blood pressure|is|normal. / Тиск|3нормальний. / 혈압은|3정상이에요.
+Herr Bauer|hat|nur|Heimweh. / Panu Bauerovi|2se|3jen|4stýská po domově. / Pánovi Bauerovi|2je|3len|4smutno za domovom. / Pan Bauer|3tylko|4tęskni za domem. / Mr. Bauer|2is|3just|4homesick. / Пан Бауер|3просто|4сумує за домом. / 바우어 씨는|3그냥|4집이 그리워요.
+Ich|bringe|ihm|einen Tee. / Já|3mu|2přinesu|4čaj. / Ja|3mu|2prinesiem|4čaj. / Ja|2przynoszę|3mu|4herbatę. / I|bring|him|a tea. / Я|2приношу|3йому|4чай. / 저는|3그에게|4차를|2가져다줘요.
+Er|erzählt|von seinem Hund. / On|vypráví|o svém psovi. / On|rozpráva|o svojom psovi. / On|opowiada|o swoim psie. / He|talks|about his dog. / Він|розповідає|про свого собаку. / 그는|3자기 개에 대해|2이야기해요.
+Am Morgen|schläft|er|endlich. / Ráno|3on|4konečně|2spí. / Ráno|3on|4konečne|2spí. / Rano|3on|4wreszcie|2śpi. / In the morning|3he|4finally|2sleeps. / Вранці|3він|4нарешті|2спить. / 아침에|3그는|4드디어|2자요.
+## brille
+Wo ist die Brille? / Kde jsou brýle? / Kde sú okuliare? / Gdzie są okulary? / Where Are the Glasses? / Де окуляри? / 안경은 어디에 있을까요?
+Frau Winter|ist|achtzig Jahre alt. / Paní Winterové|je|osmdesát let. / Pani Winterovej|je|osemdesiat rokov. / Pani Winter|ma|osiemdziesiąt lat. / Ms. Winter|is|eighty years old. / Пані Вінтер|3вісімдесят років. / 빈터 씨는|3여든 살|2+이에요.
+Sie|sucht|ihre Brille. / Ona|hledá|svoje brýle. / Ona|hľadá|svoje okuliare. / Ona|szuka|swoich okularów. / She|is looking for|her glasses. / Вона|шукає|свої окуляри. / 그녀는|3안경을|2찾아요.
+Ich|schaue|unter das Bett. / Já|se podívám|pod postel. / Ja|sa pozriem|pod posteľ. / Ja|zaglądam|pod łóżko. / I|look|under the bed. / Я|дивлюся|під ліжко. / 저는|3침대 밑을|2봐요.
+Dort|stehen|nur|ihre Schuhe. / Tam|2stojí|3jen|4její boty. / Tam|2stoja|3len|4jej topánky. / Tam|2stoją|3tylko|4jej buty. / There|2are|3only|4her shoes. / Там|2стоять|3лише|4її черевики. / 거기에는|4그녀의 신발|3+만|2있어요.
+Im Schrank|ist|sie|auch nicht. / Ve skříni|3ony|4taky ne|2jsou. / V skrini|3ony|4tiež nie|2sú. / W szafie|4też|3ich|2nie ma. / In the wardrobe|3they|2are|4not either. / У шафі|3їх|4теж немає. / 옷장에|3안경은|4역시 없어요.
+Ihr Nachbar|hilft|uns. / Její soused|3nám|2pomáhá. / Jej sused|3nám|2pomáha. / Jej sąsiad|2pomaga|3nam. / Her neighbour|helps|us. / Її сусід|2допомагає|3нам. / 옆 환자가|3우리를|2도와줘요.
+Wir|suchen|zwanzig Minuten. / My|hledáme|dvacet minut. / My|hľadáme|dvadsať minút. / My|szukamy|dwadzieścia minut. / We|search|for twenty minutes. / Ми|шукаємо|двадцять хвилин. / 우리는|3이십 분 동안|2찾아요.
+Dann|sehe|ich|ihren Kopf. / Pak|3já|2uvidím|4její hlavu. / Potom|3ja|2uvidím|4jej hlavu. / Potem|3ja|2widzę|4jej głowę. / Then|3I|2see|4her head. / Потім|3я|2бачу|4її голову. / 그때|3저는|4그녀의 머리를|2봐요.
+Die Brille|sitzt|in ihren Haaren. / Brýle|má|ve vlasech. / Okuliare|má|vo vlasoch. / Okulary|tkwią|w jej włosach. / The glasses|are|in her hair. / Окуляри|сидять|у її волоссі. / 안경은|3그녀의 머리카락에|2있어요.
+Wir|lachen|den ganzen Tag. / My|se smějeme|celý den. / My|sa smejeme|celý deň. / My|śmiejemy się|cały dzień. / We|laugh|all day. / Ми|сміємося|цілий день. / 우리는|3하루 종일|2웃어요.
+## spritze
+Angst vor der Spritze / Strach z injekce / Strach z injekcie / Strach przed zastrzykiem / Afraid of the Injection / Страх перед уколом / 주사가 무서워요
+Herr Krause|ist|groß und stark. / Pan Krause|je|velký a silný. / Pán Krause|je|veľký a silný. / Pan Krause|jest|duży i silny. / Mr. Krause|is|big and strong. / Пан Краузе|3великий і сильний. / 크라우제 씨는|3크고 힘이|2세요.
+Er|braucht|heute|eine Spritze. / On|3dnes|2potřebuje|4injekci. / On|3dnes|2potrebuje|4injekciu. / On|3dzisiaj|2potrzebuje|4zastrzyku. / He|needs|4an injection|3today. / Він|3сьогодні|2потребує|4уколу. / 그는|3오늘|4주사가|2필요해요.
+Sein Gesicht|wird|ganz weiß. / Jeho obličej|2je|3úplně bílý. / Jeho tvár|2je|3úplne biela. / Jego twarz|robi się|całkiem blada. / His face|turns|completely white. / Його обличчя|стає|зовсім білим. / 그의 얼굴이|3하얗게|2변해요.
+Neben ihm|sitzt|die kleine Emma. / Vedle něj|sedí|malá Emma. / Vedľa neho|sedí|malá Emma. / Obok niego|siedzi|mała Emma. / Next to him|2sits|3little Emma. / Поруч із ним|сидить|маленька Емма. / 그의 옆에|3꼬마 엠마가|2앉아 있어요.
+Emma|hat|keine Angst. / Emma|2nemá|3žádný strach. / Emma|2nemá|3žiadny strach. / Emma|2nie|3boi się. / Emma|is|not afraid. / Емма|2не|3боїться. / 엠마는|3무서워하지|2않아요.
+Sie|nimmt|seine große Hand. / Ona|vezme|jeho velkou ruku. / Ona|vezme|jeho veľkú ruku. / Ona|bierze|jego dużą rękę. / She|takes|his big hand. / Вона|бере|його велику руку. / 그녀는|3그의 큰 손을|2잡아요.
+Ich|gebe|ihm|schnell|die Spritze. / Já|3mu|4rychle|2dám|5injekci. / Ja|3mu|4rýchlo|2dám|5injekciu. / Ja|4szybko|2robię|3mu|5zastrzyk. / I|4quickly|2give|3him|5the injection. / Я|4швидко|2роблю|3йому|5укол. / 저는|3그에게|4빨리|5주사를|2놓아요.
+Es|tut|gar nicht|weh. / To|3vůbec ne|4bolí. / To|3vôbec ne|4bolí. / To|3wcale nie|4boli. / It|3does not|4hurt|3at all. / Це|3зовсім не|4болить. / 전혀|3안|4아파요.
+Emma|schenkt|ihm|einen Aufkleber. / Emma|3mu|2daruje|4samolepku. / Emma|3mu|2daruje|4nálepku. / Emma|2daje|3mu|4naklejkę. / Emma|gives|him|a sticker. / Емма|2дарує|3йому|4наліпку. / 엠마가|3그에게|4스티커를|2줘요.
+Darauf|steht|"tapferer Junge". / Na ní|stojí|„statečný kluk“. / Na nej|stojí|„statočný chlapec“. / Na niej|jest napis|„dzielny chłopiec”. / On it|it says|"brave boy". / На ній|написано|«хоробрий хлопчик». / 거기에|3'용감한 소년'이라고|2써 있어요.
+## geburtstag
+Geburtstag auf Station / Narozeniny na oddělení / Narodeniny na oddelení / Urodziny na oddziale / Birthday on the Ward / День народження у відділенні / 병동의 생일
+Heute|wird|Herr Schmidt|neunzig. / Dnes|3panu Schmidtovi|2je|4devadesát. / Dnes|3má pán Schmidt|4deväťdesiat. / Dzisiaj|3pan Schmidt|2kończy|4dziewięćdziesiąt lat. / Today|3Mr. Schmidt|2turns|4ninety. / Сьогодні|3панові Шмідту|2виповнюється|4дев'яносто. / 오늘|3슈미트 씨는|4아흔 살이|2돼요.
+Seine Familie|wohnt|weit weg. / Jeho rodina|bydlí|daleko. / Jeho rodina|býva|ďaleko. / Jego rodzina|mieszka|daleko. / His family|lives|far away. / Його родина|живе|далеко. / 그의 가족은|3멀리|2살아요.
+Er|sieht|traurig|aus. / On|2vypadá|3smutně. / On|2vyzerá|3smutne. / On|2wygląda|3smutno. / He|looks|sad. / Він|2виглядає|3сумним. / 그는|3슬퍼|2보여요.
+In der Pause|backen|wir|einen Kuchen. / O přestávce|3my|2pečeme|4dort. / Cez prestávku|3my|2pečieme|4koláč. / W przerwie|3my|2pieczemy|4ciasto. / During the break|3we|2bake|4a cake. / На перерві|3ми|2печемо|4торт. / 쉬는 시간에|3우리는|4케이크를|2구워요.
+Der Arzt|bringt|eine Kerze. / Doktor|přinese|svíčku. / Lekár|prinesie|sviečku. / Lekarz|przynosi|świeczkę. / The doctor|brings|a candle. / Лікар|приносить|свічку. / 의사가|3초를|2가져와요.
+Um drei Uhr|singen|alle|ein Lied. / Ve tři hodiny|3všichni|2zpívají|4písničku. / O tretej|3všetci|2spievajú|4pesničku. / O trzeciej|3wszyscy|2śpiewają|4piosenkę. / At three o'clock|3everyone|2sings|4a song. / О третій|3усі|2співають|4пісню. / 세 시에|3모두|4노래를|2불러요.
+Das Tablet|zeigt|seine Familie. / Tablet|ukazuje|jeho rodinu. / Tablet|ukazuje|jeho rodinu. / Tablet|pokazuje|jego rodzinę. / The tablet|shows|his family. / Планшет|показує|його родину. / 태블릿에|3그의 가족이|2보여요.
+Seine Enkelin|winkt|ihm|zu. / Jeho vnučka|3mu|2mává. / Jeho vnučka|3mu|2máva. / Jego wnuczka|2macha|3do niego. / His granddaughter|waves|to him. / Його онука|2махає|3йому. / 손녀가|3그에게|2손을 흔들어요.
+Herr Schmidt|weint|ein bisschen. / Pan Schmidt|3trochu|2pláče. / Pán Schmidt|3trochu|2plače. / Pan Schmidt|3trochę|2płacze. / Mr. Schmidt|cries|a little. / Пан Шмідт|3трохи|2плаче. / 슈미트 씨가|3조금|2울어요.
+Dann|isst|er|drei Stück Kuchen. / Pak|3on|2sní|4tři kousky dortu. / Potom|3on|2zje|4tri kúsky koláča. / Potem|3on|2zjada|4trzy kawałki ciasta. / Then|3he|2eats|4three pieces of cake. / Потім|3він|2з'їдає|4три шматки торта. / 그다음에|3그는|4케이크 세 조각을|2먹어요.
+## baby
+Zwei statt eins / Dvě místo jednoho / Dve namiesto jedného / Dwoje zamiast jednego / Two Instead of One / Двоє замість одного / 하나가 아니라 둘
+Frau Yilmaz|bekommt|ein Baby. / Paní Yilmazová|čeká|miminko. / Pani Yilmazová|čaká|bábätko. / Pani Yilmaz|spodziewa się|dziecka. / Ms. Yilmaz|is having|a baby. / Пані Їлмаз|чекає|дитину. / 일마즈 씨가|3아기를|2낳아요.
+Ihr Mann|ist|sehr nervös. / Její muž|je|moc nervózní. / Jej muž|je|veľmi nervózny. / Jej mąż|jest|bardzo zdenerwowany. / Her husband|is|very nervous. / Її чоловік|3дуже хвилюється. / 그녀의 남편은|3아주 긴장|2+했어요.
+Er|trinkt|schon|den fünften Kaffee. / On|3už|2pije|4pátou kávu. / On|3už|2pije|4piatu kávu. / On|2pije|3już|4piątą kawę. / He|2is drinking|3already|4his fifth coffee. / Він|2п'є|3вже|4п'яту каву. / 그는|3벌써|4다섯 잔째 커피를|2마셔요.
+Um Mitternacht|höre|ich|ein Baby. / O půlnoci|3já|2slyším|4miminko. / O polnoci|3ja|2počujem|4bábätko. / O północy|3ja|2słyszę|4dziecko. / At midnight|3I|2hear|4a baby. / Опівночі|3я|2чую|4немовля. / 자정에|3저는|4아기 소리를|2들어요.
+Es|ist|ein Mädchen. / Je|2to|3holčička. / Je|2to|3dievčatko. / To|jest|dziewczynka. / It|is|a girl. / Це|–|дівчинка. / 3딸|2+이에요.
+Dann|sagt|die Ärztin: Moment! / Pak|řekne|doktorka: Moment! / Potom|povie|lekárka: Moment! / Potem|mówi|lekarka: Chwileczkę! / Then|3the doctor|2says:|3Wait! / Потім|каже|лікарка: Хвилинку! / 그때|3의사가 "잠깐!" 하고|2말해요.
+Da|kommt|noch|ein Baby! / Tady|2přichází|3ještě|4jedno miminko! / Tu|2prichádza|3ešte|4jedno bábätko! / Tu|2idzie|3jeszcze|4jedno dziecko! / Here|2comes|3another|4baby! / Ось|2іде|3ще|4одне немовля! / 저기|4아기가|3하나 더|2나와요!
+Es|ist|ein Junge. / Je|2to|3chlapeček. / Je|2to|3chlapček. / To|jest|chłopiec. / It|is|a boy. / Це|–|хлопчик. / 3아들|2+이에요.
+Herr Yilmaz|muss|sich|setzen. / Pan Yilmaz|3si|2musí|4sednout. / Pán Yilmaz|3si|2musí|4sadnúť. / Pan Yilmaz|2musi|4usiąść. / Mr. Yilmaz|has|4to sit down. / Пан Їлмаз|2мусить|4сісти. / 일마즈 씨는|4앉아야|2해요.
+Ich|bringe|ihm|ein Glas Wasser. / Já|3mu|2přinesu|4sklenici vody. / Ja|3mu|2prinesiem|4pohár vody. / Ja|2przynoszę|3mu|4szklankę wody. / I|bring|him|a glass of water. / Я|2приношу|3йому|4склянку води. / 저는|3그에게|4물 한 잔을|2가져다줘요.
+## suppe
+Die Suppe ohne Salz / Polévka bez soli / Polievka bez soli / Zupa bez soli / Soup Without Salt / Суп без солі / 소금 없는 수프
+Frau Roth|liegt|in Zimmer sieben. / Paní Rothová|leží|na pokoji sedm. / Pani Rothová|leží|na izbe sedem. / Pani Roth|leży|w pokoju siedem. / Ms. Roth|is|in room seven. / Пані Рот|лежить|у палаті сім. / 로트 씨는|3칠 호실에|2누워 있어요.
+Sie|darf|kein Salz|essen. / Ona|2nesmí|4jíst|3sůl. / Ona|2nesmie|4jesť|3soľ. / Ona|2nie może|4jeść|3soli. / She|may|4eat|3no salt. / Їй|2не можна|4їсти|3сіль. / 그녀는|3소금을|4먹으면|2안 돼요.
+Die Suppe|schmeckt|ihr|nicht. / Polévka|3jí|4ne|2chutná. / Polievka|3jej|4ne|2chutí. / Zupa|4nie|2smakuje|3jej. / She|4does not|2like|1the soup. / Суп|3їй|4не|2смакує. / 수프가|3그녀에게|4안|2맛있어요.
+Sie|schiebt|den Teller|weg. / Ona|2odstrčí|3talíř. / Ona|2odsunie|3tanier. / Ona|2odsuwa|3talerz. / She|pushes|the plate|away. / Вона|2відсуває|3тарілку. / 그녀는|3접시를|2밀어내요.
+Ich|frage|in der Küche. / Já|se zeptám|v kuchyni. / Ja|sa opýtam|v kuchyni. / Ja|pytam|w kuchni. / I|ask|in the kitchen. / Я|питаю|на кухні. / 저는|3주방에|2물어봐요.
+Der Koch|hat|eine gute Idee. / Kuchař|má|dobrý nápad. / Kuchár|má|dobrý nápad. / Kucharz|ma|dobry pomysł. / The cook|has|a good idea. / Кухар|має|гарну ідею. / 요리사에게|3좋은 생각이|2있어요.
+Er|nimmt|frische Kräuter. / On|vezme|čerstvé bylinky. / On|vezme|čerstvé bylinky. / On|bierze|świeże zioła. / He|takes|fresh herbs. / Він|бере|свіжі трави. / 그는|3신선한 허브를|2써요.
+Frau Roth|probiert|einen Löffel. / Paní Rothová|ochutná|lžíci. / Pani Rothová|ochutná|lyžicu. / Pani Roth|próbuje|łyżkę. / Ms. Roth|tries|a spoonful. / Пані Рот|куштує|ложку. / 로트 씨가|3한 숟가락|2맛봐요.
+Der Teller|ist|schnell|leer. / Talíř|2je|3rychle|4prázdný. / Tanier|2je|3rýchlo|4prázdny. / Talerz|3szybko|2jest|4pusty. / The plate|is|quickly|empty. / Тарілка|3швидко|4порожня. / 접시가|3금방|4비어요.
+Jetzt|möchte|sie|das Rezept. / Teď|3ona|2chce|4recept. / Teraz|3ona|2chce|4recept. / Teraz|3ona|2chce|4przepis. / Now|3she|2wants|4the recipe. / Тепер|3вона|2хоче|4рецепт. / 이제|3그녀는|4요리법을|2원해요.

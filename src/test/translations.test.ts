@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { translations } from "@/i18n/translations";
 import { FILL_QUESTIONS, QUESTIONS } from "@/game/vocabularyData";
-import { STORIES } from "@/data/beginnerStories";
+import { STORY_JOBS, loadStories } from "@/data/beginnerStories";
+import type { Profession } from "@/game/vocabularyData";
 
 const LANGS = ["en", "pl", "ko", "uk", "sk"] as const;
 type OtherLang = (typeof LANGS)[number];
@@ -44,8 +45,9 @@ describe("translations", () => {
     expect(bad).toEqual([]);
   });
 
-  it("every story has a title and sentences in all languages", () => {
-    const bad = STORIES.flatMap((s) =>
+  it.each(Object.keys(STORY_JOBS) as Profession[])("every story has a title and sentences in all languages: %s", async (job) => {
+    const stories = await loadStories(job);
+    const bad = stories.flatMap((s) =>
       LANGS.flatMap((l) => [
         ...(problem(l, s.title[l]) ? [`${s.id} title ${l}`] : []),
         ...s.sentences.flatMap((x, i) => (problem(l, x.native[l]?.map((c) => c.text).join(" ")) ? [`${s.id} ${i} ${l}`] : [])),
