@@ -137,7 +137,7 @@ function GameTile({ game, selected, onPick, compact }: { game: Game; selected: b
       {!compact && <span className={`text-[15px] leading-[1.45] ${game.style === "dark" ? "text-[#E9E2D0]" : game.style === "gold" ? "text-ink" : "text-ink-muted"}`}>{txt.desc}</span>}
       <span className={`mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] font-medium ${game.style === "dark" ? "text-[#D9D2C1]" : game.style === "gold" ? "text-ink" : "text-ink-soft"}`}>
         {txt.tag}
-        {game.key === "run" && <span className="px-2 py-0.5 bg-ink text-gold rounded-[3px] font-bold tracking-wide">{r.favourite}</span>}
+        {game.key === "run" && <span className={`bg-ink text-gold rounded-[3px] font-bold py-0.5 ${compact ? "px-1 text-[clamp(8.5px,2.75vw,12px)]" : "px-2 tracking-wide"}`}>{r.favourite}</span>}
       </span>
       {selected && <CornerCheck size={compact ? 34 : 40} />}
     </button>
@@ -161,7 +161,7 @@ function LevelCard({ level, selected, onToggle, compact }: { level: LevelChoice;
         <span className={`self-start border-2 border-ink rounded-[3px] font-display font-black leading-none text-ink ${easy ? "bg-turq" : "bg-gold"} ${compact ? "px-2 py-1 text-base" : "px-3 py-1.5 text-[22px]"}`}>
           {easy ? "A1–A2" : "B1–B2"}
         </span>
-        <span className={`font-display font-black leading-[1.05] ${compact ? "text-[26px]" : "text-4xl"}`}>{easy ? r.easyName : r.hardName}</span>
+        <span className={`font-display font-black leading-[1.05] ${compact ? "text-[clamp(21px,6.7vw,26px)]" : "text-4xl"}`}>{easy ? r.easyName : r.hardName}</span>
         <span className={`leading-normal text-ink-muted ${compact ? "text-sm" : "text-[17px]"}`}>{easy ? r.easyDesc : r.hardDesc}</span>
       </span>
       {selected && <CornerCheck size={compact ? 38 : 48} />}

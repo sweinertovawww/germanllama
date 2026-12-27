@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@400;500;700&family=Noto+Sans+KR:wght@700;900&display=swap');
-
 @layer base {
   /* Pixelová dílna palette: paper #F5FBF9, ink #1D1B16, turquoise #1DAF92 (dark #15846E,
      light #A8E6DA), orange #F9A21F (light = selected #FFD6A0), green #2E7D4F = correct */
